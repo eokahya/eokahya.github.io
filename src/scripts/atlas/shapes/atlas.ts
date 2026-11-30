@@ -1,16 +1,17 @@
 /**
- * Opening plate of the Projects page: an "atlas" of five research questions.
- * Five small orbiting clusters, one per project in its own colour, sit on a gentle arc joined by
+ * Opening plate of the Projects page: an "atlas" of six research questions.
+ * Six small orbiting clusters, one per project in its own colour, sit on a gentle arc joined by
  * dotted paths; faint dust fills the field. Schematic only.
  */
 import { SLOT, type ShapeDef } from '../types';
 
 const NODES: ReadonlyArray<{ x: number; y: number; color: number }> = [
-  { x: -1.25, y: 0.38, color: SLOT.gold },
-  { x: -0.62, y: -0.22, color: SLOT.violet },
-  { x: 0.02, y: 0.3, color: SLOT.cyan },
-  { x: 0.66, y: -0.28, color: SLOT.green },
-  { x: 1.26, y: 0.26, color: SLOT.coral },
+  { x: -1.32, y: 0.36, color: SLOT.gold },
+  { x: -0.8, y: -0.22, color: SLOT.violet },
+  { x: -0.27, y: 0.3, color: SLOT.cyan },
+  { x: 0.27, y: -0.28, color: SLOT.green },
+  { x: 0.8, y: 0.26, color: SLOT.coral },
+  { x: 1.32, y: -0.2, color: SLOT.cold },
 ];
 
 export const atlas: ShapeDef = {
@@ -41,7 +42,7 @@ export const atlas: ShapeDef = {
         // cluster: particles on a tilted ring around a node, slowly orbiting
         const node = NODES[Math.floor(a[i]! * NODES.length)]!;
         const k = Math.floor(a[i]! * NODES.length);
-        const ring = 0.05 + 0.27 * Math.pow(b[i]!, 1.35);
+        const ring = 0.05 + 0.24 * Math.pow(b[i]!, 1.35);
         const angle = c[i]! * Math.PI * 2 + t * (0.35 + 0.25 * (1 - b[i]!)) * (k % 2 ? -1 : 1);
         const tilt = 0.45 + 0.1 * k;
         out.x = node.x + Math.cos(angle) * ring;

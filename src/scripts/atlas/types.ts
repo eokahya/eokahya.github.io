@@ -1,5 +1,5 @@
 /**
- * Shared contract between the Projects-page renderer and the five project shapes.
+ * Shared contract between the Projects-page renderer and the six project shapes.
  *
  * A shape is a pure function of (particle index, time, focus). The renderer evaluates the shape of the
  * act in view (and, during a scroll, of the next act) every frame and morphs particles between them,
@@ -47,6 +47,6 @@ export const SLOT = {
   green: 6, // split-or-enrich project
   pale: 7, // near-white neutral
   hot: 8, // warm orange
-  cold: 9, // saturated blue
+  cold: 9, // saturated blue — backreaction project; the published value in its balance
 } as const;
 export type Slot = (typeof SLOT)[keyof typeof SLOT];

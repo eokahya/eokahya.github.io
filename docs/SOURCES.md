@@ -183,9 +183,17 @@ Kaynaklar, 2 Ekim 2026'da tarayıcıda ve kamuya açık YouTube izleme sayfalar�
 
 ## Projeler sayfası — 1 Kasım 2026
 
-- `src/data/projects.ts` (`/projects/`, `/tr/projeler/`): beş açık depo — `eokahya/claude-audits-quantum-gravity`, `claude-audits-conformal-scalar`, `moe-transformation-supervision-mnist-pilot`, `split-or-enrich-kronecker-expert-selection`, `gpt2-spectral-mean-causal-audit`.
+- `src/data/projects.ts` (`/projects/`, `/tr/projeler/`): ilk beş açık depo (altıncısı aşağıda) — `eokahya/claude-audits-quantum-gravity`, `claude-audits-conformal-scalar`, `moe-transformation-supervision-mnist-pilot`, `split-or-enrich-kronecker-expert-selection`, `gpt2-spectral-mean-causal-audit`.
 - Her cümle ve sayı ilgili deponun README/README_TR ve bulgu/sonuç dosyalarına karşı iki bağımsız ajanla (çıkarım + şüpheci doğrulama) ve ayrıca içerik QA'sıyla denetlendi. Eğitmen incelemesiyle üç düzeltme yapıldı: split-or-enrich için "eşdeğerlik" ima eden ifadeler kaldırıldı (önceden konan ek fayda koşulu sağlanamadı); GPT-2 ana SVD karşılaştırmasında iki vekilin de büyük hata bıraktığı (RMS 1,275 / 1,301; özgün yanıt RMS 1,758, README tablosu) açıkça yazıldı ve PCA + ortalama ikincil kolu ayrı tutuldu; %13,8 / %15,3 yanıt vektörünün bağıl hatasıdır, işlevin kaybolan yüzdesi değildir; fizik özetleri sadeleştirildi, teknik ayrıntı "Ayrıntılar" bölümüne alındı.
 - Parçacık animasyonları şematiktir (veri grafiği değildir); her projede düğme, şemayı varsayılan görünümden karşılaştırma görünümüne geçirir. Sonucu her zaman metin söyler.
+
+## Proje VI: kütleçekimsel geri tepki — 30 Kasım 2026
+
+- Atlas girdisi (`src/data/projects.ts`, VI) ve etkileşimli rehber (`/projects/gravitational-backreaction/`, `/tr/projeler/kutlecekimsel-geri-tepki/`): depo `eokahya/quantum-gravitational-backreaction-reassessment`, commit `88850c3` (manuscript.tex, ward.tex, print-notes.tex, README.md, ERRATA.md, direct/ledger-extracts.md). Tüm sayılar bu dosyalardan; yüzde ve oranlar sayfanın aritmetiği.
+- Rehberin metni, her bölümü ayrı ajanların kaynaklara karşı denetlediği iki turdan geçti (olgular TR/EN, adillik ve kapsam). Ayrıca `checks/verify_archive.py` bu commit'te yeniden çalıştırıldı: 14/14 geçti (13'ü birebir; (2f) süre alanları maskelendikten sonra).
+- Kronolojide tarih yalnızca kayıtta yazılıysa verildi: 26 Ekim (A3, ledger), 17 Kasım (Continuation 12, ledger), 23 Kasım (Antigravity raporu), 25 Kasım (Claude eki, el yazması, ilk commit'ler), 30 Kasım (İngilizce arşiv `88850c3`). Öteki adımların sırası görev etiketlerinden.
+- "İki ilmek" bölümündeki karşılaştırma: V. Chandrasekaran, arXiv:2611.34924v1 (25 Kasım 2026), PDF metni okundu: geri tepki Bölüm 6.2'de bir ilmeğe kadar genel biçimde (Denk. 6.13, 6.16); belirli bir kozmolojik arka planda değerlendirme ve iki ilmek hesabı yok; "two loops" yalnızca düz uzay 2→2 karşı-terimi bağlamında; teşekkür bölümünde GPT-6 Astra ile ~400M token.
+- Açılış animasyonu ve atlas terazisi şematiktir; açılıştaki yavaşlama bilerek abartılıdır (metinde yazılı). Codex'in 30 Kasım'da eklediği ayrı "companion" kartı ve sayfası bu sürümle değiştirildi.
 
 ## Özgeçmişler (CV) — 2 Ekim 2026
 

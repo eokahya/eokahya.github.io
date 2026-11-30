@@ -1,0 +1,1006 @@
+<div class="qb-wrap">
+
+<nav class="qb-trail" aria-label="%%TRAIL_LABEL%%"><a href="%%PROJECTS_URL%%"><span lang="tr">Projeler</span><span lang="en">Projects</span></a><span aria-hidden="true"> / </span><span>VI</span></nav>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="eyebrow"><span lang="tr">Proje VI · Fizik yeniden değerlendirmesi · 2026</span><span lang="en">Project VI · Physics reassessment · 2026</span></div>
+  <h1 lang="tr">Geri tepki enflasyonu hâlâ yavaşlatıyor mu?</h1>
+  <h1 lang="en">Does backreaction still slow inflation?</h1>
+  <p class="lede" lang="tr">Evet: ortalama metrikten okunan genişleme hızı iki ilmekte yine azalıyor. Ama öndeki katsayı <strong>1/6</strong> değil <strong>13</strong> çıkıyor. Aynı bağlaşımda ve aynı sürede bu, 78 kat daha büyük bir azalma demek. Farkın tamamı tek bir Feynman grafiğinin katkısından geliyor.</p>
+  <p class="lede" lang="en">Yes: the expansion rate read off the mean metric still decreases at two loops. But the leading coefficient comes out as <strong>13</strong>, not <strong>1/6</strong>. At the same coupling and elapsed time that is a decrease 78 times larger. The whole difference comes from the contribution of a single Feynman graph.</p>
+  <figure class="grav-hero">
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">1996 makalelerinin temel fikri: kuantum ilmekleri genişlemeyi kendiliğinden frenler</span><span lang="en">The heart of the 1996 papers: quantum loops brake the expansion by themselves</span></div>
+          <div class="fig-sub"><span lang="tr">Tsamis ve Woodard’ın fiziksel resmi, canlandırma olarak; ölçeksiz ve bilerek abartılı</span><span lang="en">Tsamis and Woodard’s physical picture, animated; not to scale and deliberately exaggerated</span></div>
+        </div>
+        <div class="seg" role="group" aria-label="Geri tepki||Backreaction">
+          <button type="button" data-grav="off" aria-pressed="false"><span lang="tr">Geri tepki yok</span><span lang="en">No backreaction</span></button>
+          <button type="button" data-grav="on" aria-pressed="true"><span lang="tr">Geri tepki ile</span><span lang="en">With backreaction</span></button>
+        </div>
+      </div>
+      <canvas id="grav-canvas" aria-hidden="true"></canvas>
+      <div class="controls" style="margin-top:10px">
+        <button type="button" class="qb-btn" id="grav-restart"><span lang="tr">Baştan başlat</span><span lang="en">Restart</span></button>
+        <button type="button" class="qb-btn" id="grav-pause" aria-pressed="false"><span lang="tr">Duraklat</span><span lang="en">Pause</span></button>
+        <span class="readout" id="grav-read" aria-live="off"></span>
+      </div>
+      <figcaption>
+        <span lang="tr">Noktalar uzayla birlikte taşınan işaretlerdir; aralarındaki uzaklık enflasyonla üstel büyür. Kesikli çember ufuktur (Hubble uzunluğu 1/<i class="m">H</i>). Genişleme, boşluktaki graviton dalgalanmalarını ufkun dışına taşır; orada gerilir ve donarlar (turuncu dalgacıklar). Her yeni katlanmada (e-fold) yeni modlar katılır. TW’nin resminde bunların kendi kütleçekimi birbirini çeker ve bu çekim genişlemeye karşı çalışır; birikim sürdükçe etkin hız <i class="m">H</i><sub>eff</sub> azalır, bu da ufku biraz büyütür. Bu bir benzetmedir: hesap tek tek gravitonları izlemez; ortalama metrikten okunan genişleme hızına, <i class="m">H</i><sub>eff</sub>/<i class="m">H</i>’ye, −<i class="m">K h</i>(<i class="m">Ht</i>)² düzeltmesini verir. Gerçekte <i class="m">K</i> = (<i class="m">κH</i>/4π)⁴ çok küçüktür; buradaki yavaşlama görünsün diye bilerek büyütülmüştür.</span>
+        <span lang="en">The dots are markers carried along with space; the distance between them grows exponentially during inflation. The dashed circle is the horizon (the Hubble length 1/<i class="m">H</i>). The expansion carries graviton fluctuations of the vacuum beyond the horizon, where they are stretched and freeze (the orange wavelets). Every new e-fold adds new modes. In TW’s picture their self-gravity is attractive and works against the expansion; as they accumulate, the effective rate <i class="m">H</i><sub>eff</sub> decreases, which makes the horizon a little larger. This is an analogy: the calculation does not follow individual gravitons; it gives the correction −<i class="m">K h</i>(<i class="m">Ht</i>)² to the expansion rate <i class="m">H</i><sub>eff</sub>/<i class="m">H</i> read off the mean metric. In reality <i class="m">K</i> = (<i class="m">κH</i>/4π)⁴ is tiny; the slowing shown here is deliberately enlarged so that it can be seen.</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <p class="qb-credit"><span lang="tr">Emre O. Kahya · Physical Review D’ye gönderilmiş yazar ön baskısı; henüz hakem değerlendirmesinden geçmedi</span><span lang="en">Emre O. Kahya · author preprint submitted to Physical Review D; not yet peer reviewed</span></p>
+  <p class="qb-res">
+    <a class="qb-btn qb-btn--solid" href="%%PDF_URL%%"><span lang="tr">Makaleyi oku (PDF)</span><span lang="en">Read the preprint (PDF)</span></a>
+    <a class="qb-btn" href="%%REPO_URL%%"><span lang="tr">Kod, veriler ve hesap kayıtları</span><span lang="en">Code, data and calculation records</span></a>
+    <a class="qb-btn" href="#yol"><span lang="tr">Çalışma hangi sırayla yapıldı?</span><span lang="en">In what order was it done?</span></a>
+  </p>
+  <div class="qb-chips" role="group" aria-label="Kapsam||Scope">
+    <span class="chips-lab"><span lang="tr">Bu cümle şu koşullarla doğru:</span><span lang="en">This sentence holds under these conditions:</span></span>
+    <button type="button" class="chip" data-chip="gauge" aria-pressed="false"><span lang="tr">TW’nin ayarı ve başlangıç durumu</span><span lang="en">TW’s gauge and initial state</span></button>
+    <button type="button" class="chip" data-chip="mean" aria-pressed="false"><span lang="tr">ortalama metrik</span><span lang="en">mean metric</span></button>
+    <button type="button" class="chip" data-chip="cut" aria-pressed="false"><span lang="tr">sabit eş-hareketli kesme</span><span lang="en">fixed comoving cutoff</span></button>
+    <button type="button" class="chip" data-chip="deriv" aria-pressed="false"><span lang="tr">tam türev</span><span lang="en">exact derivative</span></button>
+    <button type="button" class="chip" data-chip="four" aria-pressed="false"><span lang="tr">dört boyut</span><span lang="en">four dimensions</span></button>
+    <button type="button" class="chip" data-chip="lead" aria-pressed="false"><span lang="tr">öndeki (<i class="m">Ht</i>)² terimi</span><span lang="en">leading (<i class="m">Ht</i>)² term</span></button>
+    <button type="button" class="chip" data-chip="pert" aria-pressed="false">13<i class="m">K</i>(<i class="m">Ht</i>)² ≪ 1</button>
+  </div>
+  <div class="chipnote" aria-live="polite">
+    <p data-chip-show="none"><span lang="tr">Bir koşula dokunun: o koşul kalkınca neyin değiştiğini ya da neyin bilinmediğini gösterir.</span><span lang="en">Select a condition to see what changes, or what is unknown, once it is dropped.</span></p>
+    <p data-chip-show="gauge" hidden><span lang="tr">Karşılaştırma TW’nin ayar sabitlemesinde ve başlangıç durumunda yapılır. Hesap kayıtlarına göre bu düzenlemede, alan-bağımlı bazı ayar değişimleri ortalama metrikten okunan hızı kaydırabilir; boyutsal düzenlemede durumun ne olduğu açık. Bu sayfa başka ayarlarla karşılaştırma yapmıyor.</span><span lang="en">The comparison is made in TW’s gauge fixing and initial state. According to the calculation record, in this regularization some field-dependent gauge variations can shift the rate read off the mean metric; whether this persists in dimensional regularization is open. This page makes no comparison with other gauges.</span></p>
+    <p data-chip-show="mean" hidden><span lang="tr"><i class="m">H</i><sub>eff</sub>, metriğin beklenen değerinden okunan hızdır; ölçülen bir gözlenebilir değildir. Değişmez bir genişleme gözlenebiliri kuruldu ve tek ilmekte hesaplandı (Tsamis–Woodard 2013; Miao–Tsamis–Woodard 2017); iki ilmekte henüz hesaplanmadı.</span><span lang="en"><i class="m">H</i><sub>eff</sub> is the rate read off the expectation value of the metric; it is not a measured observable. An invariant expansion observable has been constructed and evaluated at one loop (Tsamis–Woodard 2013; Miao–Tsamis–Woodard 2017); it has not yet been computed at two loops.</span></p>
+    <p data-chip-show="cut" hidden><span lang="tr">Kesme fiziksel uzunlukta sabit tutulur ve <i class="m">E</i> = <i class="m">E</i><sub>ph</sub> + <i class="m">L</i> ikamesi integrali alınmış polinomda tekdüze yapılırsa, <i class="m">L</i>² katsayısı sıfırlanır ve (288, −72)·<i class="m">L E</i><sub>ph</sub> terimi kalır. Bu yalnızca bir tanıdır; tam hesap yapılmadı.</span><span lang="en">If the cutoff is held fixed in physical length and the substitution <i class="m">E</i> = <i class="m">E</i><sub>ph</sub> + <i class="m">L</i> is made uniformly in the integrated polynomial, the <i class="m">L</i>² coefficient vanishes and a term (288, −72)·<i class="m">L E</i><sub>ph</sub> remains. This is only a diagnostic; the full calculation has not been done.</span></p>
+    <p data-chip-show="deriv" hidden><span lang="tr">Türevi alınmış paylardan düzenleyici kayması atılırsa <i class="m">h</i> = −3769/72 çıkar: işaret değişir ve (2b), (2c) grafiklerinde TW ile uyum kaybolur. Türev kuralı bu çalışmanın seçimidir; TW’nin ara adımlarını nasıl ele aldığı bilinmiyor.</span><span lang="en">If the regulator shift is dropped from differentiated numerators, <i class="m">h</i> = −3769/72: the sign reverses and the agreement with TW on graphs (2b) and (2c) is lost. The numerator rule is this work’s choice; how TW treated the intermediate steps is not known.</span></p>
+    <p data-chip-show="four" hidden><span lang="tr">Hesap dört boyutta, kesmeyle yapılır. Boyutsal düzenlemeyle yapılmış bir iki ilmek hesabı yok; (<i class="m">Ht</i>)² teriminin orada sağ kalıp kalmadığı ve katsayısı açık.</span><span lang="en">The calculation is done in four dimensions with a cutoff. No dimensionally regulated two-loop calculation exists; whether a (<i class="m">Ht</i>)² term survives there, and with what coefficient, is open.</span></p>
+    <p data-chip-show="lead" hidden><span lang="tr">13, geç zamanlardaki önde gelen (<i class="m">Ht</i>)² teriminin katsayısıdır. Aynı mertebedeki <i class="m">O</i>(<i class="m">Ht</i>) terimi ve daha yüksek ilmekler bu karşılaştırmanın dışındadır.</span><span lang="en">13 is the coefficient of the leading late-time (<i class="m">Ht</i>)² term. The <i class="m">O</i>(<i class="m">Ht</i>) term at the same order and higher loops are outside this comparison.</span></p>
+    <p data-chip-show="pert" hidden><span lang="tr">Karşılaştırma pertürbatif bölgede geçerlidir. Bu katsayı, enflasyonun bitip bitmediğini ya da ne zaman biteceğini söyleyemez.</span><span lang="en">The comparison holds in the perturbative regime. This coefficient cannot say whether, or when, inflation ends.</span></p>
+  </div>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">Terazi: iki büyük sayı, küçük bir fark</span><span lang="en">The balance: two large numbers, one small difference</span></div>
+          <div class="fig-sub"><span lang="tr">Kefelerde grafiklerin <i class="m">h</i> katsayısına katkıları duruyor</span><span lang="en">The pans hold each graph’s contribution to the coefficient <i class="m">h</i></span></div>
+        </div>
+        <div class="seg pubnew" role="group" aria-label="TW 1997 ya da bu çalışma||TW 1997 or this work">
+          <button type="button" data-bal="tw" data-k="tw" aria-pressed="false">TW 1997</button>
+          <button type="button" data-bal="new" data-k="new" aria-pressed="true"><span lang="tr">Bu çalışma</span><span lang="en">This work</span></button>
+        </div>
+      </div>
+      <div class="plot" id="balance"></div>
+      <figcaption id="balance-cap">
+        <span lang="tr">Solda genişlemeyi yavaşlatan katkılar, sağda karşı yönde çalışanlar. TW’de <span class="n">80,35</span>’e karşı <span class="n">80,19</span>: kiriş neredeyse yatay, fark 1/6. Doğrudan hesapta (2a) bloğu <span class="n">79,80</span>’den <span class="n">92,63</span>’e çıkıyor, diğer bloklar aynı kalıyor ve fark 13 oluyor. Çizim şematiktir; eğim <i class="m">h</i> ile orantılıdır.</span>
+        <span lang="en">Slowing contributions sit on the left, opposing ones on the right. In TW it is <span class="n">80.35</span> against <span class="n">80.19</span>: the beam is almost level and the difference is 1/6. In the direct calculation the (2a) block grows from <span class="n">79.80</span> to <span class="n">92.63</span>, the other blocks stay put, and the difference becomes 13. The drawing is schematic; the tilt is proportional to <i class="m">h</i>.</span>
+      </figcaption>
+    </div>
+  </figure>
+  <aside class="caveat">
+    <h3><span lang="tr">Terazi nerede yanıltır?</span><span lang="en">Where the balance misleads</span></h3>
+    <ul>
+      <li lang="tr">Gerçek bir ağırlık nasıl tartıldığına bağlı değildir; bu “ağırlıklar” bağlıdır. Türev kuralı değişince blokların üçü değişir ve kiriş öbür yana yatar. Tek tek grafik katkıları ayara ve düzenleyiciye bağlı ara sayılardır.</li>
+      <li lang="en">A real weight does not depend on how it is weighed; these “weights” do. Under the other numerator rule three of the blocks change and the beam tips the other way. Individual graph contributions are intermediate numbers that depend on gauge and regulator.</li>
+      <li lang="tr">Bir ağırlığın tek sayısı vardır; bir grafiğin iki: (<i class="m">α</i>, <i class="m">γ</i>). Terazi yalnızca (<i class="m">α</i> + 10<i class="m">γ</i>)/18 izdüşümünü gösterir.</li>
+      <li lang="en">A weight has one number; a graph has two, (<i class="m">α</i>, <i class="m">γ</i>). The balance shows only the projection (<i class="m">α</i> + 10<i class="m">γ</i>)/18.</li>
+      <li lang="tr">Kefeler birbirine karşı çalışan iki fiziksel etken değildir; yalnızca katsayıların işaretleridir. Daha büyük bir eğim, tek başına daha büyük bir fiziksel etki demek değildir.</li>
+      <li lang="en">The pans are not two physical agents pulling against each other; they are only the signs of coefficients. A larger tilt does not by itself mean a larger physical effect.</li>
+    </ul>
+  </aside>
+</div>
+
+
+<nav class="qb-toc" aria-label="Bölümler||Sections"><ol>
+  <li><a href="#soru"><span lang="tr">Soru</span><span lang="en">Question</span></a></li>
+  <li><a href="#yol"><span lang="tr">Yol haritası</span><span lang="en">Roadmap</span></a></li>
+  <li><a href="#yontem"><span lang="tr">Yöntem</span><span lang="en">Method</span></a></li>
+  <li><a href="#bulgu"><span lang="tr">Bulgu</span><span lang="en">Finding</span></a></li>
+  <li><a href="#recete"><span lang="tr">Türev kuralı</span><span lang="en">Numerator rule</span></a></li>
+  <li><a href="#korunum"><span lang="tr">Korunum</span><span lang="en">Conservation</span></a></li>
+  <li><a href="#yollar"><span lang="tr">Üç yol</span><span lang="en">Three routes</span></a></li>
+  <li><a href="#ward"><span lang="tr">Ward testi</span><span lang="en">Ward test</span></a></li>
+  <li><a href="#iki-ilmek"><span lang="tr">İki ilmek</span><span lang="en">Two loops</span></a></li>
+  <li><a href="#sinirlar"><span lang="tr">Sınırlar</span><span lang="en">Limits</span></a></li>
+  <li><a href="#emek"><span lang="tr">Kayıt</span><span lang="en">Record</span></a></li>
+</ol></nav>
+
+<!-- ============ 1 · THE QUESTION ============ -->
+<section id="soru">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Soru</span><span lang="en">The question</span></div>
+  <h2 lang="tr">Genişleyen bir evren kendi genişlemesini frenler mi?</h2>
+  <h2 lang="en">Can an expanding universe brake its own expansion?</h2>
+  <div class="qb-prose">
+    <p lang="tr">Kozmik enflasyon (şişme) sırasında evren üstel olarak genişler: ölçek çarpanı <i class="m">e</i><sup><i class="m">Ht</i></sup> gibi büyür ve <i class="m">H</i> genişleme hızı sabittir. Bu uzay-zamana de Sitter uzayı denir.</p>
+    <p lang="en">During cosmic inflation the universe expands exponentially: the scale factor grows like <i class="m">e</i><sup><i class="m">Ht</i></sup> and the expansion rate <i class="m">H</i> is constant. This spacetime is called de Sitter space.</p>
+    <p lang="tr">Kuantum kuramında uzay-zamanın kendisi de dalgalanır; bu dalgalanmaların kuantumlarına graviton denir. Gravitonlar birbirini çeker. Tsamis ve Woodard 1996–97’de şunu sordu: bu öz-etkileşim, onu doğuran genişlemeyi zamanla yavaşlatır mı? Kuantum dalgalanmalarının arka plandaki uzay-zamana yaptığı bu etkiye <em>geri tepki</em> denir.</p>
+    <p lang="en">In quantum theory spacetime itself fluctuates; the quanta of those fluctuations are gravitons. Gravitons attract one another. In 1996–97 Tsamis and Woodard asked whether this self-interaction gradually slows the very expansion that produces it. The effect of quantum fluctuations on the background spacetime is called <em>backreaction</em>.</p>
+    <p lang="tr">Hesaplanan nicelik, metriğin beklenen değerinden (ortalama metrikten) okunan etkin genişleme hızıdır, <i class="m">H</i><sub>eff</sub>. Önde gelen düzeltme şu biçimdedir:</p>
+    <p lang="en">The computed quantity is the effective expansion rate read off the expectation value of the metric (the mean metric), <i class="m">H</i><sub>eff</sub>. Its leading correction has the form</p>
+    <p class="eq-display" tabindex="0"><i>H</i><sub>eff</sub>/<i>H</i> = 1 − <i>K</i> <i>h</i> (<i>Ht</i>)² + … , &nbsp;&nbsp; <i>K</i> = (<i>κH</i>/4π)⁴, &nbsp;&nbsp; <i>κ</i>² = 16π<i>G</i></p>
+    <p lang="tr">Pertürbasyon kuramının geçerli olduğu yerde <i class="m">K</i> küçüktür; ama (<i class="m">Ht</i>)² zamanla büyür. Zamanla büyüyen böyle düzeltmelere <em>seküler</em> denir. TW tek ilmekte seküler bir yavaşlama olmadığını buldu; bu çalışma da bu ayarda tek ilmekte önde gelen bir seküler yavaşlama bulmuyor. Etki iki ilmekte başlıyor ve tek bir sayıyla özetleniyor: <i class="m">h</i>. Pozitif <i class="m">h</i>, bu mertebede daha yavaş genişleme demek. TW <i class="m">h</i> = 1/6 bildirdi; bu çalışma aynı hesabı grafik grafik yeniden yapıyor.</p>
+    <p lang="en">Where perturbation theory applies <i class="m">K</i> is small, but (<i class="m">Ht</i>)² grows with time. Corrections that grow with time are called <em>secular</em>. TW reported no secular slowing at one loop, and this work likewise finds no leading one-loop secular slowdown in this gauge. The effect starts at two loops and is summarized by a single number, <i class="m">h</i>. A positive <i class="m">h</i> means slower expansion at this order. TW reported <i class="m">h</i> = 1/6; this work redoes the same calculation graph by graph.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">Aynı bağlaşım, aynı süre, iki katsayı</span><span lang="en">Same coupling, same time, two coefficients</span></div>
+          <div class="fig-sub"><span lang="tr">Öndeki düzeltme −<i class="m">K h</i>(<i class="m">Ht</i>)²; imleci grafiğin üzerinde gezdirin</span><span lang="en">The leading correction −<i class="m">K h</i>(<i class="m">Ht</i>)²; move the pointer over the plot</span></div>
+        </div>
+        <div class="legend">
+          <span class="k"><span class="sw line qb-pub"></span><span lang="tr">TW, <i class="m">h</i> = 1/6</span><span lang="en">TW, <i class="m">h</i> = 1/6</span></span>
+          <span class="k"><span class="sw line new"></span><span lang="tr">bu çalışma, <i class="m">h</i> = 13</span><span lang="en">this work, <i class="m">h</i> = 13</span></span>
+        </div>
+      </div>
+      <div class="plot" id="curves"></div>
+      <figcaption id="curves-cap">
+        <span lang="tr">Yatay eksen √<i class="m">K</i>·<i class="m">Ht</i> olduğu için eğriler <i class="m">K</i>’nin değerinden bağımsızdır. <i class="m">h</i> = 1/6 eğrisi eksenden neredeyse ayrılmıyor; <i class="m">h</i> = 13 eğrisi her noktada onun 78 katı. Karşılaştırma yalnızca 13<i class="m">K</i>(<i class="m">Ht</i>)² ≪ 1 iken anlamlıdır; düşey çizgi bu çarpımın <span class="n">0,1</span> olduğu yeri gösterir (eşik bu sayfanın seçimidir). Eğriler yalnızca geç zamanlardaki önde gelen terimi çizer; <i class="m">O</i>(<i class="m">Ht</i>) terimi gösterilmez ve makale <i class="m">K</i> için sayısal bir değer vermez.</span>
+        <span lang="en">Because the horizontal axis is √<i class="m">K</i>·<i class="m">Ht</i>, the curves do not depend on the value of <i class="m">K</i>. The <i class="m">h</i> = 1/6 curve barely leaves the axis; the <i class="m">h</i> = 13 curve is 78 times it at every point. The comparison is meaningful only while 13<i class="m">K</i>(<i class="m">Ht</i>)² ≪ 1; the vertical line marks where that product reaches <span class="n">0.1</span> (a threshold chosen by this page). The curves show only the leading late-time term; the <i class="m">O</i>(<i class="m">Ht</i>) term is not shown, and the manuscript quotes no numerical value for <i class="m">K</i>.</span>
+      </figcaption>
+    </div>
+  </figure>
+</section>
+
+
+<!-- ============ ROADMAP ============ -->
+<section id="yol">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Yol haritası</span><span lang="en">Roadmap</span></div>
+  <h2 lang="tr">Çalışma hangi sırayla yapıldı?</h2>
+  <h2 lang="en">In what order was the work done?</h2>
+  <div class="qb-prose">
+    <p lang="tr">Aşağıdaki adımlar hesap kayıtlarındaki sırayı izler. Gün yalnızca kayıtta yazılı olduğunda verilmiştir; öteki adımlarda ay aralığı sıradan çıkarılmıştır. Sıra, görev etiketlerinden ve kayıtlardaki göndermelerden gelir. Üstteki ölçek, hesabın o adımda <i class="m">h</i> için ne söylediğini gösterir.</p>
+    <p lang="en">The steps below follow the order in the calculation records. A day is given only where a record states one; for the other steps the month range is inferred from their order, which comes from task labels and cross-references in the records. The scale on top shows what the calculation said about <i class="m">h</i> at that step.</p>
+  </div>
+  <figure>
+    <div class="fig tl-fig">
+      <div class="tl-meter">
+        <div class="tl-meter__head">
+          <div class="fig-title"><span lang="tr">O adımda hesabın söylediği <i class="m">h</i></span><span lang="en">What the calculation said about <i class="m">h</i> at that step</span></div>
+          <button type="button" class="qb-btn" id="tl-play"><span lang="tr">Adımları oynat</span><span lang="en">Play the steps</span></button>
+        </div>
+        <div class="plot" id="tl-scale"></div>
+        <p class="qb-note" id="tl-read" aria-live="polite"></p>
+      </div>
+      <ol class="tl" id="timeline">
+      <li class="tl-step" data-step="1" data-h="1/6" data-tone="pub">
+        <button type="button" class="tl-btn" aria-expanded="true" aria-controls="tl-b1">
+          <span class="tl-dot" aria-hidden="true">1</span>
+          <span class="tl-date"><span lang="tr">1980 – Kasım 2026</span><span lang="en">1980 – November 2026</span></span>
+          <span class="tl-title"><span lang="tr">Başlangıç noktası: yayımlanmış hesaplar</span><span lang="en">Starting point: the published calculations</span></span>
+        </button>
+        <div class="tl-body" id="tl-b1">
+          <p><span lang="tr">Capper (1980) düz uzayda tek ilmekli graviton öz-enerjisini hesapladı. Tsamis ve Woodard (1996–97) de Sitter’de tek ilmekte seküler yavaşlama bulmadı, iki ilmekte <i class="m">h</i> = 1/6 buldu ve tek ilmekli öz-enerjiyi tablolaştırdı. Kasım 2026’da Yeşilyurt, Tsamis ve Woodard boyutsal düzenlemeli bir öz-enerji yayımladı (arXiv:2611.02120v1).</span><span lang="en">Capper (1980) computed the one-loop graviton self-energy in flat space. Tsamis and Woodard (1996–97) found no secular slowing at one loop in de Sitter, found <i class="m">h</i> = 1/6 at two loops, and tabulated the one-loop self-energy. In November 2026 Yeşilyurt, Tsamis and Woodard posted a dimensionally regulated self-energy (arXiv:2611.02120v1).</span></p>
+          <a class="tl-link" href="#soru"><span lang="tr">Bu adımın ayrıntısı →</span><span lang="en">Details of this step →</span></a>
+        </div>
+      </li>
+      <li class="tl-step" data-step="2">
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-b2">
+          <span class="tl-dot" aria-hidden="true">2</span>
+          <span class="tl-date"><span lang="tr">26 Ekim 2026</span><span lang="en">26 October 2026</span></span>
+          <span class="tl-title"><span lang="tr">Önce tek ilmekte makineyi ayarlamak</span><span lang="en">First, calibrate the machinery at one loop</span></span>
+        </button>
+        <div class="tl-body" id="tl-b2">
+          <p><span lang="tr">Doğrudan hesabın araçları önce bilinen sonuçlara karşı sınandı: TW’nin tek ilmek formülleri, iribaşlar ve dış bacak (44 kontrol). Öz-enerji eylemden kontrakte edildi ve TW Tablo 4a,b’nin 42 katsayısının 42’sini dört test çiftinde verdi (kayıtta 26 Ekim’de tamamlanmış). Aynı adımda TW (5.2b)’deki basılı katsayıların yarı değerde olduğu görüldü.</span><span lang="en">The tools of the direct calculation were first tested against known results: TW’s one-loop formulas, the tadpoles and the external leg (44 checks). The self-energy was contracted from the action and gave 42 of 42 coefficients of TW Tables 4a,b at four test pairs (recorded as completed on 26 October). The same step showed that the coefficients printed in TW (5.2b) are halved.</span></p>
+          <a class="tl-link" href="#yontem"><span lang="tr">Bu adımın ayrıntısı →</span><span lang="en">Details of this step →</span></a>
+        </div>
+      </li>
+      <li class="tl-step" data-step="3" data-h="-3769/72" data-tone="alt">
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-b3">
+          <span class="tl-dot" aria-hidden="true">3</span>
+          <span class="tl-date"><span lang="tr">Ekim–Kasım 2026</span><span lang="en">October–November 2026</span></span>
+          <span class="tl-title"><span lang="tr">İki ilmek, ilk deneme: kaymasız pay</span><span lang="en">Two loops, first attempt: unshifted numerator</span></span>
+        </button>
+        <div class="tl-body" id="tl-b3">
+          <p><span lang="tr">(2a)–(2d) grafiklerinin köşeleri kontrakte edildi ve iç zamanlar integre edildi. Türev paylarında düzenleyici kayması atıldığında toplam <i class="m">h</i> = −3769/72 ≈ −52,35 ve <i class="m">λ</i> = 1399/12 çıktı. (2b) ve (2c) TW’nin değerlerini tutmadı; yerel öz-enerji eklemelerinin taranması da kaymasız paylarda bazı kuvvet ıraksak yerel terimlerin sonlu bir öndeki-logaritma artığı bıraktığını gösterdi. Bu, kuralın sorgulanmasına yol açtı.</span><span lang="en">The vertices of graphs (2a)–(2d) were contracted and the internal times integrated. With the regulator shift dropped from differentiated numerators, the total came out as <i class="m">h</i> = −3769/72 ≈ −52.35 with <i class="m">λ</i> = 1399/12. (2b) and (2c) did not match TW’s values, and a scan of local self-energy insertions showed that with unshifted numerators some power-divergent local terms leave a finite leading-log residue. This put the rule in question.</span></p>
+          <a class="tl-link" href="#recete"><span lang="tr">Bu adımın ayrıntısı →</span><span lang="en">Details of this step →</span></a>
+        </div>
+      </li>
+      <li class="tl-step" data-step="4" data-h="13" data-tone="new">
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-b4">
+          <span class="tl-dot" aria-hidden="true">4</span>
+          <span class="tl-date"><span lang="tr">17 Kasım 2026</span><span lang="en">17 November 2026</span></span>
+          <span class="tl-title"><span lang="tr">Tam türev: (2b) ve (2c) artık TW ile buluşuyor</span><span lang="en">Exact derivative: (2b) and (2c) now meet TW</span></span>
+        </button>
+        <div class="tl-body" id="tl-b4">
+          <p><span lang="tr">Türev payları düzenlenmiş çizgilerin tam türevi olarak alındı. (2b), (2c) ve (2d) TW’nin değerlerini tam olarak verdi ((2d) her iki kuralda da tutuyor); (2a) ayrıldı: (−576, 673/3). Toplam <i class="m">h</i> = 13 ve korunum tanısı <i class="m">λ</i> = 0.</span><span lang="en">Differentiated numerators were taken as exact derivatives of the regulated lines. (2b), (2c) and (2d) reproduced TW exactly ((2d) agrees under either rule); (2a) differed: (−576, 673/3). The total is <i class="m">h</i> = 13 with conservation diagnostic <i class="m">λ</i> = 0.</span></p>
+          <a class="tl-link" href="#bulgu"><span lang="tr">Bu adımın ayrıntısı →</span><span lang="en">Details of this step →</span></a>
+        </div>
+      </li>
+      <li class="tl-step" data-step="5" data-h="13" data-tone="new">
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-b5">
+          <span class="tl-dot" aria-hidden="true">5</span>
+          <span class="tl-date"><span lang="tr">Kasım 2026</span><span lang="en">November 2026</span></span>
+          <span class="tl-title"><span lang="tr">Sayısal sınamalar ve tanılar</span><span lang="en">Numerical tests and diagnostics</span></span>
+        </button>
+        <div class="tl-body" id="tl-b5">
+          <p><span lang="tr">(2a)’nın 252 ana integral türü kütüphaneden bağımsız uzaysal ve zamansal sayısal hesaplarla sınandı. Sonlu farkın tamamı <i class="m">L</i>² katsayısına yüklenirse koşullu duyarlılık |Δ<i class="m">h</i>| ≲ 1,36. Kesmeyi fiziksel uzunlukta tutmanın etkisi bir tanıyla incelendi.</span><span lang="en">The 252 master integral types of (2a) were tested with spatial and time numerics independent of the library. Assigning the whole finite discrepancy to the <i class="m">L</i>² coefficient gives a conditional sensitivity |Δ<i class="m">h</i>| ≲ 1.36. A diagnostic examined the effect of holding the cutoff fixed in physical length.</span></p>
+          <a class="tl-link" href="#sinirlar"><span lang="tr">Bu adımın ayrıntısı →</span><span lang="en">Details of this step →</span></a>
+        </div>
+      </li>
+      <li class="tl-step" data-step="6" data-h="13" data-tone="new">
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-b6">
+          <span class="tl-dot" aria-hidden="true">6</span>
+          <span class="tl-date"><span lang="tr">23–25 Kasım 2026</span><span lang="en">23–25 November 2026</span></span>
+          <span class="tl-title"><span lang="tr">İki yerleştirme yolu aynı (2a)’yı veriyor</span><span lang="en">Two insertion routes give the same (2a)</span></span>
+        </button>
+        <div class="tl-body" id="tl-b6">
+          <p><span lang="tr">Antigravity yolu (raporu 23 Kasım tarihli) ve Claude yolu (eki 25 Kasım tarihli), 1996 öz-enerjisinin YTW bazındaki temsillerinden hayaleti çıkarıp dış integrali yaptı. İkisi de (2a) = (−576, 673/3) verdi. Üç yol aynı projeye aittir; kör bir tekrar değildir.</span><span lang="en">The Antigravity route (report dated 23 November) and the Claude route (addendum dated 25 November) subtracted the ghost from representations of the 1996 self-energy in the YTW basis and did the outer integral. Both gave (2a) = (−576, 673/3). The three routes belong to one project; this is not a blind replication.</span></p>
+          <a class="tl-link" href="#yollar"><span lang="tr">Bu adımın ayrıntısı →</span><span lang="en">Details of this step →</span></a>
+        </div>
+      </li>
+      <li class="tl-step" data-step="7">
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-b7">
+          <span class="tl-dot" aria-hidden="true">7</span>
+          <span class="tl-date"><span lang="tr">Kasım 2026</span><span lang="en">November 2026</span></span>
+          <span class="tl-title"><span lang="tr">Tek ilmekte ayrı bir soru: Ward testi</span><span lang="en">A separate one-loop question: the Ward test</span></span>
+        </button>
+        <div class="tl-body" id="tl-b7">
+          <p><span lang="tr">YTW v1’de basılı yerel-olmayan toplam, uzay-benzeri iki çiftte iki bacaklı Ward özdeşliğine sokuldu. Tablo 7 satır 18’in iki okuması da sıfırdan farklı artık verdi; aynı bazda yazılmış 1996 toplamı sıfır verdi. Tablo 6 satır 21’de beş çarpanı ayrıca belirlendi.</span><span lang="en">The nonlocal total printed in YTW v1 was put into the two-leg Ward identity at two spacelike pairs. Both readings of Table 7 row 18 gave a nonzero residual; the 1996 total written in the same basis gave zero. A factor of five in Table 6 row 21 was isolated separately.</span></p>
+          <a class="tl-link" href="#ward"><span lang="tr">Bu adımın ayrıntısı →</span><span lang="en">Details of this step →</span></a>
+        </div>
+      </li>
+      <li class="tl-step" data-step="8" data-h="13" data-tone="new">
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-b8">
+          <span class="tl-dot" aria-hidden="true">8</span>
+          <span class="tl-date"><span lang="tr">25 Kasım 2026</span><span lang="en">25 November 2026</span></span>
+          <span class="tl-title"><span lang="tr">Makale ve hesap arşivi</span><span lang="en">Manuscript and calculation archive</span></span>
+        </button>
+        <div class="tl-body" id="tl-b8">
+          <p><span lang="tr">El yazması bu tarihli taslak olarak yazıldı ve hesap arşivi GitHub’a konuldu; makalenin atıf yaptığı hesap anlık görüntüsü <code>527f5f3</code>. Arşivdeki eski kayıtların bugün nasıl okunması gerektiği ERRATA.md’de yazılı.</span><span lang="en">The manuscript was written as a draft with this date and the calculation archive was put on GitHub; the calculation snapshot cited in the manuscript is <code>527f5f3</code>. ERRATA.md explains how the older records in the archive should be read today.</span></p>
+          <a class="tl-link" href="#emek"><span lang="tr">Bu adımın ayrıntısı →</span><span lang="en">Details of this step →</span></a>
+        </div>
+      </li>
+      <li class="tl-step" data-step="9" data-h="13" data-tone="new">
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-b9">
+          <span class="tl-dot" aria-hidden="true">9</span>
+          <span class="tl-date"><span lang="tr">30 Kasım 2026</span><span lang="en">30 November 2026</span></span>
+          <span class="tl-title"><span lang="tr">İngilizce arşiv, yeniden çalıştırılan kontroller, bu sayfa</span><span lang="en">English archive, re-run checks, this page</span></span>
+        </button>
+        <div class="tl-body" id="tl-b9">
+          <p><span lang="tr">Arşivin İngilizce baskısı yayımlandı (<code>88850c3</code>). Bu sayfa hazırlanırken Python regresyon takımı o commit’te yeniden çalıştırıldı: 14 kontrolün 14’ü geçti. Uzun iki ilmek integralleri ve Wolfram hesapları yeniden çalıştırılmadı.</span><span lang="en">The English edition of the archive was published (<code>88850c3</code>). While this page was prepared, the Python regression suite was re-run at that commit: 14 of 14 checks passed. The long two-loop integrations and the Wolfram computations were not re-run.</span></p>
+          <a class="tl-link" href="#emek"><span lang="tr">Bu adımın ayrıntısı →</span><span lang="en">Details of this step →</span></a>
+        </div>
+      </li>
+      </ol>
+      <figcaption><span lang="tr">Turuncu: bu çalışmanın tam türev değeri. Mavi: TW’nin yayımlanan değeri. Yeşil: sonradan bırakılan kaymasız pay kuralı. Ölçek <i class="m">h</i> için doğrusaldır; tek ilmek adımlarında iki ilmek değeri değişmediği için işaretçi yerinde durur.</span><span lang="en">Orange: this work’s exact-derivative value. Blue: TW’s published value. Green: the unshifted-numerator rule that was later set aside. The scale is linear in <i class="m">h</i>; during one-loop steps the two-loop value does not change, so the marker stays put.</span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<!-- ============ 2 · METHOD ============ -->
+<section id="yontem">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Yöntem</span><span lang="en">Method</span></div>
+  <h2 lang="tr">Altı grafikten tek sayıya</h2>
+  <h2 lang="en">From six graphs to one number</h2>
+  <div class="qb-prose">
+    <p lang="tr">İki ilmekte metriğin beklenen değerine altı Feynman grafiği katkı verir. Dalgalı çizgiler graviton, kesikli ve oklu çizgiler hayalet çizgileridir (hayaletler, ayar sabitlemenin gerektirdiği yardımcı alanlardır). Her grafikte dış çizgi kesilir; geriye <i class="m">x</i> köşesindeki kaynak kalır.</p>
+    <p lang="en">At two loops six Feynman graphs contribute to the expectation value of the metric. Wavy lines are gravitons; dashed lines with arrows are ghosts (auxiliary fields required by gauge fixing). In each graph the external line is amputated, leaving a source at the vertex <i class="m">x</i>.</p>
+    <p lang="tr">Zaman değişkeni <i class="m">u</i> = <i class="m">H</i><sup>−1</sup><i class="m">e</i><sup>−<i class="m">Ht</i></sup> ve <i class="m">L</i> = ln(<i class="m">Hu</i>) = −<i class="m">Ht</i> olduğundan, <i class="m">L</i>² terimi (<i class="m">Ht</i>)² demektir. Her grafik, kaynağın <i class="m">u</i><sup>−4</sup><i class="m">L</i>² teriminin iki izdüşümünü verir: düz-iz <i class="m">α</i> ve zaman-zaman <i class="m">γ</i>. Bu iki sayıdan <i class="m">h</i>’ye dört adımda gidilir.</p>
+    <p lang="en">The time variable is <i class="m">u</i> = <i class="m">H</i><sup>−1</sup><i class="m">e</i><sup>−<i class="m">Ht</i></sup> and <i class="m">L</i> = ln(<i class="m">Hu</i>) = −<i class="m">Ht</i>, so an <i class="m">L</i>² term means (<i class="m">Ht</i>)². Each graph yields two projections of the <i class="m">u</i><sup>−4</sup><i class="m">L</i>² term of the source: the flat trace <i class="m">α</i> and the time-time component <i class="m">γ</i>. Four steps lead from these two numbers to <i class="m">h</i>.</p>
+  </div>
+
+  <figure>
+    <div class="chain-pick">
+      <span class="chain-pick__lab"><span lang="tr">Bir girdi seçin, sayılar zincirden geçsin:</span><span lang="en">Pick an input and watch it pass through the chain:</span></span>
+      <div class="seg" id="chain-pick" role="group" aria-label="Zincirin girdisi||Input to the chain"></div>
+    </div>
+    <div class="chain">
+      <div>
+        <div class="step"><span lang="tr">Adım 1</span><span lang="en">Step 1</span></div>
+        <div class="qb-what"><span lang="tr">Grafikler → kaynak</span><span lang="en">Graphs → source</span></div>
+        <div class="qb-eq">(<i>α<sub>i</sub></i>, <i>γ<sub>i</sub></i>) · 𝒩<i>u</i><sup>−4</sup><i>L</i>²</div>
+        <div class="why"><span lang="tr">Birim 𝒩 = <i class="m">κ</i>⁴<i class="m">H</i>²/(2⁷π⁴). Grafik başına iki sayı.</span><span lang="en">The unit is 𝒩 = <i class="m">κ</i>⁴<i class="m">H</i>²/(2⁷π⁴). Two numbers per graph.</span></div>
+        <div class="chain-val" data-cv="1" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="step"><span lang="tr">Adım 2</span><span lang="en">Step 2</span></div>
+        <div class="qb-what"><span lang="tr">Gecikmeli yayılma</span><span lang="en">Retarded propagation</span></div>
+        <div class="qb-eq"><i>G<sub>A</sub></i>[<i>u</i><sup>−4</sup><i>L</i>²]/<i>H</i>² = <i>L</i>³/9 + …<br><i>G<sub>C</sub></i>[<i>u</i><sup>−4</sup><i>L</i>²]/<i>H</i>² = −<i>L</i>²/2 + …</div>
+        <div class="why"><span lang="tr">Kaynak, başlangıç yüzeyinde sıfırlanan gecikmeli çözümlerle metriğe taşınır.</span><span lang="en">Retarded solutions that vanish on the initial surface carry the source into the metric.</span></div>
+        <div class="chain-val" data-cv="2" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="step"><span lang="tr">Adım 3</span><span lang="en">Step 3</span></div>
+        <div class="qb-what"><span lang="tr">Ortalama metrik</span><span lang="en">Mean metric</span></div>
+        <div class="qb-eq"><i>A</i> = <i>K A</i><sub>3</sub><i>L</i>³ + …<br><i>C</i> = <i>K C</i><sub>2</sub><i>L</i>² + …</div>
+        <div class="why"><span lang="tr"><i class="m">A</i> = −4<i class="m">G<sub>A</sub></i>[<i class="m">a</i>] + <i class="m">G<sub>C</sub></i>[3<i class="m">a</i> + <i class="m">c</i>], <i class="m">C</i> = <i class="m">G<sub>C</sub></i>[3<i class="m">a</i> + <i class="m">c</i>]. Buradan <i class="m">A</i><sub>3</sub> = −4<i class="m">â</i>/9, <i class="m">C</i><sub>2</sub> = −(3<i class="m">â</i> + <i class="m">ĉ</i>)/2; <i class="m">â</i> = ⅔(<i class="m">α</i> + <i class="m">γ</i>), <i class="m">ĉ</i> = 2<i class="m">γ</i>.</span><span lang="en"><i class="m">A</i> = −4<i class="m">G<sub>A</sub></i>[<i class="m">a</i>] + <i class="m">G<sub>C</sub></i>[3<i class="m">a</i> + <i class="m">c</i>], <i class="m">C</i> = <i class="m">G<sub>C</sub></i>[3<i class="m">a</i> + <i class="m">c</i>]. Hence <i class="m">A</i><sub>3</sub> = −4<i class="m">â</i>/9, <i class="m">C</i><sub>2</sub> = −(3<i class="m">â</i> + <i class="m">ĉ</i>)/2, with <i class="m">â</i> = ⅔(<i class="m">α</i> + <i class="m">γ</i>), <i class="m">ĉ</i> = 2<i class="m">γ</i>.</span></div>
+        <div class="chain-val" data-cv="3" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="step"><span lang="tr">Adım 4</span><span lang="en">Step 4</span></div>
+        <div class="qb-what"><span lang="tr">Genişleme hızı</span><span lang="en">Expansion rate</span></div>
+        <div class="qb-eq"><i>h<sub>i</sub></i> = (3<i>A</i><sub>3,<i>i</i></sub> − <i>C</i><sub>2,<i>i</i></sub>)/2<br>&nbsp;&nbsp;&nbsp; = (<i>α<sub>i</sub></i> + 10<i>γ<sub>i</sub></i>)/18</div>
+        <div class="why"><span lang="tr"><i class="m">H</i><sub>eff</sub>/<i class="m">H</i> = (1 − <i class="m">C</i>)<sup>−1/2</sup>[1 − <i class="m">uA′</i>/(2(1 + <i class="m">A</i>))] ifadesinin önde gelen seküler kısmı.</span><span lang="en">The leading secular part of <i class="m">H</i><sub>eff</sub>/<i class="m">H</i> = (1 − <i class="m">C</i>)<sup>−1/2</sup>[1 − <i class="m">uA′</i>/(2(1 + <i class="m">A</i>))].</span></div>
+        <div class="chain-val" data-cv="4" aria-live="polite"></div>
+      </div>
+    </div>
+  </figure>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">Altı grafik ve defterleri</span><span lang="en">The six graphs and their ledger</span></div>
+          <div class="fig-sub"><span lang="tr">Bir grafiğe dokunun: iki hesaptaki (<i class="m">α</i>, <i class="m">γ</i>) çiftini ve <i class="m">h</i>’ye katkısını gösterir</span><span lang="en">Select a graph to see its (<i class="m">α</i>, <i class="m">γ</i>) pair in both calculations and its contribution to <i class="m">h</i></span></div>
+        </div>
+        <div class="legend">
+          <span class="k"><span class="sw qb-pub"></span><span lang="tr">yayımlanan (TW)</span><span lang="en">published (TW)</span></span>
+          <span class="k"><span class="sw new"></span><span lang="tr">bu çalışma</span><span lang="en">this work</span></span>
+        </div>
+      </div>
+      <div class="gal" id="gallery"></div>
+      <div class="qb-detail" id="detail"></div>
+      <div class="tbl-scroll" tabindex="0" style="margin-top:16px">
+        <table id="ledger">
+          <thead><tr>
+            <th><span lang="tr">Grafik</span><span lang="en">Graph</span></th>
+            <th>(<i class="m">α</i>, <i class="m">γ</i>) TW</th>
+            <th>(<i class="m">α</i>, <i class="m">γ</i>) <span lang="tr">doğrudan</span><span lang="en">direct</span></th>
+            <th><i class="m">h<sub>i</sub></i> TW</th>
+            <th><i class="m">h<sub>i</sub></i> <span lang="tr">doğrudan</span><span lang="en">direct</span></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <figcaption>
+        <span lang="tr">Grafikler TW Şekil 2’den yeniden çizildi. Tablodaki sayılar saf <i class="m">L</i>² katsayılarıdır (makalenin Tablo II’si); TW sütunu (3.50) ve (4.22) denklemlerinden, toplam satırı bu girdilerin aritmetiğinden gelir. Altı çizili hücreler iki hesap arasında değişen tek satırı gösterir.</span>
+        <span lang="en">The graphs are redrawn from TW Fig. 2. The table lists pure <i class="m">L</i>² coefficients (Table II of the manuscript); the TW column comes from their Eqs. (3.50) and (4.22), and the sum row is arithmetic on those inputs. Underlined cells mark the only row that differs between the two calculations.</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <div class="qb-prose" style="margin-top:22px">
+    <p class="qb-note" lang="tr"><strong>Ayrı bir baskı tutarsızlığı.</strong> TW’nin kendi kaynağını bu zincirle yaymak <i class="m">C</i><sub>2</sub> = 57 verir ve onların <i class="m">h</i> = 1/6 sonucunu geri üretir. TW (5.2b)’de basılı dört katsayı ise bunların yarısıdır: <span class="n">(319/6, 49/3, −52, 11)</span>, toplamı 57/2. TW’nin (5.3)’teki nihai sonucu 57 ile tutarlıdır; basılı 57/2 kullanılsaydı (varsayımsal olarak) <i class="m">h</i> = 173/12 çıkardı. Bu görünür baskı hatası, (2a)’daki farktan bağımsızdır.</p>
+    <p class="qb-note" lang="en"><strong>A separate inconsistency in print.</strong> Propagating TW’s own source through this chain gives <i class="m">C</i><sub>2</sub> = 57 and recovers their <i class="m">h</i> = 1/6. The four coefficients printed in TW (5.2b) are each half of that: <span class="n">(319/6, 49/3, −52, 11)</span>, summing to 57/2. TW’s final result in (5.3) is consistent with 57; using the printed 57/2 would (hypothetically) give <i class="m">h</i> = 173/12. This apparent printing error is independent of the difference in (2a).</p>
+  </div>
+</section>
+
+<!-- ============ 3 · FINDING ============ -->
+<section id="bulgu">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Bulgu</span><span lang="en">Finding</span></div>
+  <h2 lang="tr">Neredeyse sıfır: sonucu tek bir grafik belirliyor</h2>
+  <h2 lang="en">Almost zero: one graph decides the result</h2>
+  <div class="qb-prose">
+    <p lang="tr"><i class="m">h</i>, büyük sayıların küçük farkıdır. TW’de (2a) grafiği <span class="n">4309/54 ≈ 79,80</span> katkı verir; diğer grafiklerin toplamı <span class="n">−2150/27 ≈ −79,63</span>’tür. Geriye kalan 1/6, (2a) katkısının yalnızca binde ikisi kadardır.</p>
+    <p lang="en"><i class="m">h</i> is a small difference of large numbers. In TW the graph (2a) contributes <span class="n">4309/54 ≈ 79.80</span>, and all other graphs together contribute <span class="n">−2150/27 ≈ −79.63</span>. The remaining 1/6 is only about two parts in a thousand of the (2a) contribution.</p>
+    <p lang="tr">Doğrudan hesap (2a) için <span class="n">2501/27 ≈ 92,63</span> buluyor ve öteki grafikleri önde gelen logaritma kanalında aynen geri üretiyor. (2a)’daki yaklaşık %16’lık fark toplamı 78 katına çıkarıyor: Δ<i class="m">h</i> = 77/6. Yeni 13 de aynı türden bir farktır: <span class="n">92,63 − 79,63</span>.</p>
+    <p lang="en">The direct calculation finds <span class="n">2501/27 ≈ 92.63</span> for (2a) and reproduces the other graphs in the leading-log channel. A difference of about 16% in (2a) multiplies the total by 78: Δ<i class="m">h</i> = 77/6. The new 13 is a difference of the same kind: <span class="n">92.63 − 79.63</span>.</p>
+    <p lang="tr">İki hesabın (2a)’da hangi adımda ayrıldığı belirlenebilmiş değil; TW’nin yayımladığı örnek kontraksiyonlar ve öteki grafikler aynen geri üretiliyor.</p>
+    <p lang="en">The step at which the two calculations of (2a) diverge has not been identified; TW’s published worked contractions and the other graphs are reproduced.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">Merdiven: katkıları sırayla toplayın</span><span lang="en">The staircase: add the contributions in order</span></div>
+          <div class="fig-sub"><span lang="tr">Her sütun bir grafiğin <i class="m">h</i>’ye katkısı; son sütun toplam</span><span lang="en">Each column is one graph’s contribution to <i class="m">h</i>; the last column is the total</span></div>
+        </div>
+        <div class="seg pubnew" role="group" aria-label="Hazır değer||Preset">
+          <button type="button" data-fall="tw" data-k="tw" aria-pressed="false">TW 1997</button>
+          <button type="button" data-fall="new" data-k="new" aria-pressed="true"><span lang="tr">Bu çalışma</span><span lang="en">This work</span></button>
+        </div>
+      </div>
+      <div class="plot" id="fall"></div>
+      <div class="controls" style="margin-top:8px">
+        <label for="fall-slider"><span lang="tr">(2a) katkısını değiştir</span><span lang="en">Vary the (2a) contribution</span>
+          <input type="range" id="fall-slider" min="72" max="100" step="0.01" value="92.63"></label>
+        <span class="readout" id="fall-out"></span>
+      </div>
+      <figcaption id="fall-cap">
+        <span lang="tr">Mavi çizgiler TW’nin yayımlanan değerlerini gösterir. Kaydırıcı yalnızca toplamın bu tek girdiye ne kadar duyarlı olduğunu göstermek içindir; yalnızca iki hazır değer bir hesaptan gelir, aradaki sayılar varsayımsaldır. (2a) katkısındaki %1’lik bir değişim toplamı yaklaşık <span class="n">0,9</span> oynatır.</span>
+        <span lang="en">Blue lines mark TW’s published values. The slider only illustrates how sensitive the total is to this one input; only the two presets come from a calculation, and the numbers in between are hypothetical. A 1% change in the (2a) contribution moves the total by about <span class="n">0.9</span>.</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">TW’den yeniden üretilenler</span><span lang="en">What was reproduced from TW</span></div>
+          <div class="fig-sub"><span lang="tr">Sınanan yayımlanmış niceliklerin neredeyse tamamı aynen çıkıyor; ayrılık tek bir girdi çiftinde</span><span lang="en">Almost every published quantity that was tested comes out the same; the disagreement sits in one input pair</span></div>
+        </div>
+        <div class="legend">
+          <span class="k"><span class="gl full"></span><span lang="tr">aynen üretildi</span><span lang="en">reproduced</span></span>
+          <span class="k"><span class="gl half"></span><span lang="tr">baskıda tutarsız, sonuç aynı</span><span lang="en">inconsistent in print, result unchanged</span></span>
+          <span class="k"><span class="gl ring"></span><span lang="tr">farklı</span><span lang="en">differs</span></span>
+        </div>
+      </div>
+      <ul class="agree">
+        <li><span class="gl full"></span><span><span lang="tr">İki ilmek etkisinin işareti: ortalama metrikte yavaşlama</span><span lang="en">Sign of the two-loop effect: slowing of the mean metric</span></span></li>
+        <li><span class="gl full"></span><span><span lang="tr">Bu ayarda tek ilmekte önde gelen seküler yavaşlama yok</span><span lang="en">No leading one-loop secular slowdown in this gauge</span></span></li>
+        <li><span class="gl full"></span><span><span lang="tr">(2b) hayalet ilmeği: (234, −400/3)</span><span lang="en">(2b) ghost loop: (234, −400/3)</span></span></li>
+        <li><span class="gl full"></span><span><span lang="tr">(2c) dış hayaletler: (216, −56)</span><span lang="en">(2c) outer ghosts: (216, −56)</span></span></li>
+        <li><span class="gl full"></span><span><span lang="tr">(2d) dörtlü–üçlü: (−30, 4)</span><span lang="en">(2d) quartic–cubic: (−30, 4)</span></span></li>
+        <li><span class="gl full"></span><span><span lang="tr">(2e,f): saf <i class="m">L</i>² katkısı sıfır</span><span lang="en">(2e,f): zero pure <i class="m">L</i>² contribution</span></span></li>
+        <li><span class="gl full"></span><span><span lang="tr">TW’nin iki örnek kontraksiyonu, (3.13) ve (3.15)</span><span lang="en">TW’s two worked contractions, (3.13) and (3.15)</span></span></li>
+        <li><span class="gl full"></span><span><span lang="tr">TW’nin kendi kaynağını yaymak: <i class="m">h</i> = 1/6</span><span lang="en">Propagating TW’s own source: <i class="m">h</i> = 1/6</span></span></li>
+        <li><span class="gl full"></span><span><span lang="tr">1996 öz-enerjisi: 42 katsayının 42’si, dört test çiftinde</span><span lang="en">The 1996 self-energy: 42 of 42 coefficients, at four test pairs</span></span></li>
+        <li><span class="gl full"></span><span><span lang="tr">1996 toplamı Ward testinde: 32 bileşenin 32’si sıfır</span><span lang="en">The 1996 total under the Ward test: 32 of 32 components vanish</span></span></li>
+        <li><span class="gl half"></span><span><span lang="tr">TW (5.2b): basılı dört katsayı yarı değerde; TW’nin 1/6’sı etkilenmez</span><span lang="en">TW (5.2b): four printed coefficients are halved; TW’s 1/6 is unaffected</span></span></li>
+        <li><span class="gl ring"></span><span><span lang="tr">(2a) graviton ilmeği: (−492, 1157/6) yerine (−576, 673/3)</span><span lang="en">(2a) graviton loop: (−576, 673/3) in place of (−492, 1157/6)</span></span></li>
+      </ul>
+    </div>
+  </figure>
+</section>
+
+<!-- ============ 4 · PRESCRIPTION ============ -->
+<section id="recete">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Hesap kuralı</span><span lang="en">A rule of the calculation</span></div>
+  <h2 lang="tr">Düzenleyiciyi ne zaman kaldırırsınız?</h2>
+  <h2 lang="en">When do you remove the regulator?</h2>
+  <div class="qb-prose">
+    <p lang="tr">Yayıcılar, çakışma noktasındaki tekilliği yumuşatan küçük bir <i class="m">ε</i> kaymasıyla düzenlenir; örneğin <i class="m">s</i><sub>++</sub> = <i class="m">r</i>² − (|<i class="m">η</i> − <i class="m">η′</i>| − <i class="m">iε</i>)². Bu çizgilerin türevi alınınca kayma hem paydada hem de payın içinde görünür. Üç köşeli grafiklerde üç zaman ayrıklığının düzenlenmiş bileşenleri de artık sıfıra toplanmaz: geriye −<i class="m">iε</i> kalır.</p>
+    <p lang="en">Propagators are regulated by a small shift <i class="m">ε</i> that softens the singularity at coincidence; for example <i class="m">s</i><sub>++</sub> = <i class="m">r</i>² − (|<i class="m">η</i> − <i class="m">η′</i>| − <i class="m">iε</i>)². Differentiating such a line puts the shift in the numerator as well as the denominator. In the graphs with three vertices the regulated components of the three time separations no longer sum to zero either: −<i class="m">iε</i> is left over.</p>
+    <p lang="tr">Doğrudan hesap iki kuralı da dener. <strong>Tam türev</strong> kuralı kaymayı her iki yerde de tutar. <strong>Kaymasız pay</strong> kuralı kaymayı paydada tutar, türevden gelen pay teriminden çıkarır. Sabit bir ayrıklıkta <i class="m">ε</i> → 0 iken ikisi aynıdır. Ama integral tekil bölgenin üzerinden geçer ve aradaki fark sonlu bir katkıya dönüşebilir.</p>
+    <p lang="en">The direct calculation tries two rules. The <strong>exact derivative</strong> keeps the shift in both places. The <strong>unshifted numerator</strong> keeps it in denominators and drops it from differentiated numerators. At fixed separation the two agree as <i class="m">ε</i> → 0. But the integral runs over the singular region, and the difference can turn into a finite contribution.</p>
+  </div>
+  <div class="two" style="margin-top:26px">
+    <figure style="margin:0">
+      <div class="fig">
+        <div class="fig-head">
+          <div>
+            <div class="fig-title"><span lang="tr">Benzetme: her noktada sıfıra giden, integrali kalan terim</span><span lang="en">An analogy: vanishing at every point, yet its integral stays</span></div>
+            <div class="fig-sub"><i class="m">f</i>(<i class="m">x</i>) = <i class="m">ε</i>/(<i class="m">x</i>² + <i class="m">ε</i>²)</div>
+          </div>
+        </div>
+        <div class="plot" id="toy"></div>
+        <div class="controls" style="margin-top:8px">
+          <label for="toy-slider"><i class="m">ε</i>
+            <input type="range" id="toy-slider" min="-1.7" max="0" step="0.01" value="-0.52"></label>
+        </div>
+        <div class="readout" id="toy-out" style="margin-top:8px"></div>
+        <figcaption id="toy-cap">
+          <span lang="tr"><strong>Yalnızca benzetme.</strong> <i class="m">ε</i> küçüldükçe eğri <i class="m">x</i> ≠ 0 olan her noktada sıfıra iner; altındaki alan ise hep π kalır. Bu fonksiyon 1/(<i class="m">x</i> − <i class="m">iε</i>) ifadesinin sanal kısmıdır, yani aynı türden bir <i class="m">iε</i> kaymasından doğar. Makaledeki iki ilmek integrali bu değildir ve benzetme iki kuraldan hangisinin doğru olduğunu söylemez; yalnızca <i class="m">ε</i> ile bastırılmış bir payın tekil bir integralle birleşince sonlu kalabildiğini gösterir.</span>
+          <span lang="en"><strong>Analogy only.</strong> As <i class="m">ε</i> shrinks the curve drops to zero at every point with <i class="m">x</i> ≠ 0, yet the area under it stays π. The function is the imaginary part of 1/(<i class="m">x</i> − <i class="m">iε</i>), so it arises from the same kind of <i class="m">iε</i> shift. It is not the two-loop integral of the paper and it does not say which of the two rules is right; it only shows that a numerator suppressed by <i class="m">ε</i> can stay finite when combined with a singular integral.</span>
+        </figcaption>
+      </div>
+    </figure>
+    <figure style="margin:0">
+      <div class="fig">
+        <div class="fig-head">
+          <div>
+            <div class="fig-title"><span lang="tr">İki pay kuralı ve TW’nin yayımlanan değerleri</span><span lang="en">Two numerator rules and TW’s published values</span></div>
+            <div class="fig-sub"><span lang="tr">Sabit eş-hareketli kesmede <i class="m">h<sub>i</sub></i> değerleri</span><span lang="en">Values of <i class="m">h<sub>i</sub></i> at fixed comoving cutoff</span></div>
+          </div>
+        </div>
+        <div class="tbl-scroll" tabindex="0">
+          <table>
+            <thead><tr>
+              <th></th>
+              <th><span class="sw alt"></span> <span lang="tr">Kaymasız pay</span><span lang="en">Unshifted</span></th>
+              <th><span class="sw new"></span> <span lang="tr">Tam türev</span><span lang="en">Exact derivative</span></th>
+              <th><span class="sw qb-pub"></span> TW</th>
+            </tr></thead>
+            <tbody>
+              <tr><td>(2a)</td><td><span class="dn">72.96</span></td><td><span class="dn">92.63</span></td><td><span class="dn">79.80</span></td></tr>
+              <tr><td>(2b)</td><td><span class="dn">-104.00</span></td><td><span class="dn">-61.07</span> <span class="qb-eq">= TW</span></td><td><span class="dn">-61.07</span></td></tr>
+              <tr><td>(2c)</td><td><span class="dn">-21.86</span></td><td><span class="dn">-19.11</span> <span class="qb-eq">= TW</span></td><td><span class="dn">-19.11</span></td></tr>
+              <tr><td>(2d)</td><td><span class="dn">0.56</span> <span class="qb-eq">= TW</span></td><td><span class="dn">0.56</span> <span class="qb-eq">= TW</span></td><td><span class="dn">0.56</span></td></tr>
+              <tr class="sum"><td><span lang="tr">Toplam</span><span lang="en">Total</span> <i class="m">h</i></td><td>−3769/72 ≈ <span class="dn">-52.35</span></td><td>13</td><td>1/6</td></tr>
+              <tr><td><span lang="tr">Toplam</span><span lang="en">Total</span> <i class="m">λ</i></td><td>1399/12 ≈ <span class="dn">116.58</span></td><td>0</td><td>14</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>
+          <span lang="tr">“= TW”: TW’nin yayımlanan değeriyle aynı. Tam türev (2b), (2c) ve (2d)’yi geri üretir; kaymasız pay yalnızca (2d)’de uyuşur ve toplamın işaretini çevirir. İki kuralın hiçbiri TW’nin (2a) değerini vermez. <i class="m">λ</i> yalnızca toplamlar için anlamlı olan korunum tanısıdır (bir sonraki bölüm). Bu kalibrasyonlar TW’yi tam türev sütunuyla karşılaştırmayı gerekçelendirir; TW’nin her ara terimi nasıl ele aldığını göstermez. Kesirli değerler makalenin Tablo III’ündedir.</span>
+          <span lang="en">“= TW”: equal to TW’s published value. The exact derivative reproduces (2b), (2c) and (2d); the unshifted numerator agrees only on (2d) and reverses the sign of the total. Neither rule gives TW’s value for (2a). <i class="m">λ</i> is the conservation diagnostic, meaningful for the totals only (next section). These calibrations motivate comparing TW with the exact-derivative column; they do not establish how TW treated each intermediate term. The exact fractions are in Table III of the manuscript.</span>
+        </figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 5 · CONSERVATION ============ -->
+<section id="korunum">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Kontrol</span><span lang="en">Check</span></div>
+  <h2 lang="tr">Korunum testi neyi görür, neyi görmez?</h2>
+  <h2 lang="en">What the conservation test sees, and what it misses</h2>
+  <div class="qb-prose">
+    <p lang="tr">Homojen ve izotropik bir kaynak için arka plan Bianchi özdeşliği bir tanı verir. Bu mertebede önde gelen bir ayar-sabitleme ya da başlangıç yüzeyi kaynağı yoksa, korunan bir kaynağın <i class="m">λ</i> = −(<i class="m">α</i> + 4<i class="m">γ</i>)/3 katsayısı sıfır olmalıdır. Makalenin bu tanısı üç toplam için şu değerleri alır: tam türev 0, TW’nin yayımlanan katsayıları 14, kaymasız pay 1399/12. Sıfır çıkması <i class="m">h</i> = 13’ü doğrulamaz; sıfırdan farklı çıkması da tek başına bir korunum ihlali iddiası değildir, çünkü tanı yukarıdaki koşullara bağlıdır.</p>
+    <p lang="en">For a homogeneous, isotropic source the background Bianchi identity supplies a diagnostic. With no leading gauge-fixing or initial-surface source at this order, a conserved source must have <i class="m">λ</i> = −(<i class="m">α</i> + 4<i class="m">γ</i>)/3 equal to zero. This diagnostic of the manuscript takes the following values on the three sums: exact derivative 0, TW’s published coefficients 14, unshifted numerator 1399/12. A zero does not validate <i class="m">h</i> = 13, and a nonzero value is not by itself a claim that conservation is violated, because the diagnostic rests on the conditions above.</p>
+    <p lang="tr">(2a)’nın iki hesabı arasındaki fark iki oka ayrılır: <span class="n">(−84, 63/2) = (70, −7) + (−154, 77/2)</span>. Birinci ok <i class="m">λ</i>’yı 14 azaltır, <i class="m">h</i>’yi değiştirmez. İkinci ok <i class="m">h</i>’yi 77/6 artırır, <i class="m">λ</i>’yı değiştirmez. Korunum testi, sonucu belirleyen ikinci oku görmez.</p>
+    <p lang="en">The difference between the two calculations of (2a) splits into two arrows: <span class="n">(−84, 63/2) = (70, −7) + (−154, 77/2)</span>. The first lowers <i class="m">λ</i> by 14 and leaves <i class="m">h</i> fixed. The second raises <i class="m">h</i> by 77/6 and leaves <i class="m">λ</i> fixed. The conservation test is blind to the second arrow, the one that decides the result.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">İki okuma: <i class="m">h</i> ve <i class="m">λ</i></span><span lang="en">Two read-outs: <i class="m">h</i> and <i class="m">λ</i></span></div>
+          <div class="fig-sub"><span lang="tr">Eksenler tüm grafiklerin toplamıdır. Halkayı sürükleyin ya da ok tuşlarını kullanın</span><span lang="en">The axes are totals over all graphs. Drag the ring or use the arrow keys</span></div>
+        </div>
+        <div class="controls">
+          <label for="plane-lock"><input type="checkbox" id="plane-lock" checked><span lang="tr"><i class="m">λ</i> = 0 doğrusuna kilitle</span><span lang="en">Lock to the <i class="m">λ</i> = 0 line</span></label>
+        </div>
+      </div>
+      <div class="plot" id="plane"></div>
+      <div class="readout" id="plane-out" style="margin-top:8px"></div>
+      <figcaption id="plane-cap">
+        <span lang="tr">TW’nin toplamı (<i class="m">h</i>, <i class="m">λ</i>) = (1/6, 14) noktasında, doğrudan hesabın toplamı (13, 0) noktasındadır. Aradaki yol L biçimindedir: önce 14 aşağı, sonra 77/6 sağa. Halka <i class="m">λ</i> = 0 üzerinde kayarken tanı hep sıfır kalır, <i class="m">h</i> ise serbestçe değişir: bu kontrol o noktaları birbirinden ayıramaz. İçi boş nokta <i class="m">λ</i> = 0 ama <i class="m">h</i> = 1/6 olan köşedir. Kaymasız payın toplamı (−3769/72, 1399/12) çerçevenin dışında kalır.</span>
+        <span lang="en">TW’s sum sits at (<i class="m">h</i>, <i class="m">λ</i>) = (1/6, 14) and the direct sum at (13, 0). The path between them is L-shaped: first 14 down, then 77/6 to the right. As the ring slides along <i class="m">λ</i> = 0 the diagnostic stays at zero while <i class="m">h</i> changes freely: this check cannot tell those points apart. The hollow point is the corner with <i class="m">λ</i> = 0 but <i class="m">h</i> = 1/6. The unshifted-numerator sum (−3769/72, 1399/12) lies outside the frame.</span>
+      </figcaption>
+    </div>
+  </figure>
+</section>
+
+<!-- ============ 6 · THREE ROUTES ============ -->
+<section id="yollar">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Kontrol</span><span lang="en">Check</span></div>
+  <h2 lang="tr">Üç yol, aynı çift</h2>
+  <h2 lang="en">Three routes, one pair</h2>
+  <div class="qb-prose">
+    <p lang="tr">(2a) ve (2b) üç yoldan hesaplandı. Doğrudan yol köşeleri kontrakte eder ve düzenlenmiş çizgilerle integrali alır. Öteki iki yol (2a)’nın iç graviton ilmeğini baştan hesaplamaz: 1996 toplamının bir temsilinden, kendilerinin doğrudan hesapladığı hayalet ilmeğini çıkarır, kalan tek ilmekli çekirdeği <em>yerleştirir</em> ve dış integrali yapar. Üçü de saf <i class="m">L</i>² katsayısında aynı çifti verir.</p>
+    <p lang="en">(2a) and (2b) were computed by three routes. The direct route contracts the vertices and integrates with regulated lines. The other two do not recompute the inner graviton loop of (2a): they subtract their own directly computed ghost loop from a representation of the 1996 total, <em>insert</em> the remaining one-loop kernel and perform the outer integral. All three give the same pair for the pure <i class="m">L</i>² coefficient.</p>
+  </div>
+  <figure>
+    <div class="frame-lab"><span lang="tr">Tek bir araştırma projesi; kör bir tekrar değil</span><span lang="en">One research project; not a blind replication</span></div>
+    <div class="lanes">
+      <div class="lane">
+        <h3><span lang="tr">Doğrudan 4B hesap</span><span lang="en">Direct 4D calculation</span></h3>
+        <div class="qb-by"><span lang="tr">Tam türev reçetesi; (2a)–(2f) grafiklerinin hepsi</span><span lang="en">Exact-derivative prescription; all graphs (2a)–(2f)</span></div>
+        <ol>
+          <li><span lang="tr">Köşeleri kontrakte et; uzaysal tensörleri skaler integrallere indirge</span><span lang="en">Contract the vertices; reduce spatial tensors to scalar integrals</span></li>
+          <li><span lang="tr">Dal toplamını al (++ ve +−)</span><span lang="en">Take the branch sum (++ and +−)</span></li>
+          <li><span lang="tr">İki iç zamanı <i class="m">x</i>’in geçmişi üzerinden integre et</span><span lang="en">Integrate both internal times over the past of <i class="m">x</i></span></li>
+          <li><span lang="tr">Sabit <i class="m">E</i>’de <i class="m">u</i><sup>−4</sup><i class="m">L</i>² katsayısını oku</span><span lang="en">Read off the coefficient of <i class="m">u</i><sup>−4</sup><i class="m">L</i>² at fixed <i class="m">E</i></span></li>
+        </ol>
+        <div class="out">(2a) (−576, 673/3)<small><span lang="tr">hacim (−472, 1103/6) + dış-bacak teması (−104, 81/2)</span><span lang="en">volume (−472, 1103/6) + outer-leg contact (−104, 81/2)</span></small></div>
+      </div>
+      <div class="lane">
+        <h3><span lang="tr">Yerleştirme: Antigravity</span><span lang="en">Insertion: Antigravity</span></h3>
+        <div class="qb-by"><span lang="tr">Google Antigravity ile üretildi (makalede “A”)</span><span lang="en">Produced with Google Antigravity (“A” in the manuscript)</span></div>
+        <ol>
+          <li class="shared"><span class="sh"><span lang="tr">ortak hedef</span><span lang="en">shared target</span></span><span lang="tr">TW 1996 öz-enerji toplamı (Tablo 4a,b)</span><span lang="en">TW 1996 self-energy total (Tables 4a,b)</span></li>
+          <li><span lang="tr">YTW bazında aday çekirdek; değişiklikleri eski toplamla uyum ve Ward testleri destekler</span><span lang="en">Candidate kernel in the YTW basis; its changes are supported by agreement with the older total and by Ward tests</span></li>
+          <li><span lang="tr">YTW hayalet eyleminden doğrudan hayalet ilmeği; çıkarınca graviton ilmeği kalır</span><span lang="en">A direct ghost loop from the YTW ghost action; subtracting it leaves the graviton loop</span></li>
+          <li><span lang="tr">Dış tensör: TW (2.4) Lagrange yoğunluğunun üçüncü mertebe açılımı</span><span lang="en">Outer tensor: the cubic expansion of the TW (2.4) Lagrangian</span></li>
+          <li class="shared"><span class="sh"><span lang="tr">ortak yazılım</span><span lang="en">shared software</span></span><span lang="tr">En çok bir çizgi logaritmalı sektör: doğrudan projenin integral kütüphanesi</span><span lang="en">Sector with at most one line logarithm: the direct project’s integration library</span></li>
+        </ol>
+        <div class="out">(2a) (−576, 673/3)<small><span lang="tr">yalnızca (2a) ve (2b)</span><span lang="en">(2a) and (2b) only</span></small></div>
+      </div>
+      <div class="lane">
+        <h3><span lang="tr">Yerleştirme: Claude</span><span lang="en">Insertion: Claude</span></h3>
+        <div class="qb-by"><span lang="tr">Claude Code ile üretildi (makalede “B”)</span><span lang="en">Produced with Claude Code (“B” in the manuscript)</span></div>
+        <ol>
+          <li class="shared"><span class="sh"><span lang="tr">ortak hedef</span><span lang="en">shared target</span></span><span lang="tr">TW 1996 öz-enerji toplamı (Tablo 4a,b)</span><span lang="en">TW 1996 self-energy total (Tables 4a,b)</span></li>
+          <li><span lang="tr">Aday çekirdek: eski toplama uydurma (2522 denklem, 1321 parametre, rank 936); Ward özdeşliği dayatılmadı</span><span lang="en">Candidate kernel: a fit to the older total (2522 equations, 1321 parameters, rank 936); the Ward identity was not imposed</span></li>
+          <li><span lang="tr">Ayrıca kontrakte edilmiş hayalet ilmeği; çıkarınca graviton ilmeği kalır</span><span lang="en">A separately contracted ghost loop; subtracting it leaves the graviton loop</span></li>
+          <li><span lang="tr">Dış köşe: YTW (79); dördüncü terim eylemin varyasyonundan alındı</span><span lang="en">Outer vertex: YTW (79), with the fourth term taken from varying the action</span></li>
+          <li class="shared"><span class="sh"><span lang="tr">ortak yazılım</span><span lang="en">shared software</span></span><span lang="tr">En çok bir çizgi logaritmalı sektör: doğrudan projenin integral kütüphanesi</span><span lang="en">Sector with at most one line logarithm: the direct project’s integration library</span></li>
+        </ol>
+        <div class="out">(2a) (−576, 673/3)<small><span lang="tr">yalnızca (2a) ve (2b)</span><span lang="en">(2a) and (2b) only</span></small></div>
+      </div>
+    </div>
+    <div class="converge">
+      <span lang="tr">Üç yolda da <b>(2a) = (−576, 673/3)</b>. İki yerleştirmede <b>(2b) = (234, −400/3)</b> bir kalibrasyondur: işaretleri, simetri ağırlıklarını ve normalizasyonu TW’nin değerine karşı sınar; aynı normalizasyon (2a)’ya uygulanır. (2c)–(2f) yalnızca doğrudan yoldan gelir. Uyum saf <i class="m">L</i>² katsayısındadır. Karışık ve kesme-kare katsayılarında iki yerleştirme birbiriyle uyuşur, doğrudan yoldan ise ayrılır; makaleye göre yerleştirmelerde dışarıda kalan yerel uzantı bu katsayılara girebilir.</span>
+      <span lang="en">All three routes give <b>(2a) = (−576, 673/3)</b>. In the two insertions <b>(2b) = (234, −400/3)</b> is a calibration: it tests signs, symmetry weights and normalization against TW’s value, and the same normalization is then applied to (2a). (2c)–(2f) come from the direct route only. The agreement concerns the pure <i class="m">L</i>² coefficient. In the mixed and cutoff-squared coefficients the two insertions agree with each other and differ from the direct route; according to the manuscript, the local extension omitted in the insertions can enter those coefficients.</span>
+    </div>
+  </figure>
+
+  <div class="two" style="margin-top:22px">
+    <div class="fig">
+      <div class="fig-title"><span lang="tr">Bu yollar ne kadar bağımsız?</span><span lang="en">How independent are the routes?</span></div>
+      <ul class="qb-note" style="margin:10px 0 0;padding-left:18px;display:grid;gap:8px;font-size:14px">
+        <li lang="tr">İki yerleştirme aynı hedefi, 1996 toplamını paylaşır. Dış tensörü, türevlerin düzenini ve kontur dallarını ayrı ayrı kurarlar. İki-logaritma hesapları, bazı ortak tek-logaritma girdileriyle birlikte, ayrı düzenlenmiş ek kontrollerdir.</li>
+        <li lang="en">The two insertions share the same target, the 1996 total. They construct the outer tensor, organize derivatives and handle the contour branches separately. The two-logarithm calculations are further, separately organized checks, with some common single-log inputs.</li>
+        <li lang="tr">En çok bir çizgi logaritması içeren sektörde üç yol da aynı integral kütüphanesini kullanır. Oradaki uyum integrandın kuruluşunu sınar; integral algoritması ayrı kontrollere muhtaçtır. Doğrudan hesabın 252 ana integral türü kütüphaneden bağımsız sayısal testlerle sınandı; tüm sonlu farkı <i class="m">L</i>² katsayısına yükleyen koşullu duyarlılık |Δ<i class="m">h</i>| ≲ 1,36’dır (güven düzeyi taşımaz).</li>
+        <li lang="en">In the sector with at most one line logarithm all three routes use the same integration library. Agreement there tests the construction of the integrand; the integration algorithm needs separate checks. The direct route’s 252 master integral types were tested numerically independently of the library; assigning the whole finite discrepancy to the <i class="m">L</i>² coefficient gives a conditional sensitivity |Δ<i class="m">h</i>| ≲ 1.36 (with no confidence level).</li>
+        <li lang="tr">Claude yolunu kuran taraf beklenen (2a) değerlerini biliyordu ve çalışma alanında TW’den çıkarılmış metin, yayımlanmış bir karşılaştırma katsayısı dahil, vardı. Kayıtlar tam kör bir tekrar olduğunu göstermez. Üç yol da aynı projeye aittir.</li>
+        <li lang="tr">Antigravity yolunun iki-logaritma ana integrallerindeki ham sayısal nokta kontrolleri 10⁻³ ile 3×10⁻⁴ düzeyinde uyum bildirir; özgün sayısal çıktıları arşivde yoktur.</li>
+        <li lang="en">The party setting up the Claude route knew the expected (2a) values, and its workspace contained extracted TW text, including a published comparison coefficient. The record does not establish a fully blind replication. All three routes belong to the same project.</li>
+        <li lang="en">The Antigravity route’s raw numerical spot checks on two-logarithm masters report agreement at the level of 10⁻³ to 3×10⁻⁴; their original numerical output is not in the archive.</li>
+      </ul>
+    </div>
+    <div class="fig">
+      <div class="fig-title"><span lang="tr">(2a) iki sektöre ayrılır</span><span lang="en">(2a) splits into two sectors</span></div>
+      <div class="tbl-scroll" tabindex="0" style="margin-top:8px">
+        <table>
+          <thead><tr><th><span lang="tr">Sektör</span><span lang="en">Sector</span></th><th>(<i class="m">α</i>, <i class="m">γ</i>)</th></tr></thead>
+          <tbody>
+            <tr><td><span lang="tr">≤ 1 çizgi logaritması · 164 integral</span><span lang="en">≤ 1 line logarithm · 164 integrals</span></td><td>(−1144/3, 845/3)</td></tr>
+            <tr><td><span lang="tr">2 çizgi logaritması · 28 integral</span><span lang="en">2 line logarithms · 28 integrals</span></td><td>(−584/3, −172/3)</td></tr>
+            <tr class="sum"><td><span lang="tr">Toplam</span><span lang="en">Sum</span></td><td>(−576, 673/3)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="qb-note" style="margin-top:10px" lang="tr">Claude yolunun iki-logaritma sektörü için sayısal sonucu <span class="n">α = −194,666666678 ± 0,000008</span> ve <span class="n">γ = −57,333333383 ± 0,000003</span>; sembolik değerler −584/3 ve −172/3’tür.</p>
+      <p class="qb-note" style="margin-top:10px" lang="en">The Claude route’s numerical result for the two-logarithm sector is <span class="n">α = −194.666666678 ± 0.000008</span> and <span class="n">γ = −57.333333383 ± 0.000003</span>; the symbolic values are −584/3 and −172/3.</p>
+    </div>
+  </div>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">Yalnızca Claude yolu: tek-logaritma integrallerinde sayısal kontrolün kapsamı</span><span lang="en">Claude route only: coverage of the numerical checks on single-log integrals</span></div>
+          <div class="fig-sub"><span lang="tr">Sınanan mutlak <i class="m">L</i>² ağırlığının, toplam ağırlığın bilinen alt sınırına oranı</span><span lang="en">Tested absolute <i class="m">L</i>² weight over a known lower bound on the total weight</span></div>
+        </div>
+      </div>
+      <div class="meters">
+        <div class="meter"><div><i class="m">α</i>, <span lang="tr">arşivdeki ölçüt</span><span lang="en">archived criterion</span><small><span lang="tr">11 tür</span><span lang="en">11 types</span></small></div><div class="track"><div class="fill" style="width:55.8%"></div></div><div class="val">≤ <span class="dn" data-pct>55.8</span></div></div>
+        <div class="meter"><div><i class="m">γ</i>, <span lang="tr">her iki ölçüt</span><span lang="en">either criterion</span><small><span lang="tr">6 tür</span><span lang="en">6 types</span></small></div><div class="track"><div class="fill" style="width:50.5%"></div></div><div class="val">≤ <span class="dn" data-pct>50.5</span></div></div>
+        <div class="meter"><div><i class="m">α</i>, <span lang="tr">iki uyum bazı şartıyla</span><span lang="en">requiring two fit bases</span><small><span lang="tr">10 tür</span><span lang="en">10 types</span></small></div><div class="track"><div class="fill" style="width:41%"></div></div><div class="val">≤ <span class="dn" data-pct>41.0</span></div></div>
+      </div>
+      <figcaption>
+        <span lang="tr">Paydalar alt sınır olduğu için bu oranlar üst kestirimdir; sonuca duyulan güvenin ölçüsü değil, ne kadarının sayısal olarak sınandığının ölçüsüdür. Sınanmamış tek-logaritma kalanı için sayısal bir hata sınırı yoktur. Analitik katsayılar aynıdır.</span>
+        <span lang="en">Because the denominators are lower bounds, these ratios are upper estimates; they measure how much was tested numerically, not confidence in the result. There is no numerical error bound on the untested single-log remainder. The analytic coefficients are the same.</span>
+      </figcaption>
+    </div>
+  </figure>
+</section>
+
+<!-- ============ 7 · ONE LOOP: WARD ============ -->
+<section id="ward">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Tek ilmek</span><span lang="en">One loop</span></div>
+  <h2 lang="tr">Sıfır vermesi gereken bir test</h2>
+  <h2 lang="en">A test that must return zero</h2>
+  <div class="qb-prose">
+    <p lang="tr">Tek ilmekte soru başkadır. Yeşilyurt, Tsamis ve Woodard (YTW) 2026’da graviton öz-enerjisini boyutsal düzenlemeyle türetti; makaleleri sonlu yerel-olmayan kısmın TW’nin 1996 sonucuyla uyuştuğunu ve yerel renormalizasyondan sonra Ward özdeşliğinin (YTW Denk. 86) sağlandığını bildiriyor. Ward özdeşliği ayar simetrisinin öz-enerjiye dayattığı koşuldur: çekirdeğe iki bacaktan belirli bir türev operatörü uygulandığında sonuç sıfır olmalıdır.</p>
+    <p lang="en">The one-loop question is different. In 2026 Yeşilyurt, Tsamis and Woodard (YTW) derived the graviton self-energy with dimensional regularization; their paper reports that the finite nonlocal part agrees with TW’s 1996 result and that the Ward identity (their Eq. 86) holds after local renormalization. The Ward identity is the condition gauge symmetry imposes on the self-energy: acting on both legs of the kernel with a specific derivative operator must give zero.</p>
+    <p lang="tr">Bu çalışma özdeşliği, v1’de basılı yerel-olmayan katsayıların toplamına (Tablo 6 ve 7; hayalet ilmeği dahil) doğrudan uyguluyor. İşin püf noktası test noktalarının seçimi: iki nokta birbirinin ışık konisinin dışında alınıyor. Yerel karşı-terimler δ⁴(<i class="m">x</i> − <i class="m">x′</i>) ve türevleriyle orantılıdır, yani yalnızca <i class="m">x</i> = <i class="m">x′</i> noktasında yaşarlar. Uzay-benzeri bir çiftte hiçbir yerel terim sonucu değiştiremez. Sınanan nesne in-out çekirdeğidir; onun ışık konisi dışında sıfırdan farklı olması olağandır ve bir nedensellik sorunu değildir. Soru yalnızca Ward bileşiminin orada sıfır olup olmadığıdır.</p>
+    <p lang="en">This work applies the identity directly to the total of the nonlocal coefficients printed in v1 (Tables 6 and 7, ghost loop included). The key is the choice of test points: the two points lie outside each other’s light cone. Local counterterms are proportional to δ⁴(<i class="m">x</i> − <i class="m">x′</i>) and its derivatives, so they live only at <i class="m">x</i> = <i class="m">x′</i>. At a spacelike pair no local term can change the answer. The object tested is the in-out kernel; it is normal for that kernel to be nonzero outside the light cone, and this is not a causality issue. The only question is whether the Ward combination vanishes there.</p>
+  </div>
+  <div class="two" style="margin-top:26px">
+    <figure style="margin:0">
+      <div class="fig">
+        <div class="fig-head"><div>
+          <div class="fig-title"><span lang="tr">Test noktaları ışık konisinin dışında</span><span lang="en">The test points lie outside the light cone</span></div>
+          <div class="fig-sub"><span lang="tr"><i class="m">x′</i> merkezde; <i class="m">H</i> = 1 birimlerinde konformal zaman farkı ve uzaysal uzaklık</span><span lang="en"><i class="m">x′</i> at the origin; conformal-time difference and spatial distance in units <i class="m">H</i> = 1</span></div>
+        </div></div>
+        <div class="plot" id="cone"></div>
+        <figcaption id="cone-cap">
+          <span lang="tr">Turuncu noktalar makaledeki iki çifttir. Birincisi <i class="m">x</i> = (−1/2, 1, 0, 0), <i class="m">x′</i> = (−1, 0, 0, 0): Δ<i class="m">x</i>² = 3/4 &gt; 0 ve ℓ = ln(<i class="m">H</i>²Δ<i class="m">x</i>²/4) = ln(3/16). İkisi de uzay-benzeri bölgededir; yerel terimlerin desteği olan merkezden uzaktadır.</span>
+          <span lang="en">The orange points are the two pairs used in the manuscript. The first is <i class="m">x</i> = (−1/2, 1, 0, 0), <i class="m">x′</i> = (−1, 0, 0, 0): Δ<i class="m">x</i>² = 3/4 &gt; 0 and ℓ = ln(<i class="m">H</i>²Δ<i class="m">x</i>²/4) = ln(3/16). Both sit in the spacelike region, away from the origin where local terms have their support.</span>
+        </figcaption>
+      </div>
+    </figure>
+    <figure style="margin:0">
+      <div class="fig">
+        <div class="fig-head"><div>
+          <div class="fig-title"><span lang="tr">Sıfır ölçer: <i class="m">R</i><sup>00</sup> artığı, birinci çift</span><span lang="en">Null meter: the residual <i class="m">R</i><sup>00</sup>, first pair</span></div>
+          <div class="fig-sub"><span lang="tr">Ortak <i class="m">κ</i>²/π⁴ çarpanı ayrıldıktan sonra</span><span lang="en">After removing the common factor <i class="m">κ</i>²/π⁴</span></div>
+        </div></div>
+        <div class="plot" id="gauge"></div>
+        <div id="ward-out" style="margin-top:4px;min-height:6.2em"></div>
+        <figcaption id="gauge-cap">
+          <span lang="tr">İbre, aşağıda seçtiğiniz girdi için YTW Denk. (86)’nın 00 bileşenini gösterir: <i class="m">R</i><sup>00</sup> = <i class="m">c</i><sub>0</sub> + <i class="m">c</i><sub>1</sub>ℓ. Parantezin yeri yalnızca sabit kısmı değiştirir; logaritma katsayısı iki okumada da aynıdır ve sıfır değildir. <i class="m">c</i><sub>0</sub> ile <i class="m">c</i><sub>1</sub> rasyonel, ℓ = ln(3/16) ise irrasyonel olduğundan özdeşlik ikisinin ayrı ayrı sıfır olmasını ister; iki okumanın “ortası” bir çözüm değildir. Artığın büyüklüğü değil, sıfır olup olmadığı önemlidir.</span>
+          <span lang="en">The needle shows the 00 component of YTW Eq. (86) for the input you choose below: <i class="m">R</i><sup>00</sup> = <i class="m">c</i><sub>0</sub> + <i class="m">c</i><sub>1</sub>ℓ. The bracket position changes only the constant part; the logarithmic coefficient is the same in both readings and is nonzero. Since <i class="m">c</i><sub>0</sub> and <i class="m">c</i><sub>1</sub> are rational and ℓ = ln(3/16) is irrational, the identity requires each to vanish separately; a “midpoint” between the two readings is not a solution. What matters is whether the residual is zero, not its size.</span>
+        </figcaption>
+      </div>
+    </figure>
+  </div>
+
+  <figure>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">Eksik parantezi siz koyun</span><span lang="en">Place the missing bracket yourself</span></div>
+          <div class="fig-sub"><span lang="tr">YTW v1, Tablo 7, satır 18: kapanan köşeli parantezin açılanı basılmamış</span><span lang="en">YTW v1, Table 7, row 18: a closing square bracket is printed without its opening partner</span></div>
+        </div>
+      </div>
+      <div class="printed" tabindex="0" role="group" aria-label="Tablo 7, satır 18, ilk kesir||Table 7, row 18, first fraction"><span class="slot" data-slot="first">[</span>16<span class="slot" data-slot="both">[</span>(2<i>a</i>² − <i>aa′</i> + 2<i>a′</i>²)<i>H</i>²∂⁴ + 31<i>aa′</i>(<i>a</i> − <i>a′</i>)<i>H</i>³∂<sub>0</sub>∂²<span class="closing">]</span> &nbsp;/&nbsp; (2⁸·3·π⁴) &nbsp;− …</div>
+      <div class="controls" style="margin-top:12px">
+        <div class="seg" role="group" aria-label="Okuma||Reading">
+          <button type="button" data-ward="first" aria-pressed="true"><span lang="tr">Parantez 16’dan önce</span><span lang="en">Bracket before the 16</span></button>
+          <button type="button" data-ward="both" aria-pressed="false"><span lang="tr">Parantez 16’dan sonra</span><span lang="en">Bracket after the 16</span></button>
+          <button type="button" data-ward="cand" aria-pressed="false"><span lang="tr">Aday temsil (1996 toplamı)</span><span lang="en">Candidate (1996 total)</span></button>
+        </div>
+      </div>
+      <p class="qb-note" style="margin-top:10px" data-ward-show="first"><span lang="tr">Okuma: [16<i class="m">U</i> + 31<i class="m">V</i>]. Tablo 6’daki benzer satırın biçimiyle koşuttur; yine de testi geçmez.</span><span lang="en">Reading: [16<i class="m">U</i> + 31<i class="m">V</i>]. It parallels the form of the analogous row in Table 6, yet it still does not pass the test.</span></p>
+      <p class="qb-note" style="margin-top:10px" data-ward-show="both" hidden><span lang="tr">Okuma: 16[<i class="m">U</i> + 31<i class="m">V</i>]. Bu da testi geçmez.</span><span lang="en">Reading: 16[<i class="m">U</i> + 31<i class="m">V</i>]. This does not pass the test either.</span></p>
+      <p class="qb-note" style="margin-top:10px" data-ward-show="cand" hidden><span lang="tr">TW’nin 1996 toplamının ayrık noktalarda YTW bazındaki bir temsili (Antigravity yolunun adayı); aynı ayrık-nokta tensörünü başka katsayı değişiklikleri de verir. Bu aday eski toplamla uyuma ve Ward testine bakılarak seçildi; buradaki sıfır bağımsız bir doğrulama değildir ve YTW’nin amaçladığı girdileri belirlemez. Aynı proje içindeki pozitif kontrol: Ward koşulu dayatılmadan 1996 toplamına uydurulan temsil, iki genel çiftte 32 bileşenin 32’sinde sıfır verir; bu, Ward operatörünün uygulamasını da sınar.</span><span lang="en">A representation of TW’s 1996 total in the YTW basis at separated points (the Antigravity route’s candidate); other coefficient changes give the same separated-point tensor. It was chosen with reference to agreement with the older total and to the Ward test, so the zero here is not an independent confirmation and does not establish YTW’s intended entries. The positive control within the same project: the representation fitted to the 1996 total without imposing the Ward condition gives zero in 32 of 32 components at two generic pairs, which also tests the implementation of the Ward operator.</span></p>
+      <figcaption>
+        <span lang="tr">Burada <i class="m">U</i> = (2<i class="m">a</i>² − <i class="m">aa′</i> + 2<i class="m">a′</i>²)□² ve <i class="m">V</i> = <i class="m">aa′</i>(<i class="m">a</i> − <i class="m">a′</i>)∂<sub>0</sub>□ (<i class="m">H</i> = 1); YTW’nin ∂⁴ ve ∂⁶ simgeleri □² ve □³ demektir. Satır, B. Yeşilyurt, N. C. Tsamis ve R. P. Woodard, arXiv:2611.02120v1, Tablo 7’den yeniden dizilmiştir (CC BY 4.0); açılan parantezler bu sayfanın eklemesidir.</span>
+        <span lang="en">Here <i class="m">U</i> = (2<i class="m">a</i>² − <i class="m">aa′</i> + 2<i class="m">a′</i>²)□² and <i class="m">V</i> = <i class="m">aa′</i>(<i class="m">a</i> − <i class="m">a′</i>)∂<sub>0</sub>□ (<i class="m">H</i> = 1); YTW’s symbols ∂⁴ and ∂⁶ stand for □² and □³. The row is retypeset from B. Yeşilyurt, N. C. Tsamis and R. P. Woodard, arXiv:2611.02120v1, Table 7 (CC BY 4.0); the opening brackets are this page’s additions.</span>
+      </figcaption>
+      <details class="assume">
+        <summary><span lang="tr">Sonuç hangi okuma varsayımlarına dayanıyor?</span><span lang="en">Which reading assumptions does the result rest on?</span></summary>
+        <ul>
+          <li lang="tr">Tablo 6 ve 7’nin, Tablo 5’te ayrıca verilen hayalet ilmeğini zaten içerdiği sonucu YTW’nin metninden çıkarılmıştır; teste yalnızca Tablo 6 ve 7 girer.</li>
+          <li lang="en">That Tables 6 and 7 already include the ghost loop tabulated separately in Table 5 is inferred from YTW’s text; only Tables 6 and 7 enter the test.</li>
+          <li lang="tr">YTW Denk. (84) iz metriğinde <i class="m">μν</i> indislerini basar; (86)’daki ilk bacağın kontraksiyonu <i class="m">η<sub>αβ</sub></i> gerektirir ve bu biçim kullanılmıştır.</li>
+          <li lang="en">YTW Eq. (84) prints the indices <i class="m">μν</i> on the trace metric; contracting the first leg in (86) requires <i class="m">η<sub>αβ</sub></i>, and that form is used.</li>
+          <li lang="tr">Basılmayan yedi satır YTW Denk. (38)–(39) yansıma kuralıyla geri konmuştur; (10, 11) çiftinde tablolar 11. satırı bastığı için kural tersine çevrilmiştir.</li>
+          <li lang="en">The seven unprinted rows are restored with the reflection rule of YTW Eqs. (38)–(39); for the pair (10, 11) the tables print row 11, so the rule is inverted.</li>
+          <li lang="tr">İç türevler, YTW’nin belirttiği gibi ölçek çarpanlarının sağında durur; dış Ward türevleri çekirdeğin tamamına etki eder.</li>
+          <li lang="en">Internal derivatives stand to the right of the scale factors, as YTW prescribe; the outer Ward derivatives act on the whole kernel.</li>
+          <li lang="tr">19. satırdaki eşi olmayan parantez, toplamdaki kütle boyutunun tutması için (19<i class="m">a</i> + 6<i class="m">a′</i>)<i class="m">H</i>∂⁴ biçiminde gruplanmıştır.</li>
+          <li lang="en">The unmatched parenthesis in row 19 is grouped as (19<i class="m">a</i> + 6<i class="m">a′</i>)<i class="m">H</i>∂⁴, as required for equal mass dimension within the sum.</li>
+        </ul>
+      </details>
+    </div>
+  </figure>
+
+  <div class="cards3" style="margin-top:18px">
+    <div class="qb-card">
+      <div class="lab"><span lang="tr">Pozitif kontrol: 1996 çekirdeği</span><span lang="en">Positive control: the 1996 kernel</span></div>
+      <div class="big">32 / 32</div>
+      <span lang="tr">TW’nin 1996 toplamı, iki genel uzay-benzeri çiftin her birinde iki bacaklı operatörün 16 bileşeninin hepsinde sıfır verir. Eylemden yapılan doğrudan kontraksiyon, Tablo 4a,b’nin 42 katsayısını dört test çiftinde geri üretir.</span>
+      <span lang="en">TW’s 1996 total gives zero in all 16 components of the two-leg operator at each of two generic spacelike pairs. A direct contraction from the action reproduces all 42 coefficients of Tables 4a,b at four test pairs.</span>
+    </div>
+    <div class="qb-card">
+      <div class="lab"><span lang="tr">Satır 21: düz uzay limiti</span><span lang="en">Row 21: the flat-space limit</span></div>
+      <div class="big">7/1024 <span class="vs">·</span> 7/5120</div>
+      <span lang="tr">Basılı değer ve öteki dört düz uzay katsayısı sabit tutulduğunda gereken değer: Tablo 6’nın çift-logaritma girişi, ortak normalizasyon ayrıldıktan sonra. İki ayrı gerekçe aynı değeri verir: TW’nin düz uzay limiti (normalizasyonu Capper’ın 1980 hesabıyla eşleştirilmiş) ve yalnızca YTW’nin öteki dört katsayısını kullanan düz uzay Ward özdeşliği. Öteki dört katsayı aynen uyuşur.</span>
+      <span lang="en">The printed value, and the value required when the other four flat-space coefficients are held fixed: the double-log entry of Table 6, after stripping the common normalization. Two separate arguments give the same value: TW’s flat-space limit (its normalization matched to Capper’s 1980 calculation) and the flat-space Ward identity, which uses only YTW’s own four other coefficients. Those four agree exactly.</span>
+    </div>
+    <div class="qb-card">
+      <div class="lab"><span lang="tr">Bu test neyi söylemez</span><span lang="en">What this test does not say</span></div>
+      <div class="big" style="font-family:var(--f-sans);font-size:16px;font-weight:600"><span lang="tr">“Basıldığı haliyle”</span><span lang="en">“As printed”</span></div>
+      <span lang="tr">Sonuç, belirtilen okuma kurallarıyla v1’de basılı Tablo 6–7 toplamına ilişkindir; YTW’nin hesabına değil. Bir dizgi ya da aktarım hatası makul bir açıklamadır. Amaçlanan katsayıları belirlemek için bağımsız olarak belirlenmiş bir düzeltme gerekir, örneğin yazarlardan düzeltilmiş bir tablo. Aday temsil tek değildir ve temas terimlerini sabitlemez. Bu bulgu iki ilmek katsayısını değiştirmez: yeni (2a) doğrudan integralden gelir; yerleştirme yolları da onu basılı v1 tablolarıyla değil, testi geçen 1996 toplamının temsilleriyle geri üretir.</span>
+      <span lang="en">The result concerns the Tables 6–7 total as printed in v1 under the stated reading rules, not YTW’s calculation. A typographical or transcription error is a plausible explanation. Identifying the intended coefficients needs an independently specified correction, for example a corrected table from the authors. The candidate representation is not unique and does not fix contact terms. This finding does not change the two-loop coefficient: the new (2a) comes from the direct integration, and the insertion routes reproduce it with representations of the 1996 total, which passes the test, not with the printed v1 tables.</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ TWO LOOPS, PRECISELY ============ -->
+<section id="iki-ilmek">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Bağlam</span><span lang="en">Context</span></div>
+  <h2 lang="tr">“İki ilmek” ne zaman gerçekten hesaplanmış olur?</h2>
+  <h2 lang="en">When have “two loops” actually been computed?</h2>
+  <div class="qb-prose">
+    <p lang="tr">Kuantum kütleçekiminde bir çerçeve kurmak, bir denklemi genel biçimde yazmak ve belirli bir uzay-zamanda bir sayıyı hesaplamak ayrı işlerdir. Geri tepkinin kozmolojide bir anlamı olması için, ilmek düzeltmesinin genişleyen bir arka planda gerçekten değerlendirilmesi gerekir. İki ilmekte bu, altı grafiğin her birinin integralini almak demektir.</p>
+    <p lang="en">In quantum gravity, building a framework, writing an equation in general form, and computing a number on a definite spacetime are different tasks. For backreaction to say something about cosmology, the loop correction has to be evaluated on an expanding background. At two loops that means integrating each of the six graphs.</p>
+    <p lang="tr">Kasım 2026’da yayımlanan bir başka çalışma, V. Chandrasekaran’ın <em>An algebraic quantization of gravity from the null cone</em> makalesi (arXiv:2611.34924), kütleçekimini ışık konileri üzerinde pertürbatif olmayan biçimde kuantumlayan bir çerçeve öneriyor. Geri tepkiyi Bölüm 6.2’de <strong>bir ilmeğe kadar</strong> ele alıyor: metriğin beklenen değeri için graviton iki-nokta fonksiyonuyla kaynaklanan yarı-klasik Einstein denklemini genel biçimde yazıyor (Denk. 6.13 ve 6.16). Bu denklemi enflasyon ya da de Sitter gibi belirli bir arka planda değerlendirmiyor. “İki ilmek” ifadesi metinde yalnızca düz uzaydaki 2→2 graviton saçılmasının bilinen karşı-terimi bağlamında geçiyor. O makale iki ilmek ya da kozmoloji hakkında bir iddiada bulunmuyor; aşağıdaki karşılaştırma bu sayfanın kendisine aittir.</p>
+    <p lang="en">Another paper posted in November 2026, V. Chandrasekaran’s <em>An algebraic quantization of gravity from the null cone</em> (arXiv:2611.34924), proposes a framework that quantizes gravity nonperturbatively on light cones. It treats backreaction in its Section 6.2 <strong>through one loop</strong>: it writes, in general form, the semiclassical Einstein equation for the expectation value of the metric sourced by the graviton two-point function (its Eqs. 6.13 and 6.16). It does not evaluate this equation on a definite background such as an inflating or de Sitter spacetime. The phrase “two loops” appears in the text only in the context of the known counterterm for 2→2 graviton scattering in flat space. That paper makes no two-loop or cosmological claim; the comparison below is this page’s own.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">İlmek merdiveni: kim neyi yaptı?</span><span lang="en">The loop ladder: who did what?</span></div>
+          <div class="fig-sub"><span lang="tr">Geri tepki ve ilgili tek ilmek nesneleri; her hücre makalenin kendi metnine dayanır</span><span lang="en">Backreaction and related one-loop objects; every cell rests on the paper’s own text</span></div>
+        </div>
+        <div class="legend">
+          <span class="k"><span class="gl full"></span><span lang="tr">belirli bir arka planda hesaplanmış sayı</span><span lang="en">number computed on a definite background</span></span>
+          <span class="k"><span class="gl half"></span><span lang="tr">genel biçimde yazılmış ya da yalnızca anılmış</span><span lang="en">written in general form, or only mentioned</span></span>
+          <span class="k"><span class="gl ring"></span><span lang="tr">ele alınmamış</span><span lang="en">not addressed</span></span>
+        </div>
+      </div>
+      <div class="tbl-scroll" tabindex="0" role="region" aria-label="İlmek merdiveni||The loop ladder">
+        <table class="ladder">
+          <thead><tr>
+            <th></th>
+            <th>Tsamis–Woodard<br><small>1996–97 · de Sitter</small></th>
+            <th>Chandrasekaran<br><small>arXiv:2611.34924 · <span lang="tr">ışık konileri</span><span lang="en">null cones</span></small></th>
+            <th class="ladder-me"><span lang="tr">Bu çalışma</span><span lang="en">This work</span><br><small>2026 · de Sitter</small></th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="rung-ic" data-rung="0" aria-hidden="true"></span><span lang="tr">Klasik arka plan</span><span lang="en">Classical background</span></th>
+              <td><span class="gl full"></span><span lang="tr">de Sitter, TW ayarı</span><span lang="en">de Sitter, TW gauge</span></td>
+              <td><span class="gl half"></span><span lang="tr">gelen veriden belirlenen genel vakum çözümü (Λ ile); belirli bir kozmoloji değerlendirilmiyor</span><span lang="en">the general vacuum solution (with Λ) set by the incoming data; no specific cosmology is evaluated</span></td>
+              <td><span class="gl full"></span><span lang="tr">de Sitter, TW ayarı ve başlangıç durumu</span><span lang="en">de Sitter, TW gauge and initial state</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rung-ic" data-rung="1" aria-hidden="true"></span><span lang="tr">Bir ilmek</span><span lang="en">One loop</span></th>
+              <td><span class="gl full"></span><span lang="tr">öz-enerji tabloları; seküler yavaşlama yok</span><span lang="en">self-energy tables; no secular slowing</span></td>
+              <td><span class="gl full"></span><span lang="tr">belirli bir arka planda bir ilmek sayısı: Schwarzschild kara deliği entropisinin logaritmik düzeltmesi (Sen’in katsayısını veriyor); geri tepki denklemi yalnızca genel biçimde (Denk. 6.13, 6.16)</span><span lang="en">a one-loop number on a definite background: the logarithmic correction to Schwarzschild black-hole entropy (recovers Sen’s coefficient); the backreaction equation only in general form (Eqs. 6.13, 6.16)</span></td>
+              <td><span class="gl full"></span><span lang="tr">öz-enerji eylemden yeniden türetildi (42/42); YTW v1 tablolarına Ward testi</span><span lang="en">self-energy rederived from the action (42/42); Ward test of the YTW v1 tables</span></td>
+            </tr>
+            <tr class="ladder-hot">
+              <th scope="row"><span class="rung-ic" data-rung="2" aria-hidden="true"></span><span lang="tr">İki ilmek geri tepki</span><span lang="en">Two-loop backreaction</span></th>
+              <td><span class="gl full"></span><i class="m">h</i> = 1/6</td>
+              <td><span class="gl ring"></span><span lang="tr">hesaplanmıyor</span><span lang="en">not computed</span></td>
+              <td><span class="gl full"></span><span lang="tr">altı grafik yeniden hesaplandı: <i class="m">h</i> = 13</span><span lang="en">all six graphs recomputed: <i class="m">h</i> = 13</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rung-ic" data-rung="uv" aria-hidden="true"></span><span lang="tr">Morötesi (UV) sorunu</span><span lang="en">Ultraviolet problem</span></th>
+              <td><span class="gl half"></span><span lang="tr">sabit eş-hareketli kesme</span><span lang="en">fixed comoving cutoff</span></td>
+              <td><span class="gl half"></span><span lang="tr">makaleye göre sonlu <i class="m">G</i><sub>N</sub>’de ara durum toplamları yakınsar; ışık konisinde graviton çifti yaratma ve yok etme genliğini sonlu, kapalı biçimde hesaplıyor; <i class="m">G</i><sub>N</sub>’de önce açınca logaritmik ıraksama çıkıyor</span><span lang="en">states that sums over intermediate states converge at finite <i class="m">G</i><sub>N</sub>; computes a finite closed-form amplitude for graviton pair creation and annihilation on a null cone, where expanding in <i class="m">G</i><sub>N</sub> first gives a logarithmic divergence</span></td>
+              <td><span class="gl half"></span><span lang="tr">çözülmedi: sabit eş-hareketli kesme; boyutsal düzenleme açık soru</span><span lang="en">not solved: fixed comoving cutoff; dimensional regularization is an open question</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption><span lang="tr">İki çalışmanın amaçları farklıdır: ışık konisi makalesi kuantumlamayı, sonlu genlikleri ve kara delik entropisini hedefler ve kozmolojik bir iki ilmek katsayısı iddia etmez. Tablo yalnızca “iki ilmek” sözcüğünün ne zaman bir hesaba karşılık geldiğini netleştirmek içindir. Bu çalışma UV sorununu çözmez; sonucu sabit eş-hareketli kesmeye bağlıdır.</span><span lang="en">The two papers have different aims: the null-cone paper targets quantization, finite amplitudes and black-hole entropy, and does not claim a cosmological two-loop coefficient. The table only makes precise when the words “two loops” correspond to a calculation. This work does not solve the UV problem; its result is tied to a fixed comoving cutoff.</span></figcaption>
+    </div>
+  </figure>
+  <div class="qb-card" style="margin-top:16px">
+    <div class="lab"><span lang="tr">Yapay zekâ iki tarafta da çalışma aracıydı</span><span lang="en">AI was a working tool on both sides</span></div>
+    <p class="qb-note" style="margin-top:6px"><span lang="tr">Işık konisi makalesinin teşekkür bölümü, hesapların ve ispatların bir kısmının GPT-6 Astra ile geliştirildiğini ve yaklaşık 400 milyon belirteç harcandığını yazıyor. Bu proje seçilmiş kayıtlarda 3,92 milyar belirteç kaydetti; bunun %92,6’sı önbellek okuması, 36,9 milyonu çıktıdır. Sayım kuralları farklı olduğu için bu iki sayı emek ölçüsü olarak karşılaştırılamaz; ikisi de doğruluğun kanıtı değildir.</span><span lang="en">The acknowledgements of the null-cone paper state that some of its calculations and proofs were developed with GPT-6 Astra, with about 400 million tokens spent. This project recorded 3.92 billion tokens in its selected records, 92.6% of them cache reads and 36.9 million of them output. The counting conventions differ, so the two numbers cannot be compared as a measure of effort, and neither is evidence of correctness.</span></p>
+  </div>
+</section>
+
+<!-- ============ 8 · LIMITS ============ -->
+<section id="sinirlar">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Sınırlar</span><span lang="en">Limits</span></div>
+  <h2 lang="tr">Kanıtın bittiği yer</h2>
+  <h2 lang="en">Where the evidence stops</h2>
+  <div class="qb-prose">
+    <p lang="tr">Doğrudan hesapta her grafik, her izdüşümde ikinci dereceden bir polinom verir: <i class="m">A L</i>² + <i class="m">B LE</i> + <i class="m">C E</i>². Burada <i class="m">E</i> = ln(<i class="m">Hε</i>) kesmenin logaritmasıdır ve her satırda <i class="m">A</i> + <i class="m">B</i> + <i class="m">C</i> = 0’dır. Sabit eş-hareketli kesmede (<i class="m">Ht</i>)²’yi yalnızca ilk katsayı çarpar. Hem TW’nin 1/6’sı hem buradaki 13 bu uzlaşıma aittir.</p>
+    <p lang="en">In the direct calculation every graph gives, in each projection, a quadratic polynomial: <i class="m">A L</i>² + <i class="m">B LE</i> + <i class="m">C E</i>². Here <i class="m">E</i> = ln(<i class="m">Hε</i>) is the logarithm of the cutoff, and <i class="m">A</i> + <i class="m">B</i> + <i class="m">C</i> = 0 in every row. At fixed comoving cutoff only the first coefficient multiplies (<i class="m">Ht</i>)². Both TW’s 1/6 and the 13 found here belong to that convention.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <div class="fig-title"><span lang="tr">Tanı: kesme fiziksel uzunlukta sabit tutulursa</span><span lang="en">A diagnostic: holding the cutoff fixed in physical length</span></div>
+          <div class="fig-sub"><span lang="tr">Yerel terimleriyle tamamlanmış toplam; (<i class="m">α</i>, <i class="m">γ</i>) katsayıları</span><span lang="en">The locally completed total; coefficients in (<i class="m">α</i>, <i class="m">γ</i>)</span></div>
+        </div>
+        <div class="seg" role="group" aria-label="Kesme||Cutoff">
+          <button type="button" data-cut="com" aria-pressed="true"><span lang="tr">Eş-hareketli <i class="m">ε</i></span><span lang="en">Comoving <i class="m">ε</i></span></button>
+          <button type="button" data-cut="phys" aria-pressed="false"><span lang="tr">Fiziksel <i class="m">ε</i><sub>ph</sub></span><span lang="en">Physical <i class="m">ε</i><sub>ph</sub></span></button>
+        </div>
+      </div>
+      <div class="ruler-fig">
+        <canvas id="ruler-canvas" aria-hidden="true"></canvas>
+        <p class="qb-note" data-cut-show="com"><span lang="tr">Eş-hareketli kesme ızgaraya yapışıktır: uzay genişledikçe fiziksel uzunluğu <i class="m">ε</i>/(<i class="m">Hu</i>) büyür.</span><span lang="en">A comoving cutoff is glued to the grid: as space expands its physical length <i class="m">ε</i>/(<i class="m">Hu</i>) grows.</span></p>
+        <p class="qb-note" data-cut-show="phys" hidden><span lang="tr">Fiziksel kesme sabit uzunluktadır: ızgaraya göre, yani eş-hareketli olarak, <i class="m">Hu ε</i><sub>ph</sub> kadar küçülür.</span><span lang="en">A physical cutoff has fixed length: relative to the grid, that is comovingly, it shrinks as <i class="m">Hu ε</i><sub>ph</sub>.</span></p>
+      </div>
+      <div class="tbl-scroll" tabindex="0">
+        <table data-cut-show="com">
+          <thead><tr><th></th><th><i class="m">L</i>²</th><th><i class="m">LE</i></th><th><i class="m">E</i>²</th><th><span lang="tr">toplam</span><span lang="en">sum</span></th></tr></thead>
+          <tbody>
+            <tr><td><i class="m">α</i></td><td>−156</td><td>24</td><td>132</td><td>0</td></tr>
+            <tr><td><i class="m">γ</i></td><td>39</td><td>−6</td><td>−33</td><td>0</td></tr>
+            <tr class="sum"><td><span lang="tr"><i class="m">h</i> izdüşümü</span><span lang="en"><i class="m">h</i> projection</span></td><td>13</td><td>−2</td><td>−11</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <table data-cut-show="phys" hidden>
+          <thead><tr><th></th><th><i class="m">L</i>²</th><th><i class="m">L E</i><sub>ph</sub></th><th><i class="m">E</i><sub>ph</sub>²</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><i class="m">α</i></td><td>0</td><td>288</td><td>132</td><td></td></tr>
+            <tr><td><i class="m">γ</i></td><td>0</td><td>−72</td><td>−33</td><td></td></tr>
+            <tr class="sum"><td><span lang="tr">kural</span><span lang="en">rule</span></td><td><i class="m">A</i> + <i class="m">B</i> + <i class="m">C</i></td><td><i class="m">B</i> + 2<i class="m">C</i></td><td><i class="m">C</i></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>
+        <span lang="tr">Fiziksel kesme <i class="m">ε</i><sub>com</sub> = <i class="m">Hu ε</i><sub>ph</sub>, yani <i class="m">E</i> = <i class="m">E</i><sub>ph</sub> + <i class="m">L</i> demektir. Bu ikame integrali alınmış polinomda tekdüze yapılırsa karesel logaritma kaybolur ve kesmeye bağlı bir seküler logaritma kalır. Bu bir tanıdır: tam iki ilmek integralindeki değişimi, kuvvet ıraksamalarını ya da karşı-terimleri hesaplamaz ve “fiziksel kesmeyle etki kaybolur” anlamına gelmez. <i class="m">LE</i> ve <i class="m">E</i>² sütunlarındaki −2 ve −11, aynı (<i class="m">α</i> + 10<i class="m">γ</i>)/18 izdüşümüdür; <i class="m">h</i>’ye katkı değildir.</span>
+        <span lang="en">A physical cutoff means <i class="m">ε</i><sub>com</sub> = <i class="m">Hu ε</i><sub>ph</sub>, that is <i class="m">E</i> = <i class="m">E</i><sub>ph</sub> + <i class="m">L</i>. Made uniformly in the integrated polynomial, this substitution removes the squared logarithm and leaves a secular logarithm that depends on the cutoff. It is a diagnostic: it does not compute the change in the full two-loop integral, its power divergences or its counterterms, and it does not mean that the effect disappears with a physical cutoff. The −2 and −11 in the <i class="m">LE</i> and <i class="m">E</i>² columns are the same projection (<i class="m">α</i> + 10<i class="m">γ</i>)/18, not contributions to <i class="m">h</i>.</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <h3 style="margin-top:30px" lang="tr">Açık kalanlar</h3>
+  <h3 style="margin-top:30px" lang="en">What remains open</h3>
+  <ul class="openlist">
+    <li lang="tr"><b>Ayardan bağımsız bir gözlenebilir</b>Ortalama metrikten okunan hız ayara duyarlı olabilir. Değişmez bir genişleme gözlenebiliri kuruldu ve tek ilmekte hesaplandı; iki ilmekte hesaplanması gerekiyor.</li>
+    <li lang="en"><b>A gauge-independent observable</b>The rate read off the mean metric can be gauge dependent. An invariant expansion observable has been constructed and evaluated at one loop; it remains to be computed at two loops.</li>
+    <li lang="tr"><b>Boyutsal düzenleme</b>Eş-hareketli kesme ve türev paylarındaki kayma olmadan (<i class="m">Ht</i>)² terimi sağ kalıyor mu, kalıyorsa katsayısı nedir?</li>
+    <li lang="en"><b>Dimensional regularization</b>Without the comoving cutoff and the shift in differentiated numerators, does a term quadratic in <i class="m">Ht</i> survive, and with what coefficient?</li>
+    <li lang="tr"><b>Kör bir tekrar</b><i class="m">h</i>’yi 77/6 kaydıran bileşen korunumla sınanamıyor. İki değeri de bilmeyen, bağımsız integral yazılımı kullanan bir hesap gerekiyor.</li>
+    <li lang="en"><b>A blind replication</b>The component that shifts <i class="m">h</i> by 77/6 is not tested by conservation. It needs a calculation blind to both values, with independent integration software.</li>
+    <li lang="tr"><b>Kızılötesi, çakışma ve sınır terimleri</b><i class="m">k</i> &lt; <i class="m">H</i> modlarının tam katkısı, sonlu-<i class="m">ε</i> üçlü çakışma bölgesi ve başlangıç yüzeyi terimleri tam olarak integre edilmedi.</li>
+    <li lang="en"><b>Infrared, coincidence and boundary terms</b>The full contribution of modes with <i class="m">k</i> &lt; <i class="m">H</i>, the finite-<i class="m">ε</i> triple-coincidence region and initial-surface terms were not fully integrated.</li>
+    <li lang="tr"><b>Gözden geçirilmiş YTW tabloları</b>Bağımsız olarak gözden geçirilmiş tablolar yayımlanırsa aynı test onlara uygulanabilir. Testi geçen bir çekirdek, Tablo 5’teki hayaletle birlikte, (2a,b) için 1996 tablolarından bağımsız bir girdi sağlar.</li>
+    <li lang="en"><b>Revised YTW tables</b>If independently revised tables appear, the same test applies to them. A kernel that passes it, together with the Table 5 ghost, would supply an input for (2a,b) independent of the 1996 tables.</li>
+  </ul>
+</section>
+
+<!-- ============ 9 · HOW IT WAS MADE ============ -->
+<section id="emek">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Kayıt</span><span lang="en">Record</span></div>
+  <h2 lang="tr">Hesap nasıl yapıldı, nerede duruyor?</h2>
+  <h2 lang="en">How the calculation was done, and where it lives</h2>
+  <div class="qb-prose">
+    <p lang="tr">Emre O. Kahya çalışmayı yönetti ve bilimsel yorumundan sorumludur. Doğrudan hesaba yapay zekâ kodlama araçları yardım etti. İki yerleştirme hesabını Claude Code (ağırlıklı olarak Claude Opus 5.5) ve Google Antigravity (ağırlıklı olarak Gemini 4 Neon High) üretti. OpenAI Codex makale ve tekrarlanabilirlik paketinde yardımcı oldu.</p>
+    <p lang="en">Emre O. Kahya directed the work and is responsible for its scientific interpretation. AI coding tools assisted the direct calculation. Claude Code (primarily Claude Opus 5.5) and Google Antigravity (primarily Gemini 4 Neon High) produced the two insertion implementations. OpenAI Codex assisted with the manuscript and the reproducibility package.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <div class="fig-head"><div>
+        <div class="fig-title"><span lang="tr">Kayıtlı belirteçlerin (token) dağılımı</span><span lang="en">Breakdown of recorded tokens</span></div>
+        <div class="fig-sub"><span lang="tr">Seçilmiş Claude Code ve Antigravity kayıtları, 26 Ekim – 25 Kasım 2026; Codex sayıma dahil değil</span><span lang="en">Selected Claude Code and Antigravity records, 26 October – 25 November 2026; Codex is not counted</span></div>
+      </div></div>
+      <div class="segbar" role="img" aria-label="önbellek okuması %92,6; önbellek yazması %5,7; çıktı %0,9; girdi %0,7||cache reads 92.6%, cache writes 5.7%, output 0.9%, input 0.7%">
+        <div style="flex:92.64;background:var(--neutral);color:var(--ink)"><span lang="tr">önbellek okuması <span class="dn" data-pct>92.6</span></span><span lang="en">cache reads <span class="dn" data-pct>92.6</span></span></div>
+        <div style="flex:5.67;background:var(--pub)"></div>
+        <div style="flex:0.94;background:var(--new)"></div>
+        <div style="flex:0.75;background:var(--alt)"></div>
+      </div>
+      <div class="legend" style="margin-top:10px">
+        <span class="k"><span class="sw neu"></span><span lang="tr">önbellek okuması</span><span lang="en">cache reads</span> <span class="n dn" data-int>3631291600</span></span>
+        <span class="k"><span class="sw qb-pub"></span><span lang="tr">önbellek yazması</span><span lang="en">cache writes</span> <span class="n dn" data-int>222155410</span></span>
+        <span class="k"><span class="sw new"></span><span lang="tr">çıktı</span><span lang="en">output</span> <span class="n dn" data-int>36919142</span></span>
+        <span class="k"><span class="sw alt"></span><span lang="tr">girdi</span><span lang="en">input</span> <span class="n dn" data-int>29391335</span></span>
+      </div>
+      <div class="tiles">
+        <div class="tile"><b><span class="dn">3.92</span> <span lang="tr">milyar</span><span lang="en">billion</span></b><span lang="tr">kayıtlı belirteç: <span class="dn">3.82</span> milyar araştırma ve kontrol, <span class="dn">0.10</span> milyar taslak ve gözden geçirme</span><span lang="en">recorded tokens: <span class="dn">3.82</span> billion research and checks, <span class="dn">0.10</span> billion drafting and review</span></div>
+        <div class="tile"><b><span class="dn">36.9</span> <span lang="tr">milyon</span><span lang="en">million</span></b><span lang="tr">modellerin ürettiği çıktı belirteci</span><span lang="en">output tokens generated by the models</span></div>
+        <div class="tile"><b><span class="dn">59.0</span> <span lang="tr">saat</span><span lang="en">hours</span></b><span lang="tr">kayıtlı etkinlik, <span class="dn">728.5</span> takvim saati içinde; boşluk eşiğine göre <span class="dn">47.0</span>–<span class="dn">88.1</span></span><span lang="en">of logged activity within <span class="dn">728.5</span> calendar hours; <span class="dn">47.0</span>–<span class="dn">88.1</span> depending on the gap threshold</span></div>
+        <div class="tile"><b><span class="dn" data-int>14147</span></b><span lang="tr">ölçülen kayıt</span><span lang="en">metered records</span></div>
+      </div>
+      <figcaption>
+        <span lang="tr">Önbelleğe alınmış bir metin, model onu her okuduğunda yeniden sayılır; toplamın büyük kısmı budur. Etkinlik süresi, en çok beş dakika arayla gelen zaman damgalarının birleştirilmesiyle kestirildi (iki ve on beş dakikalık eşiklerle 47,0 ve 88,1 saat). İnsan gözetimi, işlemci zamanı ve toplam çıkarım süresi ayrıca ölçülmedi. İki uygulama başka modeller de kullandı. Bu sayılar kullanım kaydıdır; doğruluğun kanıtı değildir.</span>
+        <span lang="en">A cached passage is counted again each time a model reads it; that is most of the total. Activity time is estimated by joining timestamps at most five minutes apart (47.0 and 88.1 hours with two- and fifteen-minute thresholds). Human supervision, processor time and total inference time were not metered separately. Both applications also used other models. These figures are usage records, not evidence of correctness.</span>
+      </figcaption>
+    </div>
+  </figure>
+
+  <h3 style="margin-top:30px" lang="tr">Arşivin haritası</h3>
+  <h3 style="margin-top:30px" lang="en">A map of the archive</h3>
+  <div class="repo" style="margin-top:12px" id="repo-map">
+    <div><span class="path">direct/ · code/</span><span lang="tr">Doğrudan dört boyutlu hesap: ilmek ve gecikmeli yayılma programı, grafik çıktıları, (2f) grafiği ve iki 64 noktalı sayısal ızgara. <code>code/lib</code> ortak integral kütüphanesidir; <code>code/A3</code> öz-enerjiyi eylemden kontrakte eder.</span><span lang="en">The direct four-dimensional calculation: the loop and retarded-propagation program, diagram outputs, graph (2f) and two 64-point numerical grids. <code>code/lib</code> is the shared integration library; <code>code/A3</code> contracts the self-energy from the action.</span></div>
+    <div><span class="path">antigravity/</span><span lang="tr">Yerleştirme A ve bağımsız çalışan Ward doğrulayıcısı. <code>ward/verify_ward_ytw26_v1.py</code> 21 satırın hepsini iki okuma ve aday için basar.</span><span lang="en">Insertion A and the standalone Ward verifier. <code>ward/verify_ward_ytw26_v1.py</code> prints all 21 rows for both readings and for the candidate.</span></div>
+    <div><span class="path">claude/</span><span lang="tr">Yerleştirme B: bağımsız hayalet kontraksiyonu, analitik ve sayısal iki-logaritma hesapları, tek-logaritma uyumları ve 25 Kasım tarihli ek.</span><span lang="en">Insertion B: an independent ghost contraction, the analytic and numerical two-log calculations, the single-log fits and the 25 November addendum.</span></div>
+    <div><span class="path">checks/</span><span lang="tr">Python regresyon takımı ve arşivlenmiş çıktılar: çekirdeklerin sembolik karşılaştırması, kapsam, düz uzay limiti, dosya özetleri.</span><span lang="en">The Python regression suite and archived outputs: symbolic kernel comparison, coverage, the flat-space limit and file hashes.</span></div>
+    <div><span class="path">manuscript.tex · ward.tex · ERRATA.md</span><span lang="tr">Makalenin kaynağı ve arşivdeki eski kayıtların bugün nasıl okunması gerektiğini anlatan not.</span><span lang="en">The manuscript source, and a note on how the older records in the archive should be read today.</span></div>
+  </div>
+  <div class="fig" style="margin-top:14px">
+    <div class="fig-title"><span lang="tr">Python regresyon takımı bu sayfa hazırlanırken yeniden çalıştırıldı</span><span lang="en">The Python regression suite was re-run while this page was prepared</span></div>
+    %%RERUN_NOTE%%
+    <pre id="cmd-all">python3 -B checks/verify_archive.py</pre>
+    <ul class="runlist">
+      <li><span class="gl full"></span><span><code>antigravity/ward/verify_ward_ytw26_v1.py</code> <span lang="tr">· Ward artıkları: 10965700/2187 − (310672/729)ℓ, −9401300/2187 − (310672/729)ℓ ve aday için 0</span><span lang="en">· Ward residuals: 10965700/2187 − (310672/729)ℓ, −9401300/2187 − (310672/729)ℓ, and 0 for the candidate</span></span></li>
+      <li><span class="gl full"></span><span><code>direct/recompute.py</code> <span lang="tr">· kaynaktan <i class="m">h</i>’ye zincir: toplam (−156, 39) → <i class="m">h</i> = 13, <i class="m">λ</i> = 0; TW’nin kaynağı → 1/6</span><span lang="en">· the chain from source to <i class="m">h</i>: sum (−156, 39) → <i class="m">h</i> = 13, <i class="m">λ</i> = 0; TW’s source → 1/6</span></span></li>
+      <li><span class="gl full"></span><span><code>checks/flat_limit.py</code> <span lang="tr">· dört düz uzay katsayısı eşit, satır 21’de oran 5</span><span lang="en">· four flat-space coefficients equal, ratio 5 in row 21</span></span></li>
+      <li><span class="gl full"></span><span><code>checks/compare_kernels.py</code> <span lang="tr">· iki aday temsil, hayalet ve toplam çekirdeklerinin her biri için, 21 yapının 21’inde hem sabit hem tek-logaritma kısmında uyuşur</span><span lang="en">· the two candidate representations agree on 21 of 21 structures, for the ghost and for the total, in both the constant and the single-log parts</span></span></li>
+      <li><span class="gl full"></span><span><code>claude/twolog_num/final3.py</code> <span lang="tr">· kayıtlı örneklerden yeniden uyum: α = −194,666666678, γ = −57,333333383</span><span lang="en">· refit from saved samples: α = −194.666666678, γ = −57.333333383</span></span></li>
+    </ul>
+    <p class="qb-note" style="margin-top:10px"><span lang="tr">Depo herkese açık: <a href="%%REPO_URL%%">github.com/eokahya/quantum-gravitational-backreaction-reassessment</a>. Komutlar deponun kök klasöründen çalıştırılır.</span><span lang="en">The repository is public: <a href="%%REPO_URL%%">github.com/eokahya/quantum-gravitational-backreaction-reassessment</a>. Run the commands from its root folder.</span></p>
+  </div>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section id="ozet">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="eyebrow"><span lang="tr">Özet</span><span lang="en">Summary</span></div>
+  <h2 lang="tr">Dört karşılaştırma</h2>
+  <h2 lang="en">Four comparisons</h2>
+  <div class="tbl-scroll" tabindex="0">
+    <table class="findings">
+      <thead><tr>
+        <th><span lang="tr">Kaynak</span><span lang="en">Source</span></th>
+        <th><span lang="tr">Yayımlanan sonuç</span><span lang="en">Published result</span></th>
+        <th><span lang="tr">Bu çalışmadaki bulgu</span><span lang="en">Finding in this work</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><span lang="tr">TW geri tepki (1997)</span><span lang="en">TW backreaction (1997)</span></td>
+          <td><span lang="tr">(2a) çifti (−492, 1157/6); grafiklerin toplamı <i class="m">h</i> = 1/6.</span><span lang="en">The (2a) pair is (−492, 1157/6); the graphs sum to <i class="m">h</i> = 1/6.</span></td>
+          <td><span lang="tr">(2a) için (−576, 673/3). Öteki grafikler önde gelen logaritma kanalında uyuşur. İki toplam da ortalama metriğin genişlemesini yavaşlatır; yeni toplam <i class="m">h</i> = 13.</span><span lang="en">(−576, 673/3) for (2a). The other graphs agree in the leading-log channel. Both sums slow the expansion of the mean metric; the revised sum is <i class="m">h</i> = 13.</span></td>
+        </tr>
+        <tr>
+          <td><span lang="tr">TW metrik katsayıları, (5.1)–(5.3)</span><span lang="en">TW metric coefficients, (5.1)–(5.3)</span></td>
+          <td><span lang="tr">(5.2b)’deki dört giriş 57/2’ye toplanır.</span><span lang="en">The four entries in (5.2b) sum to 57/2.</span></td>
+          <td><span lang="tr">TW’nin kendi kaynağını yaymak 57 verir ve 1/6’yı geri üretir. Bu iki çarpanı (2a)’daki değişiklikten ayrıdır.</span><span lang="en">Propagating TW’s own source gives 57 and recovers their 1/6. This factor of two is separate from the change to (2a).</span></td>
+        </tr>
+        <tr>
+          <td><span lang="tr">TW öz-enerji (1996), Tablo 4a,b</span><span lang="en">TW self-energy (1996), Tables 4a,b</span></td>
+          <td><span lang="tr">21 tensör yapısının dört boyutta sabit ve logaritmik katsayıları.</span><span lang="en">Constant and logarithmic coefficients of 21 tensor structures in four dimensions.</span></td>
+          <td><span lang="tr">Eylemden kontraksiyon 42 katsayının hepsini geri üretir. Toplam, iki çiftte 16’şar Ward bileşeninin hepsinde sıfır verir.</span><span lang="en">Contraction from the action reproduces all 42 coefficients. The total gives zero in all 16 Ward components at each of two pairs.</span></td>
+        </tr>
+        <tr>
+          <td>YTW v1 (2026), <span lang="tr">Tablo 5–7, Denk. (86)</span><span lang="en">Tables 5–7, Eq. (86)</span></td>
+          <td><span lang="tr">Tablo 6 ve 7 yerel-olmayan toplamı verir; Denk. (86) sıfır ister.</span><span lang="en">Tables 6 and 7 give the nonlocal total; Eq. (86) requires zero.</span></td>
+          <td><span lang="tr">Tablo 7 satır 18’in iki okuması da sıfırdan farklı artık verir. Aynı bazda yazılan 1996 tensörü sıfır verir. Tablo 6 satır 21, öteki düz katsayılar sabitken 1/5 çarpanı ister.</span><span lang="en">Both readings of Table 7 row 18 give a nonzero residual. The 1996 tensor written in the same basis gives zero. Table 6 row 21 requires a factor 1/5 with the other flat coefficients fixed.</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="qb-note" style="margin-top:10px"><span lang="tr">İki ilmek satırları, sabit eş-hareketli kesmede önde gelen (<i class="m">Ht</i>)² düzeltmesini karşılaştırır. Tek ilmek testleri öz-enerjiyi yalnızca ayrık noktalarda sınırlar; tablo temsilinde ve çakışma noktasında desteklenen terimlerde serbestlik bırakır. YTW satırı, v1’de basıldığı hâliyle ve belirtilen okuma varsayımlarıyla, uzay-benzeri çiftlere ilişkindir.</span><span lang="en">The two-loop rows compare the leading (<i class="m">Ht</i>)² correction at fixed comoving cutoff. The one-loop tests constrain the self-energy at separated points only, leaving freedom in the table representation and in terms supported at coincidence. The YTW row concerns the tables as printed in v1, under the stated reading assumptions, at spacelike pairs.</span></p>
+</section>
+
+<div class="qb-foot">
+  <div lang="tr">Bu sayfa, makalenin ve hesap arşivinin görsel bir özetidir; bu sayfa ile makale arasında fark olursa makale esas alınır. Makale, Physical Review D’ye gönderilmiş ve henüz hakem değerlendirmesinden geçmemiş bir yazar ön baskısıdır. Sayılar <code>manuscript.tex</code> ve <code>README.md</code> dosyalarından (commit <code>88850c3</code>) alınmıştır; “sayfanın aritmetiği” olan yüzde ve oranlar bu sayılardan hesaplanmıştır. Altı grafik TW Şekil 2’den yeniden çizilmiştir.</div>
+  <div lang="en">This page is a visual summary of the manuscript and its calculation archive; where the two differ, the manuscript takes precedence. The manuscript is an author preprint submitted to Physical Review D and not yet peer reviewed. Numbers are taken from <code>manuscript.tex</code> and <code>README.md</code> (commit <code>88850c3</code>); percentages and ratios are this page’s arithmetic on those numbers. The six graphs are redrawn from TW Fig. 2.</div>
+  <ul>
+    <li>N. C. Tsamis, R. P. Woodard, <em>Quantum gravity slows inflation</em>, <a href="https://arxiv.org/abs/hep-ph/9602315v3">arXiv:hep-ph/9602315</a></li>
+    <li>N. C. Tsamis, R. P. Woodard, <em>The quantum gravitational back-reaction on inflation</em>, <a href="https://arxiv.org/abs/hep-ph/9602316v3">arXiv:hep-ph/9602316</a></li>
+    <li>N. C. Tsamis, R. P. Woodard, <em>One loop graviton self-energy in a locally de Sitter background</em>, <a href="https://arxiv.org/abs/hep-ph/9602317v3">arXiv:hep-ph/9602317</a></li>
+    <li>B. Yeşilyurt, N. C. Tsamis, R. P. Woodard, <em>Dimensionally regulated graviton self-energy from gravitons on de Sitter</em>, <a href="https://arxiv.org/abs/2611.02120v1">arXiv:2611.02120v1</a></li>
+    <li>D. M. Capper, <em>A general gauge graviton loop calculation</em>, <a href="https://doi.org/10.1088/0305-4470/13/1/022">J. Phys. A 13, 199 (1980)</a></li>
+    <li>N. C. Tsamis, R. P. Woodard, <em>Pure gravitational back-reaction observables</em>, <a href="https://arxiv.org/abs/1306.6441">arXiv:1306.6441</a>; S. P. Miao, N. C. Tsamis, R. P. Woodard, <em>Invariant measure of the one loop quantum gravitational back-reaction on inflation</em>, <a href="https://arxiv.org/abs/1702.05694">arXiv:1702.05694</a></li>
+    <li>V. Chandrasekaran, <em>An algebraic quantization of gravity from the null cone</em>, <a href="https://arxiv.org/abs/2611.34924v1">arXiv:2611.34924v1</a></li>
+  </ul>
+</div>
+
+</div>

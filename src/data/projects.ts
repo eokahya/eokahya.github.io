@@ -1,10 +1,11 @@
 /**
- * Five research projects with open repositories. Every sentence and number below was checked
- * against the repository it links to (README, README_TR and the findings/results files) on
- * 2026-11-01; see docs/SOURCES.md. The texts are deliberately short: the repositories hold the
- * derivations, code, protocols and limitations.
+ * Six research projects with open repositories. Every sentence and number below was checked
+ * against the repository it links to (README, README_TR and the findings/results files): projects
+ * I–V on 2026-11-01, project VI against its manuscript and README at commit 88850c3 on 2026-11-30;
+ * see docs/SOURCES.md. The texts are deliberately short: the repositories hold the derivations,
+ * code, protocols and limitations. Project VI also has an interactive guide on this site.
  */
-import type { Lang } from '../i18n';
+import { companionRoutes, type Lang } from '../i18n';
 
 export interface ProjectFact { value: string; label: string }
 export interface ProjectText {
@@ -31,10 +32,12 @@ export interface Project {
   numeral: string;
   year: number;
   /** CSS colour token that marks the project across the page (matches its particle colour). */
-  tint: 'accent' | 'violet' | 'cyan' | 'green' | 'coral';
+  tint: 'accent' | 'violet' | 'cyan' | 'green' | 'coral' | 'blue';
   /** The repository's own verdict label, if it has one (shown verbatim, in monospace). */
   verdict?: string;
   repo: string;
+  /** An interactive guide to the project on this site, per language. */
+  guide?: Readonly<Record<Lang, string>>;
   en: ProjectText;
   tr: ProjectText;
 }
@@ -256,6 +259,50 @@ export const projects: readonly Project[] = [
       focusLabel: 'Gauss vekili kullan',
       captionOff: 'Şematik: atılan yönlerin yerine ortalamaları konduğunda, küçültülmüş modelin yıl değişimine verdiği yanıt (yankısı) özgün modelinkinden belirgin biçimde uzağa düşüyor.',
       captionOn: 'Gauss vekili onu biraz daha uzağa itiyor.',
+    },
+  },
+  {
+    id: 'backreaction-reassessment',
+    numeral: 'VI',
+    year: 2026,
+    tint: 'blue',
+    repo: 'https://github.com/eokahya/quantum-gravitational-backreaction-reassessment',
+    guide: companionRoutes,
+    en: {
+      kind: 'Physics reassessment',
+      short: 'Two-loop backreaction',
+      title: 'Quantum gravitational backreaction at two loops, weighed again',
+      question: 'Recompute every two-loop diagram behind the claim that quantum gravity slows inflation: does the slowing survive, and by how much?',
+      summary: 'In 1996–97 Tsamis and Woodard found that the expansion rate read off the mean metric slows at two loops, with a leading coefficient h = 1/6. All six two-loop diagrams were recomputed directly in four dimensions, in their gauge, initial state and fixed comoving cutoff, and two diagrams were checked again by inserting a one-loop self-energy. AI coding tools (Claude Code, Google Antigravity, OpenAI Codex) served as working tools.',
+      verdictPlain: 'Still slows; coefficient 13 instead of 1/6',
+      result: 'The slowing survives, but the leading coefficient comes out 13 instead of 1/6: at the same coupling and elapsed time the decrease is 78 times larger. The whole change comes from one diagram, the cubic graviton loop; the other diagrams reproduce the published values. A separate one-loop test finds that the graviton self-energy printed in v1 of a 2026 preprint fails the preprint’s two-leg Ward identity at spacelike separated points.',
+      detail: 'Holds in Tsamis and Woodard’s gauge and initial state, with a fixed comoving cutoff and exact derivatives of the regulated lines, for the leading (Ht)² term while 13K(Ht)² ≪ 1. Diagram (2a) gives (α, γ) = (−576, 673/3) instead of (−492, 1157/6). The UV problem is not solved here: a gauge-independent observable and a dimensionally regulated two-loop coefficient remain open. Author preprint submitted to Physical Review D, not yet peer reviewed.',
+      facts: [
+        { value: '1/6 → 13', label: 'leading two-loop coefficient h of the slowdown' },
+        { value: '1 of 6', label: 'two-loop diagrams whose coefficient changes' },
+        { value: '3', label: 'routes to diagram (2a): one direct, two insertions (one project, not blind)' },
+      ],
+      focusLabel: 'Show the published balance',
+      captionOff: 'Schematic: diagram contributions on a balance. The cubic graviton loop outweighs the others and the beam tips by h = 13.',
+      captionOn: 'With the published value of that diagram the two pans almost cancel and the beam sits nearly level: h = 1/6.',
+    },
+    tr: {
+      kind: 'Fizik yeniden değerlendirmesi',
+      short: 'İki ilmekte geri tepki',
+      title: 'Kuantum kütleçekimsel geri tepki, iki ilmekte yeniden tartıldı',
+      question: 'Kuantum kütleçekiminin enflasyonu yavaşlattığı sonucunun ardındaki iki ilmek grafiklerinin hepsi yeniden hesaplanırsa, yavaşlama ayakta kalır mı, ne kadar?',
+      summary: 'Tsamis ve Woodard 1996–97’de, ortalama metrikten okunan genişleme hızının iki ilmekte yavaşladığını ve öndeki katsayının h = 1/6 olduğunu buldu. Altı iki ilmek grafiğinin hepsi, onların ayarında, başlangıç durumunda ve sabit eş-hareketli kesmesinde, dört boyutta doğrudan yeniden hesaplandı; iki grafik ayrıca tek ilmekli bir öz-enerji yerleştirilerek yeniden sınandı. Yapay zekâ kodlama araçları (Claude Code, Google Antigravity, OpenAI Codex) çalışma aracı olarak kullanıldı.',
+      verdictPlain: 'Yavaşlama sürüyor; katsayı 1/6 değil 13',
+      result: 'Yavaşlama ayakta kalıyor, ama öndeki katsayı 1/6 değil 13 çıkıyor: aynı bağlaşımda ve aynı sürede azalma 78 kat daha büyük. Değişikliğin tamamı tek bir grafikten, üçlü graviton ilmeğinden geliyor; öteki grafikler yayımlanmış değerleri veriyor. Ayrı bir tek ilmek testi, 2026 tarihli bir ön baskının v1 sürümünde basılı graviton öz-enerjisinin, ön baskının iki bacaklı Ward özdeşliğini uzay-benzeri ayrık noktalarda sağlamadığını buluyor.',
+      detail: 'Tsamis ve Woodard’ın ayarında ve başlangıç durumunda, sabit eş-hareketli kesmeyle ve düzenlenmiş çizgilerin tam türevleriyle, 13K(Ht)² ≪ 1 iken öndeki (Ht)² terimi için geçerli. (2a) grafiği (α, γ) = (−492, 1157/6) yerine (−576, 673/3) veriyor. UV sorunu burada çözülmüyor: ayardan bağımsız bir gözlenebilir ve boyutsal düzenlemeli bir iki ilmek katsayısı açık soru. Physical Review D’ye gönderilmiş yazar ön baskısı; henüz hakem değerlendirmesinden geçmedi.',
+      facts: [
+        { value: '1/6 → 13', label: 'yavaşlamanın öndeki iki ilmek katsayısı h' },
+        { value: '6’da 1', label: 'katsayısı değişen iki ilmek grafiği' },
+        { value: '3', label: '(2a) grafiğine giden yol: biri doğrudan, ikisi yerleştirme (tek proje, kör değil)' },
+      ],
+      focusLabel: 'Yayımlanmış teraziyi göster',
+      captionOff: 'Şematik: grafik katkıları bir terazide. Üçlü graviton ilmeği ötekilerden ağır basıyor ve kiriş h = 13 kadar eğiliyor.',
+      captionOn: 'O grafiğin yayımlanmış değeriyle iki kefe neredeyse dengeleniyor ve kiriş hemen hemen düz duruyor: h = 1/6.',
     },
   },
 ];

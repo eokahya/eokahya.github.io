@@ -1,6 +1,6 @@
 ---
 /**
- * Projects: five open research projects as a scroll-driven "research atlas", the sibling of the
+ * Projects: six open research projects as a scroll-driven "research atlas", the sibling of the
  * home-page journey. The particle scene is decoration (aria-hidden); every question, result and
  * repository link is plain HTML and readable without JavaScript, WebGL or motion.
  */
@@ -11,9 +11,9 @@ import ConformalScalarPlate from '../components/project-plates/ConformalScalarPl
 import MoeRotationPlate from '../components/project-plates/MoeRotationPlate.astro';
 import SplitEnrichPlate from '../components/project-plates/SplitEnrichPlate.astro';
 import Gpt2SpectralPlate from '../components/project-plates/Gpt2SpectralPlate.astro';
+import BackreactionPlate from '../components/project-plates/BackreactionPlate.astro';
 import { projects } from '../data/projects';
-import { companionRoutes, type Lang } from '../i18n';
-import { renderTopologySVG } from '../components/backreaction/topologies.js';
+import { type Lang } from '../i18n';
 import { pagesCopy } from '../i18n/copy/pages';
 import '../styles/home.css';
 import '../styles/projects.css';
@@ -21,9 +21,9 @@ import '../styles/projects.css';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = pagesCopy[lang].projects;
-const plates = [QuantumGravityPlate, ConformalScalarPlate, MoeRotationPlate, SplitEnrichPlate, Gpt2SpectralPlate];
+const plates = [QuantumGravityPlate, ConformalScalarPlate, MoeRotationPlate, SplitEnrichPlate, Gpt2SpectralPlate, BackreactionPlate];
 const atlasStrings = {
-  labels: [['I–V', c.indexLabel], ...projects.map((p) => [p.numeral, p[lang].short])],
+  labels: [['I–VI', c.indexLabel], ...projects.map((p) => [p.numeral, p[lang].short])],
   pause: c.pause,
   resume: c.resume,
 };
@@ -41,14 +41,6 @@ const details = lang === 'tr' ? 'Ayrıntılar ve sayılar' : 'Details and number
         <p class="kicker">{c.kicker}</p>
         <h1 id="projects-title" class="atlas-title">{c.title[0]}<em>{c.title[1]}</em></h1>
         <p class="lead atlas-lead">{c.lead}</p>
-        <a class="atlas-companion" href={companionRoutes[lang]}>
-          <span class="atlas-companion__figure" aria-hidden="true" set:html={renderTopologySVG('2a')} />
-          <span>
-            <span class="atlas-companion__kind">{c.companionKind}</span>
-            <strong>{c.companionTitle}</strong>
-            <span class="atlas-companion__caption">{c.companionCaption}</span>
-          </span>
-        </a>
         <nav aria-label={c.indexLabel}>
           <ol class="atlas-index" role="list">
             {projects.map((p) => (
@@ -97,7 +89,8 @@ const details = lang === 'tr' ? 'Ayrıntılar ve sayılar' : 'Details and number
               </dl>
             </details>
             <div class="project__actions">
-              <a class="button project__repo" href={p.repo}>{c.repo} <Icon name="external" size={16} /></a>
+              {p.guide && <a class="button project__repo" href={p.guide[lang]}>{c.guide}</a>}
+              <a class:list={['button', p.guide ? 'project__repo--secondary' : 'project__repo']} href={p.repo}>{c.repo} <Icon name="external" size={16} /></a>
             </div>
           </div>
         </section>
@@ -106,7 +99,7 @@ const details = lang === 'tr' ? 'Ayrıntılar ve sayılar' : 'Details and number
     <div class="journey-overlay">
       <div class="journey-hud">
         <p class="plate-label" aria-hidden="true">
-          <span class="plate-label__tag">{c.plate} <span data-plate-number>I–V</span></span>
+          <span class="plate-label__tag">{c.plate} <span data-plate-number>I–VI</span></span>
           <span class="plate-label__name" data-plate-name>{c.indexLabel}</span>
           <span class="plate-label__caption">{c.schematic}</span>
         </p>

@@ -65,7 +65,7 @@ const en = {
     cosmology: 'Cosmology & modified gravity',
     ml: 'Machine learning for physics',
     interp: 'Mechanistic interpretability & reliable AI',
-    projects: 'Open projects and interactive calculations',
+    projects: 'Six open projects: re-examinations and experiments',
   },
   teaching: {
     kicker: (term: string) => `Teaching · ${term}`,
@@ -152,7 +152,7 @@ const tr: HomeCopy = {
     cosmology: 'Kozmoloji ve değiştirilmiş kütleçekim',
     ml: 'Fizik için makine öğrenmesi',
     interp: 'Mekanistik yorumlanabilirlik ve güvenilir yapay zekâ',
-    projects: 'Açık projeler ve etkileşimli hesaplar',
+    projects: 'Altı açık proje: yeniden incelemeler ve deneyler',
   },
   teaching: {
     kicker: (term: string) => `Öğretim · ${term.replace('Fall', 'Güz')}`,
