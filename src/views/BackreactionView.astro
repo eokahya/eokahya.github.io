@@ -119,7 +119,7 @@ const description = tr
               <p>{t.controlBody}</p>
             </div>
 
-            <div class="table-wrap" style="margin-top: 1rem;">
+            <div class="table-wrap" role="region" tabindex="0" aria-label={tr ? "Diyagram katsayıları" : "Diagram coefficients"} style="margin-top: 1rem;">
               <table id="diagrams-table">
                 <thead>
                   <tr>
@@ -154,7 +154,7 @@ const description = tr
           <div class="svg-frame" id="pipeline-svg-wrap"></div>
 
           <div class="grid-2" style="margin-top: 1rem;">
-            <div class="table-wrap">
+            <div class="table-wrap" role="region" tabindex="0" aria-label={tr ? "Gecikmeli yayılım katsayıları" : "Retarded propagation coefficients"}>
               <table id="pipe-table">
                 <thead>
                   <tr>
@@ -263,7 +263,7 @@ const description = tr
             <button type="button" class="btn" id="btn-toggle-21" aria-expanded="false">{t.toggleAll21Btn}</button>
           </div>
 
-          <div class="table-wrap">
+          <div class="table-wrap" role="region" tabindex="0" aria-label={tr ? "Satır gruplarına göre Ward artıkları" : "Ward residuals by row group"}>
             <table id="ward-summary-table">
               <thead>
                 <tr>
@@ -315,7 +315,7 @@ const description = tr
           </div>
 
           <div id="ward-all21-wrap" hidden style="margin-top: 1rem;">
-            <div class="table-wrap">
+            <div class="table-wrap" role="region" tabindex="0" aria-label={tr ? "21 Ward satırının kesin katsayıları" : "Exact coefficients of the 21 Ward rows"}>
               <table>
                 <thead>
                   <tr>
@@ -368,7 +368,7 @@ const description = tr
               <p id="cutoff-note-text"></p>
             </div>
 
-            <div class="table-wrap">
+            <div class="table-wrap" role="region" tabindex="0" aria-label={tr ? "Kesme polinomunun katsayıları" : "Cutoff polynomial coefficients"}>
               <table id="cutoff-table">
                 <thead>
                   <tr>
