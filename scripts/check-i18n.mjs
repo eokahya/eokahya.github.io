@@ -11,6 +11,7 @@ const pairs = [
   ['/', '/tr/'],
   ['/research/', '/tr/arastirma/'],
   ['/projects/', '/tr/projeler/'],
+  ['/projects/gravitational-backreaction/', '/tr/projeler/kutlecekimsel-geri-tepki/'],
   ['/publications/', '/tr/yayinlar/'],
   ['/teaching/', '/tr/ogretim/'],
   ['/outreach/', '/tr/bilim-iletisimi/'],

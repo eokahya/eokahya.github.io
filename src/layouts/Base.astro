@@ -9,7 +9,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { profile, allProfileLinks } from '../data/profile';
 import { site } from '../data/site';
-import { htmlLang, langOf, ogLocale, routes, type Lang, type RouteId } from '../i18n';
+import { htmlLang, langOf, ogLocale, translatedRoutes, type Lang } from '../i18n';
 import { ui } from '../i18n/ui';
 
 interface Props {
@@ -32,11 +32,11 @@ const ogImage = new URL(site.ogImage, Astro.site);
 
 // hreflang alternates exist only for pages that have a counterpart in the other language.
 const normalised = pathname.endsWith('/') ? pathname : `${pathname}/`;
-const routeId = (Object.keys(routes) as RouteId[]).find((id) => routes[id].en === normalised || routes[id].tr === normalised);
-const alternates = routeId ? [
-  { hreflang: 'en', href: new URL(routes[routeId].en, Astro.site).href },
-  { hreflang: 'tr', href: new URL(routes[routeId].tr, Astro.site).href },
-  { hreflang: 'x-default', href: new URL(routes[routeId].en, Astro.site).href },
+const pair = Object.values(translatedRoutes).find((route) => route.en === normalised || route.tr === normalised);
+const alternates = pair ? [
+  { hreflang: 'en', href: new URL(pair.en, Astro.site).href },
+  { hreflang: 'tr', href: new URL(pair.tr, Astro.site).href },
+  { hreflang: 'x-default', href: new URL(pair.en, Astro.site).href },
 ] : [];
 
 const person = {

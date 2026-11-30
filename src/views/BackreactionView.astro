@@ -1,0 +1,453 @@
+---
+import Base from '../layouts/Base.astro';
+import { routes, type Lang } from '../i18n';
+import { companionData } from '../components/backreaction/data.js';
+import { renderTopologySVG } from '../components/backreaction/topologies.js';
+import '../styles/backreaction.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = lang === 'tr';
+const t = companionData.i18n[lang];
+const repo = 'https://github.com/eokahya/quantum-gravitational-backreaction-reassessment';
+const title = tr ? 'Kuantum kütleçekimsel geri tepki' : 'Quantum gravitational backreaction';
+const description = tr
+  ? 'Altı Feynman diyagramını, iki döngüde genişleme hızına gelen düzeltmeyi ve bir döngülü Ward özdeşliğini etkileşimli olarak inceleyin.'
+  : 'Explore six Feynman diagrams, the two-loop correction to the expansion rate, and the one-loop Ward identity.';
+---
+<Base lang={lang} title={title} description={description} bodyClass="is-backreaction">
+  <header class="br-intro wrap">
+    <div class="br-intro__copy">
+      <p class="br-trail"><a href={routes.projects[lang]}>{tr ? 'Projeler' : 'Projects'}</a><span aria-hidden="true"> / </span>{tr ? 'Etkileşimli görsel rehber' : 'Interactive visual companion'}</p>
+      <h1>{title}</h1>
+      <p class="br-intro__lead">{tr ? 'Kuantum kütleçekimi enflasyonu yavaşlatıyor mu?' : 'Does quantum gravity slow inflation?'}</p>
+      <p>{tr ? 'Tsamis ve Woodard’ın ayarı ve sabit eş hareketli kesmesi kullanıldığında ortalama metrikten hesaplanan genişleme yine yavaşlıyor. İki döngülü öncü katsayı 1/6’dan 13’e çıkıyor. Bu farkın hangi diyagramdan geldiğini ve bir döngülü Ward testinin neyi sınadığını aşağıda inceleyebilirsiniz.' : 'In Tsamis and Woodard’s gauge, with a fixed comoving cutoff, the expansion inferred from the mean metric still slows. The leading two-loop coefficient rises from 1/6 to 13. Trace the change to one diagram, then explore what the separate one-loop Ward test checks.'}</p>
+      <p class="br-credit">Emre O. Kahya · {tr ? 'Physical Review D’ye gönderilen yazar önbaskısı' : 'Author preprint, submitted to Physical Review D'}</p>
+      <p class="br-resources">
+        <a class="button" href="https://raw.githubusercontent.com/eokahya/quantum-gravitational-backreaction-reassessment/main/manuscript.pdf">{tr ? 'Makaleyi oku (PDF)' : 'Read the preprint (PDF)'}</a>
+        <a class="text-link" href={repo}>{tr ? 'Hesap kodu ve veriler' : 'Code and data'}</a>
+      </p>
+    </div>
+    <figure class="br-figure">
+      <div aria-hidden="true" set:html={renderTopologySVG('2a')} />
+      <figcaption><b>(2a)</b> {tr ? 'Üçlü graviton diyagramı' : 'Cubic graviton diagram'}</figcaption>
+    </figure>
+  </header>
+  <nav class="br-chapters" aria-label={tr ? 'Rehber bölümleri' : 'Companion sections'}>
+    <div class="wrap">
+      <a href="#lab">{tr ? 'Diyagramlar' : 'Diagram lab'}</a>
+      <a href="#propagation">{tr ? 'Gecikmeli yayılım' : 'Retarded propagation'}</a>
+      <a href="#ward">{tr ? 'Ward testi' : 'Ward test'}</a>
+      <a href="#limits">{tr ? 'Geçerlilik sınırları' : 'Limits'}</a>
+    </div>
+  </nav>
+  <div class="br-sheet">
+    <p id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    <div class="br-overview">
+      <div class="container">
+        <div id="scope-chips-container" class="br-scope" aria-label={tr ? 'Hesabın kapsamı' : 'Scope of the calculation'}>{t.scopeChips.map(chip => <span class="scope-chip">{chip}</span>)}</div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><p class="kpi-label">{t.kpiTwLabel}</p><strong class="kpi-value">h = 1/6</strong><p class="kpi-sub">{t.kpiTwSub}</p></div>
+          <div class="kpi-card highlight"><p class="kpi-label">{t.kpiDirectLabel}</p><strong class="kpi-value">h = 13</strong><p class="kpi-sub">{t.kpiDirectSub}</p></div>
+          <div class="kpi-card"><p class="kpi-label">{t.kpiDiffLabel}</p><strong class="kpi-value">Δh = +77/6</strong><p class="kpi-sub">{t.kpiDiffSub}</p></div>
+          <div class="kpi-card"><p class="kpi-label">{t.kpiRatioLabel}</p><strong class="kpi-value">78×</strong><p class="kpi-sub">{t.kpiRatioSub}</p></div>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="container">{tr ? 'Grafik kontrolleri için JavaScript’i etkinleştirin. Tabloları ve bağlantılı makaleyi JavaScript olmadan okuyabilirsiniz.' : 'Enable JavaScript to use the chart controls. The tables and linked preprint are available without it.'}</p></noscript>
+    <!-- SECTION 1: TWO-LOOP DIAGRAM LABORATORY -->
+    <section id="lab" class="section" aria-labelledby="sec1-heading">
+      <div class="container">
+        <div class="section-tag">{t.sec1Tag}</div>
+        <h2 id="sec1-heading">{t.sec1Title}</h2>
+        <p class="section-intro">{t.sec1Intro}</p>
+
+        <!-- Mode & Morph Controls -->
+        <div class="control-bar">
+          <div class="control-group">
+            <span class="control-label">{t.modeLabel}</span>
+            <div class="seg-group" role="group" aria-label={tr ? "Hesaplama kuralı" : "Calculation convention"}>
+              <button type="button" class="btn btn-cobalt" id="mode-tw" aria-pressed="false">{t.modeTW}</button>
+              <button type="button" class="btn btn-graviton" id="mode-direct" aria-pressed="true">{t.modeDirect}</button>
+              <button type="button" class="btn" id="mode-unshifted" aria-pressed="false">{t.modeUnshifted}</button>
+            </div>
+          </div>
+
+          <div class="morph-wrap" id="morph-controls">
+            <label for="morph-slider" class="control-label">{t.morphLabel}</label>
+            <button type="button" class="btn btn-cobalt" id="btn-snap-tw" aria-pressed="false">{t.morphTWBtn}</button>
+            <input type="range" id="morph-slider" min="0" max="100" step="1" value="100" aria-label={tr ? "TW ile Doğrudan 4B arasında (2a) geçiş sürgüsü" : "Interpolate diagram (2a) between TW and the direct 4D result"} />
+            <button type="button" class="btn btn-graviton" id="btn-snap-direct" aria-pressed="true">{t.morphDirectBtn}</button>
+          </div>
+        </div>
+
+        <div id="unshifted-alert" class="callout warn" hidden style="margin-bottom: 1.25rem; margin-top: 0;">
+          <p>{t.unshiftedWarn}</p>
+        </div>
+
+        <!-- 6 Interactive Feynman Topology Cards -->
+        <div class="diagram-deck" id="diagram-deck" role="tablist" aria-label={tr ? "İki döngülü Feynman diyagramları" : "Two-loop Feynman diagrams"}></div>
+
+        <!-- Waterfall + Inspector -->
+        <div class="grid-lab">
+          <div class="panel">
+            <h3>{t.waterfallTitle}</h3>
+            <p class="panel-sub">{t.waterfallSubtitle}</p>
+            <div class="svg-frame" id="waterfall-svg-wrap"></div>
+
+            <div class="arith-box" style="margin-top: 1rem;" id="arith-box">
+              <div class="arith-title">{t.arithTitle}</div>
+              <div id="arith-lines"></div>
+            </div>
+          </div>
+
+          <div class="panel" id="diagram-inspector" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <!-- Control Role of (2b) + Vector Decomposition -->
+        <div class="grid-2" style="margin-top: 1.25rem;">
+          <div class="panel">
+            <h3>{t.phaseTitle}</h3>
+            <p class="panel-sub">{t.phaseSubtitle}</p>
+            <div class="svg-frame" id="phase-svg-wrap"></div>
+            <p class="panel-sub" style="margin-top: 0.7rem; margin-bottom: 0;">{t.phaseHint}</p>
+          </div>
+
+          <div class="panel">
+            <div class="callout ghost" style="margin-top: 0;">
+              <h4>{t.controlTitle}</h4>
+              <p>{t.controlBody}</p>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 1rem;">
+              <table id="diagrams-table">
+                <thead>
+                  <tr>
+                    <th>{t.tableHeaderGraph}</th>
+                    <th class="num">{t.tableHeaderAlGa}</th>
+                    <th class="num">{t.tableHeaderH}</th>
+                    <th class="num">{t.tableHeaderLam}</th>
+                  </tr>
+                </thead>
+                <tbody id="diagrams-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RETARDED PROPAGATION & EQ. (5.2b) -->
+    <section id="propagation" class="section" aria-labelledby="sec2-heading">
+      <div class="container">
+        <div class="section-tag">{t.sec2Tag}</div>
+        <h2 id="sec2-heading">{t.sec2Title}</h2>
+        <p class="section-intro">{t.sec2Intro}</p>
+
+        <div class="panel">
+          <div class="seg-group" role="group" aria-label={tr ? "Propagasyon senaryosu" : "Propagation scenario"} style="margin-bottom: 1rem;">
+            <button type="button" class="btn" id="pipe-tw-good" aria-pressed="false">{t.pipeTWGood}</button>
+            <button type="button" class="btn btn-graviton" id="pipe-tw-half" aria-pressed="true">{t.pipeTWHalf}</button>
+            <button type="button" class="btn btn-cobalt" id="pipe-direct" aria-pressed="false">{t.pipeDirect}</button>
+          </div>
+
+          <div class="svg-frame" id="pipeline-svg-wrap"></div>
+
+          <div class="grid-2" style="margin-top: 1rem;">
+            <div class="table-wrap">
+              <table id="pipe-table">
+                <thead>
+                  <tr>
+                    <th>{tr ? "Diyagram" : "Diagram"}</th>
+                    <th class="num">A₃</th>
+                    <th class="num">{tr ? "C₂ (yayılım sonrası)" : "C₂ (propagated)"}</th>
+                    <th class="num">{tr ? "Basılı TW (5.2b)" : "TW (5.2b) as printed"}</th>
+                    <th class="num">{tr ? "Oran" : "Ratio"}</th>
+                  </tr>
+                </thead>
+                <tbody id="pipe-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="callout warn" style="margin-top: 0;">
+              <h4>{t.halfExplainTitle}</h4>
+              <p>{t.halfExplainBody}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schematic Perturbative Curve with Explicit Validity Wall -->
+        <div class="panel" style="margin-top: 1.25rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+            <h3 style="margin:0;">{t.curveTitle}</h3>
+            <span class="badge badge-warn">{t.curveBadge}</span>
+          </div>
+          <p class="panel-sub">{t.curveDesc}</p>
+
+          <div class="slider-row">
+            <div class="slider-field">
+              <label for="slider-k">
+                <span>{t.sliderK}</span>
+                <span class="mono" id="val-k">1.0 × 10⁻⁵</span>
+              </label>
+              <input type="range" id="slider-k" min="-6" max="-4" step="0.05" value="-5" />
+            </div>
+            <div class="slider-field">
+              <label for="slider-ht">
+                <span>{t.sliderHt}</span>
+                <span class="mono" id="val-ht">15.0</span>
+              </label>
+              <input type="range" id="slider-ht" min="1" max="35" step="0.5" value="15" />
+            </div>
+          </div>
+
+          <div id="validity-banner" class="callout" style="margin-top:0; margin-bottom:0.9rem;"></div>
+          <div class="svg-frame" id="curve-svg-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DEDICATED ONE-LOOP YTW v1 WARD TEST MODULE -->
+    <section id="ward" class="section section-ward" aria-labelledby="sec3-heading">
+      <div class="container">
+        <div class="section-tag">{t.sec3Tag}</div>
+        <h2 id="sec3-heading">{t.sec3Title}</h2>
+        <p class="section-intro">{t.sec3Intro}</p>
+
+        <div class="grid-2">
+          <!-- Spacetime Light-Cone & Local Counterterm Isolation -->
+          <div class="panel">
+            <h3>{t.wardGeoTitle}</h3>
+            <p class="panel-sub">{t.wardGeoDesc}</p>
+            <div class="svg-frame" id="spacetime-svg-wrap"></div>
+            <div style="margin-top:0.85rem;">
+              <button type="button" class="btn btn-cobalt" id="btn-toggle-local" aria-pressed="false">{t.toggleLocalBtn}</button>
+            </div>
+            <div id="local-status-box" class="callout cobalt" style="margin-top:0.75rem;">
+              <p id="local-status-text"></p>
+            </div>
+          </div>
+
+          <!-- Eq. 86 & Table 7 Row 18 Ambiguity Switcher -->
+          <div class="panel">
+            <h3>{t.wardReadTitle}</h3>
+            <p class="panel-sub">{t.wardReadDesc}</p>
+
+            <div class="formula-card" aria-label={tr ? "YTW Denklem 86 ve Tablo 7 Satır 18" : "YTW Eq. 86 and Table 7 row 18"}>
+              <div><strong>{tr ? "Denk. (86)" : "Eq. (86)"}</strong> 𝒲<sup>μ</sup><sub>αβ</sub> = δ<sup>μ</sup><sub>(α</sub>∂<sub>β)</sub> + aH δ<sup>μ</sup><sub>0</sub> η<sub>αβ</sub>, &nbsp; ℛ<sup>00</sup> = (π⁴/κ²) 𝒲<sup>0</sup><sub>αβ</sub> 𝒲′<sup>0</sup><sub>γδ</sub> K<sup>αβγδ</sup></div>
+              <div style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px dashed var(--border-strong);">
+                <strong>{tr ? "YTW Tablo 7, satır 18, basılı biçim" : "YTW Table 7, row 18, as printed"}</strong><br/>
+                [16(2a² − aa′ + 2a′²)H²∂⁴ + 31aa′(a − a′)H³∂₀∂²<span class="bracket-err" title={tr ? "Eşleşmemiş köşeli parantez" : "Unmatched bracket"}>]</span> / (2⁸·3·π⁴)
+              </div>
+            </div>
+
+            <div class="seg-group" role="group" aria-label={tr ? "Tablo 7 Satır 18 okuma seçimi" : "Reading of Table 7 row 18"}>
+              <button type="button" class="btn btn-graviton" id="ward-read-a" aria-pressed="true">{t.readABtn}</button>
+              <button type="button" class="btn btn-graviton" id="ward-read-b" aria-pressed="false">{t.readBBtn}</button>
+              <button type="button" class="btn btn-ok" id="ward-read-cand" aria-pressed="false">{t.readCandBtn}</button>
+            </div>
+
+            <div id="ward-residual-readout" class="residual-readout fail" aria-live="polite"></div>
+
+            <div class="svg-frame" id="ward-bars-svg-wrap"></div>
+          </div>
+        </div>
+
+        <!-- 21-Row Inspector + Extra Checks + Candidate Scope -->
+        <div class="panel" style="margin-top: 1.25rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.65rem;">
+            <div>
+              <h3 style="margin:0;">{t.wardRowSummaryTitle}</h3>
+              <p class="panel-sub" style="margin:0.25rem 0 0;">{t.wardRow117Note}</p>
+            </div>
+            <button type="button" class="btn" id="btn-toggle-21" aria-expanded="false">{t.toggleAll21Btn}</button>
+          </div>
+
+          <div class="table-wrap">
+            <table id="ward-summary-table">
+              <thead>
+                <tr>
+                  <th>{tr ? "Satırlar" : "Rows"}</th>
+                  <th class="num">{tr ? "Δc₀ (okuma A)" : "Δc₀ (reading A)"}</th>
+                  <th class="num">{tr ? "Δc₀ (okuma B)" : "Δc₀ (reading B)"}</th>
+                  <th class="num">{tr ? "Δc₁ (ℓ katsayısı)" : "Δc₁ (coefficient of ℓ)"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">1–17</td>
+                  <td class="num">0</td>
+                  <td class="num">0</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td class="mono">18</td>
+                  <td class="num">2722420 / 2187</td>
+                  <td class="num">−17644580 / 2187</td>
+                  <td class="num">−310672 / 729</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td class="mono">19</td>
+                  <td class="num">11632 / 81</td>
+                  <td class="num">11632 / 81</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td class="mono">{tr ? "20 (19’un yansıması)" : "20 (reflection of 19)"}</td>
+                  <td class="num">−40832 / 81</td>
+                  <td class="num">−40832 / 81</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td class="mono">{tr ? "21 (düz uzay çarpanı 1/5)" : "21 (flat-space factor 1/5)"}</td>
+                  <td class="num">1003520 / 243</td>
+                  <td class="num">1003520 / 243</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr class="row-total">
+                  <td>{tr ? "Toplam ℛ⁰⁰" : "Total ℛ⁰⁰"}</td>
+                  <td class="num">10965700 / 2187</td>
+                  <td class="num">−9401300 / 2187</td>
+                  <td class="num">−310672 / 729</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="ward-all21-wrap" hidden style="margin-top: 1rem;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num">i</th>
+                    <th class="num">{tr ? "Okuma A c₀" : "Reading A c₀"}</th>
+                    <th class="num">{tr ? "Okuma B c₀" : "Reading B c₀"}</th>
+                    <th class="num">{tr ? "Aday (A) c₀" : "Candidate (A) c₀"}</th>
+                    <th class="num">{tr ? "Basılı c₁" : "Printed c₁"}</th>
+                    <th class="num">{tr ? "Aday (A) c₁" : "Candidate (A) c₁"}</th>
+                  </tr>
+                </thead>
+                <tbody id="ward-all21-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 1.1rem;">
+            <div class="callout cobalt" style="margin-top:0;">
+              <h4>{t.wardExtraChecksTitle}</h4>
+              <ul id="ward-extra-list"></ul>
+            </div>
+            <div class="callout warn" style="margin-top:0;">
+              <h4>{t.candScopeTitle}</h4>
+              <ul id="cand-scope-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LIMITS OF EVIDENCE ATLAS -->
+    <section id="limits" class="section" aria-labelledby="sec4-heading">
+      <div class="container">
+        <div class="section-tag">{t.sec4Tag}</div>
+        <h2 id="sec4-heading">{t.sec4Title}</h2>
+        <p class="section-intro">{t.sec4Intro}</p>
+
+        <div class="grid-2">
+          <!-- Cutoff Sum-Rule Simulator -->
+          <div class="panel">
+            <h3>{t.cutoffTitle}</h3>
+            <p class="panel-sub">{t.cutoffDesc}</p>
+
+            <div class="seg-group" role="group" aria-label={tr ? "Kesme sözleşmesi" : "Cutoff convention"} style="margin-bottom:0.85rem;">
+              <button type="button" class="btn btn-cobalt" id="cut-comoving" aria-pressed="true">{t.cutoffComovingBtn}</button>
+              <button type="button" class="btn btn-graviton" id="cut-physical" aria-pressed="false">{t.cutoffPhysicalBtn}</button>
+            </div>
+
+            <div id="cutoff-note-box" class="callout cobalt" style="margin-top:0; margin-bottom:0.9rem;">
+              <p id="cutoff-note-text"></p>
+            </div>
+
+            <div class="table-wrap">
+              <table id="cutoff-table">
+                <thead>
+                  <tr>
+                    <th>{tr ? "Katkı" : "Contribution"}</th>
+                    <th class="num">α (L², LE, E²)</th>
+                    <th class="num">γ (L², LE, E²)</th>
+                    <th class="num">A+B+C</th>
+                  </tr>
+                </thead>
+                <tbody id="cutoff-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Numerical Coverage & Provenance -->
+          <div class="panel">
+            <h3>{t.coverageTitle}</h3>
+            <p class="panel-sub">{t.coverageNote}</p>
+
+            <div class="seg-group" role="group" aria-label={tr ? "Sayısal kapsama filtresi" : "Numerical coverage filter"} style="margin-bottom: 1rem;">
+              <button type="button" class="btn btn-cobalt" id="cov-strict" aria-pressed="true">{t.covFilterStrict}</button>
+              <button type="button" class="btn" id="cov-arch" aria-pressed="false">{t.covFilterArch}</button>
+            </div>
+
+            <div id="coverage-bars"></div>
+
+            <div class="stat-grid" style="margin-top:1rem;">
+              <div class="stat-box">
+                <div class="k">{tr ? "İki loglu terimde sayısal fark (B)" : "Two-log numerical difference (B)"}</div>
+                <div class="v">1.1×10⁻⁸ (α) · 4.9×10⁻⁸ (γ)</div>
+              </div>
+              <div class="stat-box">
+                <div class="k">{tr ? "Doğrudan hesabın koşullu duyarlılığı" : "Direct calculation, conditional sensitivity"}</div>
+                <div class="v">{tr ? "|Δh| ≲ 1.36 (10⁻²) · 0.84 (birleşik)" : "|Δh| ≲ 1.36 (10⁻²) · 0.84 (combined)"}</div>
+              </div>
+              <div class="stat-box">
+                <div class="k">{tr ? "Tek loglu ve logsuz sektör (2a)" : "Single- and no-log sector (2a)"}</div>
+                <div class="v">{tr ? "(−1144/3, 845/3) [ortak yazılım]" : "(−1144/3, 845/3) [shared software]"}</div>
+              </div>
+              <div class="stat-box">
+                <div class="k">{tr ? "İki loglu sektör (2a)" : "Two-log sector (2a)"}</div>
+                <div class="v">{tr ? "(−584/3, −172/3) [bağımsız kontrol]" : "(−584/3, −172/3) [independent check]"}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Epistemic Boundary Cards -->
+        <div class="limits-grid" id="limits-cards-grid"></div>
+      </div>
+    </section>
+    <section class="footer" aria-labelledby="br-references">
+      <div class="container">
+        <h2 id="br-references">{tr ? 'Kaynaklar ve çizimler' : 'Sources and figures'}</h2>
+      <ul class="ref-list">
+        <li>
+          <strong>Emre O. Kahya (2026)</strong>, <em>Quantum Gravitational Backreaction at One and Two Loops: A Reassessment</em>, {tr ? "Yazar önbaskısı, Physical Review D’ye gönderildi (25 Kasım 2026)." : "Author preprint, submitted to Physical Review D (25 November 2026)."} ORCID <a href="https://orcid.org/0000-0003-2760-7091" target="_blank" rel="noopener noreferrer">0000-0003-2760-7091</a> · {tr ? "Hesap arşivi sürümü" : "Calculation snapshot"} <a href={repo + "/tree/527f5f3ed9da9969e924feff83f58aa15577cd1d"}>527f5f3</a>.
+        </li>
+        <li>
+          <strong>N. C. Tsamis &amp; R. P. Woodard (1996/1997)</strong>, <em>Quantum Gravity Slows Inflation</em>, Nucl. Phys. B 474, 235 (<a href="https://arxiv.org/abs/hep-ph/9602315v3" target="_blank" rel="noopener noreferrer">hep-ph/9602315v3</a>) &amp; <em>The Quantum Gravitational Back-Reaction on Inflation</em>, Ann. Phys. 253, 1 (<a href="https://arxiv.org/abs/hep-ph/9602316v3" target="_blank" rel="noopener noreferrer">hep-ph/9602316v3</a>) — {tr ? "Şek. 2’deki topolojiler etkileşimli çizimler için yeniden çizildi." : "Fig. 2 topologies redrawn as original SVGs."}
+        </li>
+        <li>
+          <strong>N. C. Tsamis &amp; R. P. Woodard (1996)</strong>, <em>One Loop Graviton Self-Energy in a Locally de Sitter Background</em>, Phys. Rev. D 54, 2621 (<a href="https://arxiv.org/abs/hep-ph/9602317v3" target="_blank" rel="noopener noreferrer">hep-ph/9602317v3</a>) — {tr ? "Denk. (3.6) ve Tablolar 4a,b." : "Eq. (3.6) and Tables 4a,b."}
+        </li>
+        <li>
+          <strong>B. Yeşilyurt, N. C. Tsamis &amp; R. P. Woodard (2026)</strong>, <em>Dimensionally Regulated Graviton Self-Energy from Gravitons on de Sitter</em> (<a href="https://arxiv.org/abs/2611.02120v1" target="_blank" rel="noopener noreferrer">arXiv:2611.02120v1</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) — {tr ? "Tablo 7’nin 18. satırı ve Denk. (86)’daki Ward özdeşliği." : "Table 7 row 18 excerpt and Eq. (86) Ward test target."}
+        </li>
+        <li>
+          <strong>D. M. Capper (1980)</strong>, <em>A general gauge graviton loop calculation</em>, J. Phys. A 13, 199 (<a href="https://doi.org/10.1088/0305-4470/13/1/022" target="_blank" rel="noopener noreferrer">doi:10.1088/0305-4470/13/1/022</a>) — {tr ? "Düz uzay normalizasyonu ve 21. satır karşılaştırması." : "flat-space normalization and row-21 comparison."}
+        </li>
+        <li>
+          <strong>L. Tan, N. C. Tsamis &amp; R. P. Woodard (2021)</strong>, <em>Graviton Self-Energy from Gravitons in Cosmology</em>, Class. Quantum Grav. 38, 145024 (<a href="https://arxiv.org/abs/2103.08547" target="_blank" rel="noopener noreferrer">arXiv:2103.08547</a>) — {tr ? "Denk. (5) ile Ward işlemcisinin indis denetimi." : "Eq. (5) Ward operator index check."}
+        </li>
+      </ul>
+        <p class="footer-note">{tr ? 'Etkileşimli çizimler Antigravity ile makalenin hesap arşivinden hazırlandı.' : 'The interactive figures were prepared with Antigravity from the calculation archive accompanying the preprint.'}</p>
+      </div>
+    </section>
+  </div>
+</Base>
+<script>
+  import '../components/backreaction/interactive.js';
+</script>

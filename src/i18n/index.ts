@@ -17,6 +17,12 @@ export const routes = {
   contact: { en: '/contact/', tr: '/tr/iletisim/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
+export const companionRoutes = {
+  en: '/projects/gravitational-backreaction/',
+  tr: '/tr/projeler/kutlecekimsel-geri-tepki/',
+} as const;
+export const translatedRoutes = { ...routes, backreaction: companionRoutes };
+
 export type RouteId = keyof typeof routes;
 export type NavId = Exclude<RouteId, 'home'>;
 export const navOrder: readonly NavId[] = ['research', 'projects', 'publications', 'teaching', 'outreach', 'about', 'contact'];
@@ -31,8 +37,8 @@ export function counterpart(pathname: string): { lang: Lang; href: string } {
   const current = langOf(pathname);
   const other: Lang = current === 'en' ? 'tr' : 'en';
   const normalised = pathname.endsWith('/') ? pathname : `${pathname}/`;
-  for (const id of Object.keys(routes) as RouteId[]) {
-    if (routes[id][current] === normalised) return { lang: other, href: routes[id][other] };
+  for (const pair of Object.values(translatedRoutes)) {
+    if (pair[current] === normalised) return { lang: other, href: pair[other] };
   }
   if (normalised.startsWith('/teaching/')) return { lang: 'tr', href: routes.teaching.tr };
   return { lang: other, href: routes.home[other] };

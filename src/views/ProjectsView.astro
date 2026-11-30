@@ -12,7 +12,8 @@ import MoeRotationPlate from '../components/project-plates/MoeRotationPlate.astr
 import SplitEnrichPlate from '../components/project-plates/SplitEnrichPlate.astro';
 import Gpt2SpectralPlate from '../components/project-plates/Gpt2SpectralPlate.astro';
 import { projects } from '../data/projects';
-import { type Lang } from '../i18n';
+import { companionRoutes, type Lang } from '../i18n';
+import { renderTopologySVG } from '../components/backreaction/topologies.js';
 import { pagesCopy } from '../i18n/copy/pages';
 import '../styles/home.css';
 import '../styles/projects.css';
@@ -40,6 +41,14 @@ const details = lang === 'tr' ? 'Ayrıntılar ve sayılar' : 'Details and number
         <p class="kicker">{c.kicker}</p>
         <h1 id="projects-title" class="atlas-title">{c.title[0]}<em>{c.title[1]}</em></h1>
         <p class="lead atlas-lead">{c.lead}</p>
+        <a class="atlas-companion" href={companionRoutes[lang]}>
+          <span class="atlas-companion__figure" aria-hidden="true" set:html={renderTopologySVG('2a')} />
+          <span>
+            <span class="atlas-companion__kind">{c.companionKind}</span>
+            <strong>{c.companionTitle}</strong>
+            <span class="atlas-companion__caption">{c.companionCaption}</span>
+          </span>
+        </a>
         <nav aria-label={c.indexLabel}>
           <ol class="atlas-index" role="list">
             {projects.map((p) => (

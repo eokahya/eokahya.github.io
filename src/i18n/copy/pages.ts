@@ -4,10 +4,13 @@ import type { Lang } from '../index';
 const en = {
   projects: {
     metaTitle: 'Projects',
-    description: 'Five open research projects by Emre Onur Kahya: two step-by-step audits of published quantum gravity calculations and three pre-registered machine-learning experiments, with code and derivations on GitHub.',
+    description: 'An interactive guide to quantum gravitational backreaction, two audits of quantum gravity calculations, and three pre-registered machine-learning experiments by Emre Onur Kahya.',
     kicker: 'Projects · 2026',
+    companionKind: 'Interactive visual companion',
+    companionTitle: 'Quantum gravitational backreaction',
+    companionCaption: 'Explore the six diagrams behind the two-loop slowdown and test the one-loop Ward identity.',
     title: ['Questions put ', 'to the test'],
-    lead: 'Two audits of published quantum gravity calculations and three pre-registered machine-learning experiments. Each asks one precise question and reports the answer as it came out, negative results included.',
+    lead: 'Explore quantum gravitational backreaction diagram by diagram, then follow two physics audits and three pre-registered machine-learning experiments.',
     method: 'The work was done with AI models, mainly Claude, as working tools. Derivations, code, protocols and limitations are open on GitHub.',
     begin: 'Start with the first project',
     indexLabel: 'The five projects',
@@ -168,10 +171,13 @@ export type PagesCopy = typeof en;
 const tr: PagesCopy = {
   projects: {
     metaTitle: 'Projeler',
-    description: 'Emre Onur Kahya’nın açık araştırma projeleri: yayımlanmış kuantum kütleçekimi hesaplarının adım adım iki denetimi ve önceden kayda geçirilmiş üç makine öğrenmesi deneyi; kod ve türetmeler GitHub’da.',
+    description: 'Emre Onur Kahya’nın etkileşimli kuantum kütleçekimsel geri tepki rehberi, iki fizik denetimi ve önkayıtlı üç makine öğrenmesi deneyi.',
     kicker: 'Projeler · 2026',
+    companionKind: 'Etkileşimli görsel rehber',
+    companionTitle: 'Kuantum kütleçekimsel geri tepki',
+    companionCaption: 'İki döngüdeki yavaşlamayı belirleyen altı diyagramı inceleyin ve bir döngülü Ward özdeşliğini sınayın.',
     title: ['Sınamaya konan ', 'sorular'],
-    lead: 'Yayımlanmış kuantum kütleçekimi hesaplarının iki denetimi ve önceden kayda geçirilmiş üç makine öğrenmesi deneyi. Her biri tek ve net bir soru soruyor; cevabı, olumsuz sonuçlar dâhil, çıktığı gibi bildiriyor.',
+    lead: 'Kuantum kütleçekimsel geri tepkiyi diyagramlar üzerinden inceleyebilir, ardından iki fizik denetimini ve önkayıtlı üç makine öğrenmesi deneyini izleyebilirsiniz.',
     method: 'Çalışmalarda başta Claude olmak üzere yapay zekâ modelleri çalışma aracı olarak kullanıldı. Türetmeler, kod, protokoller ve sınırlılıklar GitHub’da açık.',
     begin: 'İlk projeden başla',
     indexLabel: 'Beş proje',

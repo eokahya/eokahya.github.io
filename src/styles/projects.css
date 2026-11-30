@@ -157,3 +157,16 @@ html:not(.js) .act--left .atlas-plate, .no-webgl .act--left .atlas-plate { left:
 .atlas .journey-rail a { position: relative; }
 .atlas .rail__name { position: absolute; right: 100%; margin-right: 0.3rem; white-space: nowrap; padding: 0.15rem 0.5rem; border-radius: 999px; background: rgba(var(--scrim), 0.7); }
 .atlas .journey-rail a[aria-current]:not(:hover):not(:focus-visible) .rail__name { opacity: 0; transform: translateX(6px); }
+
+.atlas-companion {
+  --diagram-graviton: var(--accent); --diagram-vertex: var(--text);
+  display: grid; grid-template-columns: clamp(3rem, 8vw, 5.5rem) minmax(0, 1fr); align-items: center;
+  gap: 1rem; padding: .9rem 1rem; margin-top: 1.35rem;
+  border: 1px solid var(--line-2); border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius-sm); background: var(--bg-2); text-decoration: none;
+}
+.atlas-companion:hover, .atlas-companion:focus-visible { border-color: var(--accent); }
+.atlas-companion__figure svg { width: 100%; height: auto; }
+.atlas-companion strong { display: block; margin: .15rem 0; color: var(--text); font: 500 1.23rem/1.2 var(--font-display); }
+.atlas-companion__kind { color: var(--accent); font: 500 .85rem/1.2 var(--font-body); }
+.atlas-companion__caption { display: block; color: var(--text-2); font: .9rem/1.4 var(--font-body); }

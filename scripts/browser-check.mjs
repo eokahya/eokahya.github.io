@@ -19,8 +19,8 @@ const record = (engine, name, ok, detail = '') => {
 };
 
 const pages = [
-  '/', '/research/', '/projects/', '/publications/', '/teaching/', '/teaching/myz-310e/', '/teaching/myz-310e/2026-fall/', '/teaching/myz-310e/2026-fall/syllabus/', '/outreach/', '/about/', '/contact/',
-  '/tr/', '/tr/arastirma/', '/tr/projeler/', '/tr/yayinlar/', '/tr/ogretim/', '/tr/bilim-iletisimi/', '/tr/hakkinda/', '/tr/iletisim/',
+  '/', '/research/', '/projects/', '/projects/gravitational-backreaction/', '/publications/', '/teaching/', '/teaching/myz-310e/', '/teaching/myz-310e/2026-fall/', '/teaching/myz-310e/2026-fall/syllabus/', '/outreach/', '/about/', '/contact/',
+  '/tr/', '/tr/arastirma/', '/tr/projeler/', '/tr/projeler/kutlecekimsel-geri-tepki/', '/tr/yayinlar/', '/tr/ogretim/', '/tr/bilim-iletisimi/', '/tr/hakkinda/', '/tr/iletisim/',
 ];
 const langFor = (path) => (path.startsWith('/tr/') ? 'tr' : 'en');
 const widths = [375, 768, 1440];
