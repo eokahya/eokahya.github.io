@@ -1,0 +1,52 @@
+---
+import type { Lang } from '../../i18n';
+interface Props { lang: Lang; project:'IV'|'V' }
+const {lang,project}=Astro.props;
+const tr=lang==='tr';
+const list=project==='IV' ? [
+  ['1991','Jacobs et al.', 'Adaptive Mixtures of Local Experts','https://www.cs.toronto.edu/~hinton/absps/jjnh91.pdf',
+   'A learned gate divides work among specialists. Here we fix the assignment in advance to isolate the cost of sharing.',
+   'Öğrenen bir yönlendirici işi uzmanlara dağıtıyor. Biz paylaşımın bedelini ayrı görebilmek için görev dağılımını baştan sabitledik.'],
+  ['2024','Ludziejewski et al.', 'Scaling Laws for Fine-Grained Mixture of Experts','https://proceedings.mlr.press/v235/ludziejewski24a.html',
+   'How finely should you split a language model? The authors studied expert size alongside data and computing budgets. Our smaller question fixes the number of parameters.',
+   'Dil modeli ne kadar küçük parçalara ayrılmalı? Yazarlar uzman boyutunu veri ve işlem bütçesiyle birlikte inceledi. Bizim sorumuzda parametre sayısı sabit.'],
+  ['2025','Yu, Yang & Yi','MoKA:Parameter Efficiency Fine-Tuning via Mixture of Kronecker Product Adaption','https://aclanthology.org/2025.coling-main.679/',
+   'MoKA builds experts from pairs of small matrices. The same mathematical building block lets us count exactly what each layout costs.',
+   'MoKA uzmanları küçük matris çiftlerinden kuruyor. Aynı matematiksel yapı taşıyla her düzenin maliyetini tam olarak sayabiliyoruz.'],
+] : [
+  ['2023','Hanna, Liu & Variengien','How does GPT-2 compute greater-than?: Interpreting mathematical abilities in a pre-trained language model','https://arxiv.org/abs/2305.00586',
+   'These authors traced how GPT-2 favors later years. Their task gives us a specific behavior to check when we change a layer.',
+   'Yazarlar GPT-2’nin sonraki yıllara nasıl ağırlık verdiğinin izini sürdü. Bir katmanı değiştirirken hangi davranışı sınayacağımızı bu çalışma gösteriyor.'],
+  ['2023','Sharma, Ash & Misra','The Truth is in There: Improving Reasoning in Language Models with Layer-Selective Rank Reduction','https://arxiv.org/abs/2312.13558',
+   'LASER showed that removing directions in selected layers can improve some task scores. What happens to the internal response?',
+   'LASER, seçili katmanlardan bazı yönleri çıkarmanın kimi görevlerde başarıyı artırabildiğini gösterdi. Peki içerideki tepkiye ne oluyor?'],
+  ['2024','Li & Janson','Optimal ablation for interpretability','https://arxiv.org/abs/2409.09951',
+   'What replaces a disabled component affects what we conclude about it. This study optimizes that replacement. Our audit compares two fixed recipes.',
+   'Devre dışı bırakılan bir bileşenin yerine ne koyduğumuz, ondan çıkaracağımız sonucu etkiliyor. Yazarlar bu karşılığı eniyiliyor. Burada iki sabit yöntem karşılaştırılıyor.'],
+];
+---
+<section class="cg-part" aria-labelledby="ideas">
+  <h2 id="ideas">{tr?'Bu fikirler nereden geliyor?':'Where do these ideas come from?'}</h2>
+  <div class="cg-ideas">
+    {list.map(([year,by,title,url,en,t],i)=>(
+      <article>
+        <div class="cg-ref">
+          <svg viewBox="0 0 96 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            {project==='IV' ? <>
+              {i===0 && [7,23,39].map(y=><><path d={`M2 23H23C40 23 36 ${y} 55 ${y}H72`}/><rect x="73" y={y-5} width="19" height="10" rx="2"/></>)}
+              {i===1 && [1,2,4].map((n,j)=>Array.from({length:n},(_,k)=><rect x={3+90*k/n} y={3+15*j} width={90/n-3} height="10" rx="2" fill="currentColor" fill-opacity={.15+.18*j}/>))}
+              {i===2 && <><path d="M6 11h21v21H6zM6 21h21M16 11v21M33 17l9 9m0-9l-9 9M50 3h40v40H50zM70 3v40M50 23h40"/>{[57,77].map((x,k)=>[10,30].map((y,h)=><rect x={x} y={y} width="6" height="6" fill="currentColor" fill-opacity={k===h?1:.3}/>))}</>}
+            </> : <>
+              {i===0 && <>{[9,31].map((y,n)=><>{Array.from({length:9},(_,k)=><rect x={3+10*k} y={y} width="7" height="8" fill="currentColor" opacity={k>2+3*n?1:.2}/>)}<path d={`M${31+30*n} ${y-5}v18`} stroke="var(--accent)"/></>)}</>}
+              {i===1 && <><path d="M2 41h92"/>{[37,32,27,20,13,9,6].map((h,k)=><rect x={7+12*k} y={41-h} width="7" height={h} fill={k<3?'currentColor':'none'} stroke-dasharray={k<3?'none':'2 2'}/>)}</>}
+              {i===2 && <><path d="M1 23H24M71 23H95M24 23C37 23 26 5 46 5S58 23 71 23M24 23C37 23 26 40 46 40S58 23 71 23" stroke-dasharray="3 3"/><circle cx="46" cy="23" r="7" fill="currentColor"/></>}
+            </>}
+          </svg>
+          <span>{year} · <span lang="en">{by}</span></span>
+        </div>
+        <h3><a lang="en" href={url}>{title}{url?.endsWith('.pdf')?' (PDF)':''}</a></h3>
+        <p>{tr?t:en}</p>
+      </article>
+    ))}
+  </div>
+</section>

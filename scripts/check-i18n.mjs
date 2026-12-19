@@ -11,6 +11,8 @@ const pairs = [
   ['/', '/tr/'],
   ['/research/', '/tr/arastirma/'],
   ['/projects/', '/tr/projeler/'],
+  ['/projects/split-or-enrich/', '/tr/projeler/bolmek-mi-zenginlestirmek-mi/'],
+  ['/projects/gpt2-year-swap/', '/tr/projeler/gpt2-yil-degisimi/'],
   ['/projects/rotation-experts/', '/tr/projeler/donus-uzmanlari/'],
   ['/projects/one-loop-gravity/', '/tr/projeler/tek-ilmekli-kutlecekim/'],
   ['/projects/gravitational-backreaction/', '/tr/projeler/kutlecekimsel-geri-tepki/'],

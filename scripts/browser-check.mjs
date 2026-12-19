@@ -19,6 +19,8 @@ const record = (engine, name, ok, detail = '') => {
 };
 
 const pages = [
+  '/projects/split-or-enrich/', '/tr/projeler/bolmek-mi-zenginlestirmek-mi/',
+  '/projects/gpt2-year-swap/', '/tr/projeler/gpt2-yil-degisimi/',
   '/projects/rotation-experts/', '/tr/projeler/donus-uzmanlari/',
   '/projects/one-loop-gravity/', '/tr/projeler/tek-ilmekli-kutlecekim/',
   '/', '/research/', '/projects/', '/projects/gravitational-backreaction/', '/publications/', '/teaching/', '/teaching/myz-310e/', '/teaching/myz-310e/2026-fall/', '/teaching/myz-310e/2026-fall/syllabus/', '/outreach/', '/about/', '/contact/',
@@ -149,6 +151,44 @@ for (const name of engines) {
     await context.close();
   }
 
+  // Projects IV and V: follow the published links and check changes of scale and metric.
+  {
+    const context = await contextFor(browser, { reduced: true });
+    const page = await context.newPage();
+    for (const [atlas, iv, v] of [
+      ['/projects/', '/projects/split-or-enrich/', '/projects/gpt2-year-swap/'],
+      ['/tr/projeler/', '/tr/projeler/bolmek-mi-zenginlestirmek-mi/', '/tr/projeler/gpt2-yil-degisimi/'],
+    ]) {
+      await page.goto(base + atlas);
+      await page.click('.atlas-index a[href="#split-or-enrich"]');
+      await page.click('#split-or-enrich .project__actions a.project__repo');
+      await page.waitForURL(base + iv);
+      await page.locator('[name=count]').last().check();
+      await page.locator('#variance').press('End');
+      await page.locator('[name=correct]').last().check();
+      await page.locator('[name=zoom]').last().check();
+      await page.click('#perfect');
+      record(name, iv + ' allocation, adjustment and ideal choice',
+        await page.locator('#layout').inputValue() === '8'
+        && (await page.locator('[data-gap]').innerText()).replace(',', '.') === '0.85'
+        && await page.locator('[data-ideal]').isVisible()
+        && await page.locator('[data-row]:visible').count() === 3);
+      await page.click('.cg-source a.button');
+      await page.waitForURL(base + atlas + '#split-or-enrich');
+      await page.click('.atlas-index a[href="#gpt2-spectral-audit"]');
+      await page.click('#gpt2-spectral-audit .project__actions a.project__repo');
+      await page.waitForURL(base + v);
+      await page.locator('[name=year]').last().check();
+      await page.locator('[data-step="1"]').press('Enter');
+      await page.locator('[name=metric]').last().check();
+      record(name, v + ' later years, pair and response error',
+        await page.locator('.yr-possible').count() === 62
+        && await page.locator('#pair').inputValue() === '2'
+        && (await page.locator('.yr-delta:visible').innerText()).replace(',', '.') === '+0.0268');
+    }
+    await context.close();
+  }
+
   // Project III: enter from both atlases, rotate, reroute, and compare one run.
   {
     const context = await contextFor(browser, { reduced: true });
@@ -207,6 +247,12 @@ for (const name of engines) {
     await page.goto(base + '/publications/', { waitUntil: 'load' });
     const pubs = await page.locator('.pub:visible').count();
     record(name, 'no-JS: every publication is listed', pubs === 42, `${pubs}`);
+    await page.goto(base + '/projects/split-or-enrich/');
+    record(name, 'no-JS: Project IV paired comparisons', await page.locator('.iv-all tbody tr').count() === 24
+      && await page.locator('[data-explain]').isVisible());
+    await page.goto(base + '/projects/gpt2-year-swap/');
+    record(name, 'no-JS: Project V predictions and responses', await page.locator('.yr-reading:visible').count() === 2
+      && await page.locator('[data-t]:visible').count() === 3);
     await page.goto(base + '/projects/rotation-experts/');
     record(name, 'no-JS: Project III diagrams and results', (await page.locator('[data-method]:visible').count()) === 2
       && (await page.locator('.rt-series b:visible').count()) === 3 && await page.locator('#lesson').isVisible());

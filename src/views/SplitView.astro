@@ -1,0 +1,277 @@
+---
+import type { Lang } from '../i18n';
+import { splitCopy } from '../i18n/copy/split';
+import { trials } from '../data/expertTrials';
+import Chapter from '../components/choices/Chapter.astro';
+import Origins from '../components/choices/Origins.astro';
+import Choice from '../components/choices/Choice.astro';
+import '../styles/split.css';
+interface Props { lang:Lang }
+const {lang}=Astro.props;
+const c=splitCopy[lang];
+const letters=['A','B','C','D'];
+const groups=['ABCD','ABC / D','ABD / C','AB / CD','ACD / B','AC / BD','AD / BC','A / BCD','A / B / C / D'];
+const patterns=['0000','0001','0010','0011','0100','0101','0110','0111','0123'];
+const n=(v:number,d=6)=>v.toFixed(d).replace('.',lang==='tr'?',':'.');
+const regrets=[.021003398,.000957333,.000399225,.000380419];
+const first=trials[0]!;
+const colors=['var(--text-2)','var(--violet)','var(--green)','var(--cyan)'];
+---
+<Chapter {lang} project="IV" description={c.meta}>
+  <header class="cg-hero cg-pair">
+    <div>
+      <h1>{c.title[0]} <em>{c.title[1]}</em></h1>
+      <p class="lead">{c.intro}</p>
+      <p class="cg-note" data-controls hidden>{c.prompt}</p>
+      <p data-static>{c.nine}</p>
+    </div>
+    <figure class="iv-desk" data-groups={JSON.stringify(patterns)}>
+      <Choice name="count" legend={c.count} options={c.teams} selected={1}/>
+      <svg viewBox="0 0 480 258" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="tools" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="var(--green)"/></pattern>
+        </defs>
+        {letters.map((l,i)=>{
+          const x=60+i*120, y=44;
+          return <>
+            <path data-wire d={`M${x} 70 C${x} 110 ${i<2?120:360} 93 ${i<2?120:360} 137`} stroke="var(--green)" stroke-width="2"/>
+            <circle cx={x} cy={y} r="26" stroke="var(--green)" fill="var(--wash)"/>
+            <text x={x} y="51" text-anchor="middle" fill="var(--green)">{l}</text>
+            <g data-case visibility={i<2?'visible':'hidden'}>
+              <rect x={i*240+5} y="137" width="230" height="110" rx="15" fill="var(--wash)" stroke="var(--green)"/>
+              <text x={i*240+120} y="228" text-anchor="middle" fill="var(--text)">{i===0?'AB':'CD'}</text>
+            </g>
+          </>;
+        })}
+        {Array.from({length:8},(_,i)=>
+          <g data-kit style={`transform:translateX(${Math.floor(i/4)*240+18+(i%4)*54}px)`}>
+            <rect y="151" width="42" height="42" rx="6" stroke="var(--green)" fill="var(--surface)"/>
+            <rect y="151" width="42" height="42" rx="6" fill="url(#tools)"/>
+          </g>
+        )}
+      </svg>
+      <div class="cg-between" data-controls hidden>
+        <label for="partition">{c.groups}</label>
+        <select id="partition">{groups.slice(1,8).map((g,i)=><option value={i+1} selected={i===2}>{g}</option>)}</select>
+      </div>
+      <div class="iv-allocation" role="status" aria-atomic="true">
+        <strong><span data-layout>AB / CD</span> · <span data-kits>4</span> {c.each}</strong>
+        {c.allocation.map((a,i)=><span data-allocation hidden={i!==1}>{a}</span>)}
+      </div>
+      <figcaption>{c.schematic}</figcaption>
+    </figure>
+  </header>
+
+  <section class="cg-part cg-pair" id="first-look">
+    <div>
+      <h2>{c.preview}</h2>
+      <p>{c.signal}</p><p>{c.stretch}</p><p>{c.why}</p>
+      <details><summary>{c.toyTitle}</summary><p>{c.toyMath}</p></details>
+    </div>
+    <figure class="cg-panel iv-demo">
+      <p class="cg-tag">{c.toy}</p>
+      <svg viewBox="0 0 480 262" fill="none" aria-hidden="true">
+        <defs>
+          {['var(--green)','var(--violet)'].map((color,i)=>
+            <marker id={'tip'+i} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill={color}/></marker>
+          )}
+        </defs>
+        {[112,332].map((x,i)=><>
+          <path d={`M${x-96} 118h214 M${x} 16v204`} stroke="var(--line-2)" stroke-width="1.5"/>
+          <text x={x+8} y="251" fill="var(--text-2)" text-anchor="middle">{i?c.arrows:c.data}</text>
+        </>)}
+        <g data-cloud style="transform-origin:112px 118px">
+          <ellipse cx="112" cy="118" rx="46" ry="46" stroke="var(--cyan)" stroke-dasharray="3 5"/>
+          {Array.from({length:84},(_,i)=>{
+            const r=5+Math.sqrt(i/84)*41;
+            return <circle cx={112+r*Math.cos(i*2.4)} cy={118+r*Math.sin(i*2.4)} r="2.2" fill="var(--cyan)" opacity=".8" />;
+          })}
+        </g>
+        <path d="M332 118L382 148M332 118L382 88" stroke="var(--text-3)" stroke-dasharray="3 4"/>
+        {[1,-1].map((s,i)=><line data-ray x1="332" y1="118" x2="382" y2={118+22.5*s} stroke={i?'var(--violet)':'var(--green)'} stroke-width="4" marker-end={`url(#tip${i})`}/>)}
+        <circle cx="332" cy="118" r="4" fill="var(--text)"/>
+      </svg>
+      <div data-controls hidden>
+        <label class="cg-between" for="variance">{c.variance}<span class="cg-number" data-variance></span></label>
+        <input id="variance" type="range" min="1" max="4" step=".1" value="1"/>
+        <Choice name="correct" legend={c.rule} options={[c.raw,c.adjusted]}/>
+        <div class="cg-between iv-action" role="status" aria-atomic="true">
+          <span>{c.distance} <b data-gap></b></span>
+          {c.decisions.map((s,i)=><strong data-decision hidden={i===1}>{s}</strong>)}
+        </div>
+      </div>
+      <figcaption data-static>{c.staticArrows}</figcaption>
+    </figure>
+  </section>
+  <Origins {lang} project="IV"/>
+  <section class="cg-part cg-pair" id="trial">
+    <div>
+      <p class="cg-tag">{c.measured}</p><h2>{c.trial}</h2>
+      <p>{c.experiment}</p><p>{c.nine}</p><p>{c.method}</p><p>{c.predict}</p>
+    </div>
+    <figure class="cg-panel iv-bench">
+      <h3>{c.board}</h3>
+      <div data-controls hidden>
+        <div class="cg-between">
+          <label for="layout">{c.layout}</label>
+          <select id="layout">{groups.map((g,i)=><option value={i} selected={i===3}>{g}</option>)}</select>
+        </div>
+        <div class="cg-between">
+          <label for="block">{c.block}</label>
+          <select id="block">{Array.from({length:12},(_,i)=><option value={i}>{i+1} / 12</option>)}</select>
+        </div>
+        <Choice name="spread" legend={c.env} options={c.conditions}/>
+      </div>
+      <p class="cg-small">{c.description}</p>
+      <div class="iv-ledger" role="status" aria-atomic="true">
+        <p class="cg-tag">{c.env} <span data-id>00</span></p>
+        {c.picks.map((pick,i)=>{const j=[first[0],3,first[1],first[2]][i]!;return (
+          <div data-pick><span>{pick}</span><b>{groups[j]}</b><span class="cg-number">{n(first[3][j]!)}</span></div>
+        );})}
+      </div>
+      <figcaption>{c.regret}</figcaption>
+    </figure>
+  </section>
+  <details class="iv-all"><summary>{c.all}</summary>
+    <p>{c.summary}</p>
+    <table>
+      <thead><tr>{c.table.map(t=><th scope="col">{t}</th>)}</tr></thead>
+      <tbody>{trials.map(([best,raw,adj,gaps],i)=><tr>
+        <th scope="row">{String(i).padStart(2,'0')}</th><td>{groups[best]}</td>
+        <td>{n(gaps[raw]!)}</td><td>{n(gaps[adj]!)}</td>
+      </tr>)}</tbody>
+    </table>
+  </details>
+  <section class="cg-part cg-pair">
+    <div>
+      <h2>{c.outcome}</h2>
+      <p class="iv-big">{c.success}</p>
+      <p>{c.good}</p><p>{c.win}</p><p>{c.margin}</p>
+    </div>
+    <figure class="iv-chart cg-panel" data-scores={JSON.stringify(regrets)}>
+      <h3>{c.hurdle}</h3>
+      <p class="cg-small">{c.scale} · 0 — <span data-limit>{n(.022,3)}</span></p>
+      <Choice name="zoom" options={c.scales} legend={c.zoom}/>
+      <div class="cg-plot" id="regrets">
+        {regrets.map((value,i)=>(
+          <div data-row style={`color:${colors[i]}`}>
+            <div class="cg-between"><span>{c.bars[i]}</span>{i===2&&<span hidden data-ideal>{c.hypothetical}</span>}<b>{n(value,7)}</b></div>
+            <div class="cg-track" aria-hidden="true"><i style={`width:${value/.022*100}%`}></i></div>
+          </div>
+        ))}
+      </div>
+      <button class="cg-primary" type="button" data-controls hidden id="perfect" data-try={c.perfect} data-restore={c.restore} aria-controls="regrets">{c.perfect}</button>
+      <div class="cg-note" role="status" aria-atomic="true">
+        <p data-reading>{c.headroom} ≤ {n(regrets[3]!,7)} · {c.required} {n(.01,2)}</p>
+        <p data-explain>{c.impossible}</p>
+      </div>
+    </figure>
+  </section>
+  <section class="cg-part">
+    <div class="cg-pair">
+      <div><p class="cg-tag">{c.lesson}</p><h2>{c.close}</h2></div>
+      <div><p>{c.conclusion}</p><p>{c.stop}</p></div>
+    </div>
+    <details><summary>{c.details}</summary><p>{c.protocol}</p><p>{c.tests}</p><p>{c.decision}</p></details>
+  </section>
+</Chapter>
+<script>
+  import { trials } from '../data/expertTrials';
+  const root=document.querySelector<HTMLElement>('.cg-split')!;
+  const find=<T extends HTMLElement=HTMLElement>(s:string)=>root.querySelector<T>(s)!;
+  const select=(s:string)=>find<HTMLSelectElement>('#'+s);
+  const radio=(s:string)=>Number(find<HTMLInputElement>(`[name="${s}"]:checked`).value);
+  const num=(v:number,d=6)=>v.toFixed(d).replace('.',document.documentElement.lang==='tr'?',':'.');
+  const patterns:string[]=JSON.parse(find('.iv-desk').dataset.groups!);
+  const layout=select('layout');
+  const partition=select('partition');
+  function drawTools(){
+    const index=Number(layout.value);
+    const team=index===0?0:index===8?2:1;
+    const size=2**team, width=480/size, kits=8/size;
+    const digits=patterns[index]!;
+    root.querySelectorAll<HTMLInputElement>('[name=count]')[team]!.checked=true;
+    if(team===1) partition.value=String(index);
+    partition.parentElement!.hidden=team!==1;
+    root.querySelectorAll<SVGPathElement>('[data-wire]').forEach((p,i)=>{
+      const x=60+120*i, end=(Number(digits[i])+.5)*width;
+      p.setAttribute('d',`M${x} 70 C${x} 110 ${end} 93 ${end} 137`);
+    });
+    const names=layout.selectedOptions[0]!.text.split(' / ');
+    root.querySelectorAll<SVGGElement>('[data-case]').forEach((g,i)=>{
+      g.setAttribute('visibility',i<size?'visible':'hidden');
+      g.querySelector('rect')!.setAttribute('x',String(i*width+5));
+      g.querySelector('rect')!.setAttribute('width',String(width-10));
+      const t=g.querySelector('text')!;
+      t.setAttribute('x',String((i+.5)*width));t.textContent=names[i]??'';
+    });
+    root.querySelectorAll<SVGGElement>('[data-kit]').forEach((kit,i)=>{
+      const left=Math.floor(i/kits)*width+(width-54*kits)/2+6+(i%kits)*54;
+      kit.style.transform='translateX('+left+'px)';
+    });
+    find('[data-layout]').textContent=names.join(' / ');
+    find('[data-kits]').textContent=String(kits);
+    root.querySelectorAll<HTMLElement>('[data-allocation]').forEach((el,i)=>{el.hidden=i!==team;});
+  }
+  function ledger(){
+    const id=2*Number(select('block').value)+radio('spread');
+    const [best,raw,adj,gaps]=trials[id]!;
+    find('[data-id]').textContent=String(id).padStart(2,'0');
+    root.querySelectorAll<HTMLElement>('[data-pick]').forEach((el,i)=>{
+      const j=[best,Number(layout.value),raw,adj][i]!;
+      el.querySelector('b')!.textContent=layout.options[j]!.text;
+      el.querySelector('.cg-number')!.textContent=num(gaps[j]!);
+    });
+  }
+  const variance=find<HTMLInputElement>('#variance');
+  function vectors(){
+    const v=Number(variance.value),lambda=.05*(1+v);
+    const x=radio('correct')?1/(1+lambda):1;
+    const y=.45*v/(radio('correct')?v+lambda:1);
+    find('[data-variance]').textContent=num(v,1)+' ×';
+    root.querySelector<SVGGElement>('[data-cloud]')!.style.transform='scaleY('+Math.sqrt(v)+')';
+    root.querySelectorAll<SVGLineElement>('[data-ray]').forEach((line,i)=>{
+      line.setAttribute('x2',String(332+50*x));
+      line.setAttribute('y2',String(118+(i?-1:1)*50*y));
+    });
+    find('[data-gap]').textContent=num(y*2,2);
+    root.querySelectorAll<HTMLElement>('[data-decision]').forEach((el,i)=>{el.hidden=i!==Number(y*2>1.2);});
+  }
+  const perfect=find<HTMLButtonElement>('#perfect');
+  const scores:number[]=JSON.parse(find('.iv-chart').dataset.scores!);
+  let ideal=false;
+  function bars(){
+    perfect.textContent=ideal?perfect.dataset.restore!:perfect.dataset.try!;
+    const zoom=radio('zoom'),limit=zoom ? .001 : .022;
+    find('[data-limit]').textContent=num(limit,3);
+    root.querySelectorAll<HTMLElement>('[data-row]').forEach((row,i)=>{
+      row.hidden=i===0 && !!zoom;
+      const v=i===2 && ideal ? 0 : scores[i]!;
+      row.querySelector('b')!.textContent=num(v,7);
+      row.querySelector('i')!.style.width=Math.min(v/limit*100,100)+'%';
+      if(i===2){
+        row.querySelector('span')!.hidden=ideal;
+        find('[data-ideal]').hidden=!ideal;
+      }
+    });
+    find('[data-explain]').hidden=!ideal;
+  }
+  perfect.addEventListener('click',()=>{
+    ideal=!ideal;
+    perfect.classList.toggle('iv-restore',ideal);
+    bars();
+  });
+  variance.addEventListener('input',vectors);
+  root.addEventListener('change',event=>{
+    const el=event.target as HTMLInputElement;
+    if(el.name==='count') layout.value=['0',partition.value,'8'][radio('count')]!;
+    if(el.id==='partition') layout.value=partition.value;
+    if(el.name==='count'||el.id==='layout'||el.id==='partition') drawTools();
+    if(el.name==='correct') vectors();
+    if(el.name==='zoom') bars();
+    if(el.closest('.iv-bench,.iv-desk')) ledger();
+  });
+  root.querySelectorAll<HTMLElement>('[data-controls]').forEach(el=>{el.hidden=false;});
+  root.querySelectorAll<HTMLElement>('[data-static]').forEach(el=>{el.hidden=true;});
+  drawTools();ledger();vectors();bars();
+</script>

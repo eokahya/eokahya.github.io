@@ -29,7 +29,18 @@ export const rotationRoutes = {
   en: '/projects/rotation-experts/',
   tr: '/tr/projeler/donus-uzmanlari/',
 } as const;
-export const translatedRoutes = { ...routes, oneLoop: oneLoopRoutes, rotation: rotationRoutes, backreaction: companionRoutes };
+export const splitRoutes = {
+  en: '/projects/split-or-enrich/',
+  tr: '/tr/projeler/bolmek-mi-zenginlestirmek-mi/',
+} as const;
+export const yearRoutes = {
+  en: '/projects/gpt2-year-swap/',
+  tr: '/tr/projeler/gpt2-yil-degisimi/',
+} as const;
+export const translatedRoutes = {
+  ...routes, oneLoop: oneLoopRoutes, rotation: rotationRoutes,
+  split: splitRoutes, year: yearRoutes, backreaction: companionRoutes,
+};
 
 export type RouteId = keyof typeof routes;
 export type NavId = Exclude<RouteId, 'home'>;

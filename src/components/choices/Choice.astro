@@ -1,0 +1,8 @@
+---
+interface Props { name:string; legend:string; options:string[]; selected?:number }
+const {name,legend,options,selected=0}=Astro.props;
+---
+<fieldset class="cg-switch" data-controls hidden>
+  <legend class="visually-hidden">{legend}</legend>
+  {options.map((text,i)=><label><input type="radio" name={name} value={i} checked={i===selected}/><span>{text}</span></label>)}
+</fieldset>

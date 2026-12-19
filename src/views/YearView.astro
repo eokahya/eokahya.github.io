@@ -1,0 +1,258 @@
+---
+import type { Lang } from '../i18n';
+import { yearCopy } from '../i18n/copy/year';
+import { swaps } from '../data/yearTrials';
+import Chapter from '../components/choices/Chapter.astro';
+import Origins from '../components/choices/Origins.astro';
+import Choice from '../components/choices/Choice.astro';
+import '../styles/year.css';
+interface Props { lang: Lang }
+const {lang}=Astro.props;
+const c=yearCopy[lang];
+const n=(v:number,d=3)=>v.toFixed(d).replace('.',lang==='tr'?',':'.');
+const methods=[c.real,c.mean,c.gaussian];
+const colors=['var(--text)','var(--cyan)','var(--coral)'];
+const first=swaps[0]!;
+const scores=[[.1421114,.1316680],[1.2745962,1.3014441]];
+const pct=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:1});
+const controls=[[.39566781,1.26310881],[1.68339649,.01640784]];
+---
+<Chapter {lang} project="V" description={c.meta}>
+  <header class="cg-hero cg-pair">
+    <div>
+      <h1>{c.title[0]} <em>{c.title[1]}</em></h1>
+      <p class="lead">{c.intro}</p><p class="cg-note" data-controls hidden>{c.prompt}</p>
+      <p data-static>{c.staticYears}</p>
+    </div>
+    <figure class="yr-calendar">
+      <div class="cg-between">
+        <span class="cg-tag">{c.in} <b data-start>1724</b></span>
+        <Choice name="year" legend={c.date} options={['1724','1737']}/>
+      </div>
+      <div class="yr-grid" aria-hidden="true">
+        {Array.from({length:100},(_,i)=><span class:list={{'yr-possible':i>24,'yr-watch':i===30,'yr-start':i===24}} data-cell={i}>{String(i).padStart(2,'0')}</span>)}
+      </div>
+      <div class="cg-between yr-key"><span>{c.earlier}</span><span>{c.later}</span></div>
+      <div role="status" aria-atomic="true"><strong data-before>{c.before}</strong><strong data-after hidden>{c.after}</strong></div>
+      <figcaption>{c.strip}</figcaption>
+    </figure>
+  </header>
+  <section class="cg-part yr-pause"><h2>{c.change}</h2><p class="lead">{c.setup}</p></section>
+  <section class="cg-part cg-pair">
+    <div>
+      <h2>{c.keep}</h2><p>{c.dimensions}</p>
+      <p><strong class="yr-mean">{c.mean}</strong> · {c.average}</p>
+      <p><strong class="yr-normal">{c.gaussian}</strong> · {c.distribution}</p>
+      <details><summary>{c.math}</summary><p>{c.calculation}</p></details>
+    </div>
+    <figure class="cg-panel yr-toy">
+      <p class="cg-tag">{c.toy}</p>
+      <svg viewBox="0 0 470 253" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fog"><stop stop-color="var(--coral)" stop-opacity=".32"/><stop offset="1" stop-color="var(--coral)" stop-opacity=".05"/></linearGradient>
+        </defs>
+        <path d="M15 126H452M173 9V237M302 9V237" stroke="var(--line-2)" stroke-width="1.5"/>
+        <path d="M31 126H173" stroke="var(--cyan)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="31" cy="126" r="5" fill="var(--text)"/>
+        <path data-height-line d="M173 126V81" stroke="var(--coral)" stroke-width="3" stroke-dasharray="5 4"/>
+        <circle cx="173" cy="126" r="6" stroke="var(--cyan)" fill="var(--surface)" stroke-width="3"/>
+        <circle data-point cx="173" cy="81" r="8" fill="var(--text)"/>
+        <text x="98" y="152" fill="var(--cyan)" text-anchor="middle">{c.fixed}</text>
+        <text x="173" y="249" fill="var(--coral)" text-anchor="middle">{c.missing}</text>
+        <path data-bell d={Array.from({length:101},(_,i)=>{const v=(i-50)/20;return (i?'L':'M')+(302+106*Math.exp(-.5*v*v))+' '+(126+45*v)}).join(' ')+' L302 238.5 V13.5Z'} fill="url(#fog)" stroke="var(--coral)" stroke-width="2"/>
+        <path d="M280 126H451" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="375" y="249" fill="var(--coral)" text-anchor="middle">{c.gaussian}</text>
+        <text x="379" y="117" fill="var(--cyan)" text-anchor="middle">{c.mean}</text>
+      </svg>
+      <div data-controls hidden>
+        <label class="cg-between" for="height">{c.move}<span class="cg-number" data-height></span></label>
+        <input type="range" id="height" min="-1.7" max="2.3" value="1.3" step=".1"/>
+        <label class="cg-between" for="sigma">{c.spread}<span class="cg-number" data-sigma></span></label>
+        <input type="range" id="sigma" min=".25" max="1.5" value="1" step=".05"/>
+      </div>
+      <div class="yr-outputs" role="status" aria-atomic="true">
+        {methods.map((name,i)=><span style={`color:${colors[i]}`}>{name}<b data-output>{n([.841,0,.282][i]!)}</b></span>)}
+      </div>
+      <figcaption><span data-controls hidden>{c.insight}</span><span data-static>{c.staticToy}</span></figcaption>
+    </figure>
+  </section>
+  <Origins {lang} project="V"/>
+  <section class="cg-part cg-pair" id="trial">
+    <div><p class="cg-tag">{c.measured}</p><h2>{c.trial}</h2>
+      <p>{c.design}</p><p>{c.patch}</p><p>{c.compare}</p>
+    </div>
+    <figure class="cg-panel yr-swap">
+      <h3>{c.inspect}</h3>
+      <div data-controls hidden>
+        <label class="cg-between" for="pair">{c.index}<span data-position class="cg-number" aria-hidden="true">1 / 192</span></label>
+        <input type="range" id="pair" min="1" max={swaps.length} step="1" value="1"/>
+        <div class="cg-between">
+          <button type="button" data-step="-1">← {c.prev}</button>
+          <button type="button" data-step="1">{c.next} →</button>
+        </div>
+      </div>
+      <div role="status" aria-atomic="true">
+        <p class="cg-small">{c.sentence} · <span data-frame>F4</span></p>
+        <p class="yr-sentence" lang="en"><span data-stem>The drought continued from the year </span><mark data-rec>1724</mark><span data-tail> through the year </span><u>17</u>…</p>
+        <p class="cg-small">{c.patchFrom} <b data-donor>1737</b></p>
+        <div class="yr-scores">
+          {methods.map((m,i)=>{
+            const v=Number(first[4+i]);
+            return <div style={`color:${colors[i]}`}>
+              <div class="cg-between"><span>{m}</span><b data-t>{n(v,4)}</b></div>
+              <div class="yr-axis" aria-hidden="true"><i data-dot style={`left:${(v+.25)/3.5*100}%`}></i></div>
+            </div>;
+          })}
+        </div>
+      </div>
+      <figcaption>{c.scale}. {c.singles}</figcaption>
+    </figure>
+  </section>
+  <section class="cg-part cg-pair">
+    <div>
+      <h2>{c.result}</h2>
+      <p class="lead">{c.question}</p>
+      <div role="status" aria-atomic="true">
+        <div class="yr-stat" data-stat>
+          <p>{c.initialDelta}</p><p class="yr-delta">−{n(.0104434,4)}</p><p>{c.explainDelta}</p>
+        </div>
+        <div class="yr-stat" data-stat>
+          <p>{c.delta}</p><p class="yr-delta">+{n(.0268,4)}</p><p>{c.ci}</p>
+        </div>
+      </div>
+    </div>
+    <figure class="yr-measures">
+      <Choice name="metric" legend={c.switch} options={c.modes}/>
+      <div aria-live="polite">
+        {scores.map((row,i)=><div class="yr-reading" data-reading>
+          <h3 data-static>{c.modes[i]}</h3>
+          <p class="cg-small">{c.labels[i]} · 0 – {n(i?1.5:.16,i?1:2)}</p>
+          <div class="cg-plot">
+            {row.map((v,j)=><div style={`color:${colors[j+1]}`}>
+              <div class="cg-between"><span>{methods[j+1]}</span><b>{n(v,4)}</b></div>
+              <div class="cg-track" aria-hidden="true"><i style={`width:${v/(i?1.5:.16)*100}%`}></i></div>
+            </div>)}
+          </div>
+          <p>{c.notes[i]}</p>
+        </div>)}
+      </div>
+    </figure>
+  </section>
+  <section class="cg-part cg-pair yr-second">
+    <div>
+      <h2>{c.why}</h2><p>{c.reason}</p>
+      <p class="cg-tag">{c.secondary}</p>
+      <h3>{c.second}</h3><p>{c.basis}</p>
+    </div>
+    <figure class="cg-panel">
+      <h3>{c.controls}</h3>
+      {controls.map((row,i)=><div class="cg-plot">
+        <strong>{i?'PCA':'SVD'} · 0 – {n(1.8,1)}</strong>
+        {row.map((v,j)=><div style={`color:${colors[j+1]}`}>
+          <div class="cg-between"><span>{j?c.lostOnly:c.keptOnly}</span><b>{n(v)}</b></div>
+          <div class="cg-track" aria-hidden="true"><i style={`width:${v/1.8*100}%`}></i></div>
+        </div>)}
+      </div>)}
+      <figcaption>{c.partial}</figcaption>
+    </figure>
+  </section>
+  <section class="cg-pair yr-vectors">
+    <div><h3>{c.small}</h3><p>{c.s2}</p><p>{c.caveat}</p></div>
+    <div>
+      <p class="cg-tag">PCA · {c.mean}</p><h3>{c.vectors}</h3>
+      <div class="cg-plot">
+        {[.138424,.153386].map((v,i)=><div style="color:var(--coral)">
+          <div class="cg-between"><span>{i?c.logits:c.local}</span><b>{pct.format(v)}</b></div>
+          <div class="cg-track" aria-hidden="true"><i style={`width:${v*100}%`}></i></div>
+        </div>)}
+      </div>
+    </div>
+  </section>
+  <section class="cg-part">
+    <div class="cg-pair">
+      <div><p class="cg-tag">{c.lesson}</p><h2>{c.close}</h2></div>
+      <p>{c.end}</p>
+    </div>
+    <details><summary>{c.method}</summary><p>{c.protocol}</p><p>{c.score}</p><p>{c.uncertainty}</p></details>
+    <details><summary>{c.laterWork}</summary><p>{c.laterText}</p></details>
+  </section>
+</Chapter>
+<script>
+  import { swaps } from '../data/yearTrials';
+  const root=document.querySelector<HTMLElement>('.cg-year')!;
+  const el=(s:string)=>root.querySelector<HTMLElement>(s)!;
+  const slider=(s:string)=>root.querySelector<HTMLInputElement>('#'+s)!;
+  const index=(s:string)=>Number(root.querySelector<HTMLInputElement>(`[name="${s}"]:checked`)!.value);
+  const n=(v:number,d=3)=>v.toFixed(d).replace('.',document.documentElement.lang==='tr'?',':'.');
+  function years(){
+    const y=index('year')?37:24;
+    root.querySelectorAll('[data-cell]').forEach((node,i)=>{
+      node.classList.toggle('yr-possible',i>y);
+      node.classList.toggle('yr-start',i===y);
+    });
+    el('[data-start]').textContent='17'+y;
+    el('[data-before]').hidden=y===37;
+    el('[data-after]').hidden=y!==37;
+  }
+  // A one-neuron teaching example. Integrate the tanh approximation to GELU
+  // over a unit normal. The audit measurements below are read from the tables.
+  const gelu=(x:number)=>x*.5*(1+Math.tanh(Math.sqrt(2/Math.PI)*(x+.044715*x**3)));
+  function neuron(){
+    const h=Number(slider('height').value),sd=Number(slider('sigma').value);
+    el('[data-height]').textContent=n(h,1);
+    el('[data-sigma]').textContent=n(sd,2);
+    const y=126-(h-.3)*45;
+    el('[data-point]').setAttribute('cy',String(y));
+    el('[data-height-line]').setAttribute('d','M173 126V'+y);
+    const d=Array.from({length:101},(_,i)=>{
+      const t=(i-50)/20;
+      return (i?'L':'M')+(302+106*Math.exp(-.5*(t/sd)**2))+' '+(126+45*t);
+    }).join(' ');
+    el('[data-bell]').setAttribute('d',d+' L302 238.5 V13.5Z');
+    let total=0;
+    for(let i=-120;i<=120;i++){
+      const z=i/20;
+      total+=gelu(z*sd)*Math.exp(-.5*z*z)/Math.sqrt(2*Math.PI)/20;
+    }
+    const out=root.querySelectorAll('[data-output]');
+    out[0]!.textContent=n(gelu(h-.3));
+    out[2]!.textContent=n(total);
+  }
+  const pair=slider('pair');
+  const year=(value:number)=>'17'+String(value).padStart(2,'0');
+  function showPair(){
+    const i=Number(pair.value)-1;
+    const [frame,noun,r,d,original,mean,gauss]=swaps[i]!;
+    el('[data-position]').textContent=String(i+1)+' / '+swaps.length;
+    el('[data-frame]').textContent='F'+frame;
+    el('[data-stem]').textContent='The '+noun+(frame===4?' continued from the year ':' was active from the year ');
+    el('[data-rec]').textContent=year(r);
+    el('[data-tail]').textContent=frame===4?' through the year ':' to the year ';
+    el('[data-donor]').textContent=year(d);
+    const dots=root.querySelectorAll<HTMLElement>('[data-dot]');
+    root.querySelectorAll<HTMLElement>('[data-t]').forEach((node,j)=>{
+      const v=[original,mean,gauss][j]!;
+      node.textContent=n(v,4);dots[j]!.style.left=(v+.25)/3.5*100+'%';
+    });
+  }
+  function compare(){
+    const metric=index('metric');
+    root.querySelectorAll<HTMLElement>('[data-reading]').forEach((panel,i)=>{panel.hidden=i!==metric;});
+    root.querySelectorAll<HTMLElement>('[data-stat]').forEach((stat,i)=>{stat.hidden=i!==metric;});
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button=>button.addEventListener('click',()=>{
+    pair.value=String((Number(pair.value)-1+Number(button.dataset.step)+swaps.length)%swaps.length+1);
+    showPair();
+  }));
+  root.addEventListener('change',event=>{
+    const name=(event.target as HTMLInputElement).name;
+    if(name==='year') years();
+    if(name==='metric') compare();
+  });
+  pair.addEventListener('input',showPair);
+  slider('height').addEventListener('input',neuron);
+  slider('sigma').addEventListener('input',neuron);
+  years();neuron();showPair();compare();
+  root.querySelectorAll<HTMLElement>('[data-controls]').forEach(node=>{node.hidden=false;});
+  root.querySelectorAll<HTMLElement>('[data-static]').forEach(node=>{node.hidden=true;});
+</script>

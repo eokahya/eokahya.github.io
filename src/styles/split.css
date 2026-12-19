@@ -1,0 +1,35 @@
+.cg-split .cg-hero h1 em { display:block; }
+.iv-desk { background:radial-gradient(ellipse, var(--wash) 0%, transparent 72%); }
+.iv-desk svg { margin:.75rem 0; }
+.iv-desk .cg-between { min-height:46px; }
+.iv-allocation { margin-top:1rem; min-height:5.8rem; }
+.iv-allocation strong { display:block; color:var(--green); margin-bottom:.45rem; }
+.iv-action,.iv-demo .cg-switch,.iv-chart .cg-switch { margin-top:1rem; }
+.iv-demo svg { margin-bottom:1.2rem; }
+.iv-action strong { color:var(--green); }
+.iv-bench .cg-between,.iv-bench .cg-switch { margin-block:.8rem; }
+.iv-ledger { margin:1.25rem 0; }
+.iv-ledger > div { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto; gap:.75rem; align-items:baseline; border-top:1px solid var(--line-2); padding:.7rem 0; font-size:.95rem; }
+.iv-ledger b { font-weight:500; color:var(--text); }
+.iv-ledger > div:nth-of-type(2) { color:var(--accent); }
+.cg-split .iv-all { margin:0 0 2.5rem; }
+.iv-all table { margin:1rem 0; text-align:right; width:100%; max-width:710px; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.iv-all :is(th,td) { padding:.38rem .28rem; font-size:.94rem; font-weight:400; }
+.iv-all th { font-weight:550; }
+.iv-all tr:nth-child(even) { background:var(--wash); }
+.iv-all tr:nth-child(odd) { border-top:1px solid var(--line-2); }
+.iv-big { font:400 clamp(3.5rem,6vw,5rem)/1.15 var(--font-display); color:var(--green); }
+.cg .iv-chart .iv-restore { background:var(--wash); color:var(--green); border-color:var(--green); }
+.iv-chart .cg-note { font-size:.98rem; }
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-paused) [data-kit] { transition:transform .48s var(--ease); }
+  html:not(.motion-paused) [data-wire] { transition:d .48s var(--ease); }
+}
+@media(max-width:1000px){
+  .iv-ledger > div { grid-template-columns:1fr auto; gap:.25rem; }
+  .iv-ledger > div > span:first-child { grid-column:1/-1; }
+}
+@media(max-width:480px){
+  .iv-all :is(th,td) { padding:.45rem .12rem; font-size:clamp(.75rem,3.4vw,.88rem); }
+  .iv-allocation { min-height:0; }
+}

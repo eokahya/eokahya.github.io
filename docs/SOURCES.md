@@ -187,6 +187,18 @@ Kaynaklar, 2 Ekim 2026'da tarayıcıda ve kamuya açık YouTube izleme sayfalar�
 - Her cümle ve sayı ilgili deponun README/README_TR ve bulgu/sonuç dosyalarına karşı iki bağımsız ajanla (çıkarım + şüpheci doğrulama) ve ayrıca içerik QA'sıyla denetlendi. Eğitmen incelemesiyle üç düzeltme yapıldı: split-or-enrich için "eşdeğerlik" ima eden ifadeler kaldırıldı (önceden konan ek fayda koşulu sağlanamadı); GPT-2 ana SVD karşılaştırmasında iki vekilin de büyük hata bıraktığı (RMS 1,275 / 1,301; özgün yanıt RMS 1,758, README tablosu) açıkça yazıldı ve PCA + ortalama ikincil kolu ayrı tutuldu; %13,8 / %15,3 yanıt vektörünün bağıl hatasıdır, işlevin kaybolan yüzdesi değildir; fizik özetleri sadeleştirildi, teknik ayrıntı "Ayrıntılar" bölümüne alındı.
 - Parçacık animasyonları şematiktir (veri grafiği değildir); her projede düğme, şemayı varsayılan görünümden karşılaştırma görünümüne geçirir. Sonucu her zaman metin söyler.
 
+## Proje IV · Uzmanların sayısı ve kapasitesi
+
+- [Sabit deney](https://github.com/eokahya/split-or-enrich-kronecker-expert-selection/tree/f70d0c7ec88533c2f826a90b825e2929ce89bdcb) · PROTOCOL.md §2, 5, 6, 9–12 ve runs/scientific_01. Öğretici oklar iki boyutlu bir örnektir. Deneyin karar kuralını taklit etmez. Atölyedeki sekiz çanta, her biri 128 parametre içeren sekiz Kronecker çarpımını temsil eder.
+- `src/data/expertTrials.ts` · env_table.csv içindeki 24 ortamın tamamı kaynak sırasıyla. Dokuz düzenin ek kayıpları dokuz ondalığa yuvarlandı. İki başlangıcın sınama kayıpları candidate_seed_losses.csv içindeki 432 kayıtla karşılaştırıldı. Karar, summary.json içindeki beş değerlendirmenin hepsinde aynı. Fark ölçütü yalnızca eşitsiz yayılımlı 12 ortamda uygulandı.
+- Konu bağlantıları Jacobs ve ark. (1991), Ludziejewski ve ark. (ICML 2024) ve Yu, Yang, Yi (COLING 2025).
+
+## Proje V · GPT-2 ve yıl değişimi
+
+- [Kayıtlı sınama](https://github.com/eokahya/gpt2-spectral-mean-causal-audit/tree/2a26eb8b3307f2f3a8c6b9e77633acbdaabc1ef5) · PROTOCOL_DAY3.md, DAY3_SUMMARY.md ve runs/20261030T164723Z_day3_test. Takvim bir kuralı, iki boyutlu çizim ise örnek bir GELU hesabını gösterir. Tarayıcıda GPT-2 çalışmaz.
+- `src/data/yearTrials.ts` · gate_rows.csv ve reduced_rows.csv içinde tes-0000 ile tes-0191 arasındaki 192 çiftin tümü. SVD, k=192, last_token, doğal aktarıcı, RB koşulu. Tekil T değerleri altı ondalığa yuvarlandı. Özet karşılaştırmalar yuvarlanmamış results.json değerlerine dayanır. PCA ve ortalama yönteminin vektör hataları notes/codex_day3_vector_ratio_audit.json içindeki son konum sonuçlarıdır.
+- Konu bağlantıları Hanna, Liu, Variengien (2023), Sharma, Ash, Misra (2023) ve Li, Janson (2024). İki rehberdeki makale çizimleri özgündür. Bağlantılar `src/components/choices/Origins.astro` dosyasındadır.
+
 ## Proje III · Döndürülmüş rakamlar ve uzmanlar
 
 - [Pilotun sabit sürümü](https://github.com/eokahya/moe-transformation-supervision-mnist-pilot/tree/60ef1ddc27e1381ec160b9a2f22511ad9b1d77a7) · README, PROTOCOL.txt ve son protokol eki. Üç tohumda son eğitim turunun birincil ölçümü kullanıldı. Resmî test kümesine dokunulmadı.

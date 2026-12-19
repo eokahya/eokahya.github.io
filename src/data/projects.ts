@@ -3,9 +3,9 @@
  * against the repository it links to (README, README_TR and the findings/results files): projects
  * I–V on 2026-11-01, project VI against its manuscript and README at commit 88850c3 on 2026-11-30;
  * see docs/SOURCES.md. The texts are deliberately short: the repositories hold the derivations,
- * code, protocols and limitations. Projects I, III and VI have interactive guides on this site.
+ * code, protocols and limitations. Projects I and III–VI have interactive guides on this site.
  */
-import { companionRoutes, oneLoopRoutes, rotationRoutes, type Lang } from '../i18n';
+import { companionRoutes, oneLoopRoutes, rotationRoutes, splitRoutes, yearRoutes, type Lang } from '../i18n';
 
 export interface ProjectFact { value: string; label: string }
 export interface ProjectText {
@@ -180,6 +180,7 @@ export const projects: readonly Project[] = [
     tint: 'green',
     verdict: 'NO_ADDED_UTILITY',
     repo: 'https://github.com/eokahya/split-or-enrich-kronecker-expert-selection',
+    guide: splitRoutes,
     en: {
       kind: 'ML experiment · pre-registered',
       short: 'Split or enrich',
@@ -224,6 +225,7 @@ export const projects: readonly Project[] = [
     tint: 'coral',
     verdict: 'NO-GO',
     repo: 'https://github.com/eokahya/gpt2-spectral-mean-causal-audit',
+    guide: yearRoutes,
     en: {
       kind: 'ML experiment · pre-registered',
       short: 'GPT-2 stand-ins',

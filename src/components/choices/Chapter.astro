@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+import { href, type Lang } from '../../i18n';
+import '../../styles/choices.css';
+interface Props { lang: Lang; project:'IV'|'V'; description:string }
+const {lang,project,description}=Astro.props;
+const entry=projects.find(p=>p.numeral===project)!;
+const back=href(lang,'projects',entry.id);
+const tr=lang==='tr';
+const iv=project==='IV';
+const source=entry.repo+'/blob/'+(iv?'f70d0c7ec88533c2f826a90b825e2929ce89bdcb':'2a26eb8b3307f2f3a8c6b9e77633acbdaabc1ef5')+'/';
+const evidence=iv?[
+  ['PROTOCOL.md','Protocol','Protokol'],
+  ['runs/scientific_01/env_table.csv','24 environments','24 ortam'],
+  ['runs/scientific_01/candidate_seed_losses.csv','432 runs','432 koşu'],
+  ['runs/scientific_01/summary.json','Decision','Karar'],
+  ['analysis/independent_audit.json','Independent check','Bağımsız kontrol'],
+]:[
+  ['PROTOCOL_DAY3.md','Test protocol','Sınama protokolü'],
+  ['runs/20261030T164723Z_day3_test/reduced_rows.csv','Individual responses','Tek tek tepkiler'],
+  ['runs/20261030T164723Z_day3_test/results.json','Test results','Sınama sonuçları'],
+  ['notes/codex_day3_vector_ratio_audit.json','Vector errors','Vektör hataları'],
+  ['DAY3_SUMMARY.md','Decisions and limits','Kararlar ve sınırlar'],
+];
+---
+<Base lang={lang} title={entry[lang].title} description={description}>
+  <article class:list={['cg wrap',iv?'cg-split':'cg-year']}>
+    <p class="cg-crumb"><a href={back}>{tr?'Projeler':'Projects'}</a> / {tr?'Proje':'Project'} {project}</p>
+    <slot/>
+    <section class="cg-part cg-source" aria-labelledby="sources">
+      <h2 id="sources">{tr?'Deneyi inceleyin':'Explore the experiment'}</h2>
+      <ul role="list">
+        {evidence.map(([page,en,t])=><li><a href={source+page}>{tr?t:en}</a></li>)}
+        <li><a href={entry.repo+(tr?'/blob/main/README_TR.md':'')}>{tr?'GitHub’da proje':'Project on GitHub'}</a></li>
+      </ul>
+      <a class="button button--ghost" href={back}>{tr?(iv?'Proje IV’e dön':'Proje V’e dön'):'Back to Project '+project}</a>
+    </section>
+  </article>
+</Base>
