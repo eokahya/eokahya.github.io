@@ -19,6 +19,7 @@ const record = (engine, name, ok, detail = '') => {
 };
 
 const pages = [
+  '/projects/one-loop-gravity/', '/tr/projeler/tek-ilmekli-kutlecekim/',
   '/', '/research/', '/projects/', '/projects/gravitational-backreaction/', '/publications/', '/teaching/', '/teaching/myz-310e/', '/teaching/myz-310e/2026-fall/', '/teaching/myz-310e/2026-fall/syllabus/', '/outreach/', '/about/', '/contact/',
   '/tr/', '/tr/arastirma/', '/tr/projeler/', '/tr/projeler/kutlecekimsel-geri-tepki/', '/tr/yayinlar/', '/tr/ogretim/', '/tr/bilim-iletisimi/', '/tr/hakkinda/', '/tr/iletisim/',
 ];
@@ -147,6 +148,24 @@ for (const name of engines) {
     await context.close();
   }
 
+  // Project I: enter through the atlas, switch findings and restore the cancelling pair.
+  {
+    const context = await contextFor(browser, { reduced: true });
+    const page = await context.newPage();
+    for (const [atlas, guide] of [['/projects/', '/projects/one-loop-gravity/'], ['/tr/projeler/', '/tr/projeler/tek-ilmekli-kutlecekim/']]) {
+      await page.goto(base + atlas);
+      await page.click('.atlas-index a[href="#quantum-gravity-audit"]');
+      await page.click('#quantum-gravity-audit .project__actions a.project__repo');
+      await page.waitForURL(base + guide);
+      await page.locator('.ol-options input').last().check();
+      const shortcut = await page.locator('#finding-3').isVisible();
+      await page.locator('#row11').check();
+      const total = await page.locator('.ol-sum output strong:visible').innerText();
+      record(name, guide + ' comparison and sum', shortcut && total.endsWith('= 0'), total);
+    }
+    await context.close();
+  }
+
   // 5 — JavaScript disabled: all core content readable, static plates shown, navigation visible
   {
     const context = await contextFor(browser, { js: false, width: 375, height: 812 });
@@ -165,6 +184,9 @@ for (const name of engines) {
     await page.goto(base + '/publications/', { waitUntil: 'load' });
     const pubs = await page.locator('.pub:visible').count();
     record(name, 'no-JS: every publication is listed', pubs === 42, `${pubs}`);
+    await page.goto(base + '/projects/one-loop-gravity/');
+    record(name, 'no-JS: Project I comparisons and sum', (await page.locator('.ol-finding:visible').count()) === 4
+      && (await page.locator('.ol-sum output strong:visible').innerText()).endsWith('= 0'));
     await page.goto(base + '/teaching/myz-310e/', { waitUntil: 'load' });
     record(name, 'no-JS: course page shows schedule and notes', (await page.locator('.schedule__week').count()) === 15 && (await page.locator('.notes__row').count()) === 14);
     await context.close();

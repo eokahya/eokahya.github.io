@@ -187,6 +187,12 @@ Kaynaklar, 2 Ekim 2026'da tarayıcıda ve kamuya açık YouTube izleme sayfalar�
 - Her cümle ve sayı ilgili deponun README/README_TR ve bulgu/sonuç dosyalarına karşı iki bağımsız ajanla (çıkarım + şüpheci doğrulama) ve ayrıca içerik QA'sıyla denetlendi. Eğitmen incelemesiyle üç düzeltme yapıldı: split-or-enrich için "eşdeğerlik" ima eden ifadeler kaldırıldı (önceden konan ek fayda koşulu sağlanamadı); GPT-2 ana SVD karşılaştırmasında iki vekilin de büyük hata bıraktığı (RMS 1,275 / 1,301; özgün yanıt RMS 1,758, README tablosu) açıkça yazıldı ve PCA + ortalama ikincil kolu ayrı tutuldu; %13,8 / %15,3 yanıt vektörünün bağıl hatasıdır, işlevin kaybolan yüzdesi değildir; fizik özetleri sadeleştirildi, teknik ayrıntı "Ayrıntılar" bölümüne alındı.
 - Parçacık animasyonları şematiktir (veri grafiği değildir); her projede düğme, şemayı varsayılan görünümden karşılaştırma görünümüne geçirir. Sonucu her zaman metin söyler.
 
+## Proje I · Tek ilmekli kuantum kütleçekimi rehberi
+
+- [2007 makalesi](https://arxiv.org/pdf/0709.0536) (Tablo 10, Denk. 167–168) ve [2008 makalesi](https://arxiv.org/pdf/0710.5282) (Denk. 31, 44, Tablo 5, Bölüm 4). Açılıştaki dalga tepelerinin aralığı şematik olarak çizildi.
+- [Denetim](https://github.com/eokahya/claude-audits-quantum-gravity/tree/ed297e428fc0999815296c5585208e17381a0ffd) · docs/08–10, paper/main.tex ve paper/paper.pdf. Rehberdeki −4/15 ve +4/15, Tablo 35’teki (s. 55) 10. ve 11. satırların yalnızca a(k/H)² katsayılarıdır. İşaret (168) numaralı denkleme göredir. 9. bölümün Markdown notlarında aynı örnek Tablo X’in ters işaretli gösterimiyle verilir.
+- Sonuç, k¹⁰ mertebesine kadarki denetim ve makaledeki yerel terimler için geçerli. Çakışan noktalarda ek bir yerel katkı olasılığı ve başlangıç durumuna bağımlılık için bkz. denetim makalesi, Bölüm VIII D.
+
 ## Proje VI: kütleçekimsel geri tepki — 30 Kasım 2026
 
 - Atlas girdisi (`src/data/projects.ts`, VI) ve etkileşimli rehber (`/projects/gravitational-backreaction/`, `/tr/projeler/kutlecekimsel-geri-tepki/`): depo `eokahya/quantum-gravitational-backreaction-reassessment`, commit `88850c3` (manuscript.tex, ward.tex, print-notes.tex, README.md, ERRATA.md, direct/ledger-extracts.md). Tüm sayılar bu dosyalardan; yüzde ve oranlar sayfanın aritmetiği.

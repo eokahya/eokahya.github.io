@@ -1,0 +1,134 @@
+---
+import type { Lang } from '../i18n';
+import { oneLoopCopy } from '../i18n/copy/oneLoop';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = oneLoopCopy[lang];
+
+// A perspective construction, not a(t). Cross sections open quadratically
+// so each of the longitudinal lines can be drawn as one quadratic Bézier.
+const samples = (n: number) => Array.from({ length: n }, (_, i) => i / (n - 1));
+function track(x: number, y: number) {
+  const xy = (centre: number, radius: number) =>
+    [(centre + x * radius * 0.42).toFixed(2), (y * radius).toFixed(2)].join(' ');
+  return 'M' + xy(58, 30) + ' Q' + xy(278, 30) + ' ' + xy(498, 174);
+}
+const rails = [track(0.6, -0.8), track(0.6, 0.8)];
+---
+<figure class="expansion">
+  <svg viewBox="0 -205 600 410" aria-hidden="true" focusable="false" fill="none">
+    <defs>
+      <linearGradient id="mesh">
+        <stop stop-color="var(--accent)" />
+        <stop offset=".45" stop-color="var(--violet)" />
+        <stop offset="1" stop-color="var(--cyan)" />
+      </linearGradient>
+      <radialGradient id="pulse">
+        <stop stop-color="var(--accent)" stop-opacity=".9"/>
+        <stop offset=".22" stop-color="var(--accent)" stop-opacity=".4"/>
+        <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="rim">
+        <stop stop-color="var(--cyan)" stop-opacity="0"/>
+        <stop offset="1" stop-color="var(--cyan)" stop-opacity=".12"/>
+      </radialGradient>
+      <g id="crest">
+        <circle r="22" fill="url(#pulse)" />
+        <circle r="5" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5" />
+      </g>
+    </defs>
+    <path d="M12 0H592" stroke="var(--text-3)" stroke-dasharray="2 7" opacity=".6" />
+    <g stroke="url(#mesh)">
+      {samples(27).map((t) => {
+        const r = 30 + 144 * t * t;
+        return <ellipse cx={58 + 440 * t} rx={r * 0.42} ry={r} opacity={0.22 + 0.18 * t} />;
+      })}
+      {samples(47).slice(0,-1).map((t) => {
+        const phi = t * Math.PI * 2;
+        return <path d={track(Math.cos(phi), Math.sin(phi))} stroke-dasharray={Math.cos(phi) < 0 ? '1 5' : undefined} opacity=".42" />;
+      })}
+    </g>
+    <ellipse cx="498" rx="73.08" ry="174" fill="url(#rim)" stroke="var(--cyan)" opacity=".72"/>
+    {rails.map((d) => <path d={d} stroke="var(--accent)" stroke-width="1.7" />)}
+    <g stroke="var(--accent)" opacity=".8">
+      <path d="M65.56 -24V24" stroke-dasharray="3 4"/>
+      <circle cx="65.56" cy="-24" r="3" fill="var(--accent)"/>
+      <circle cx="65.56" cy="24" r="3" fill="var(--accent)"/>
+    </g>
+    <g data-section transform="translate(498 0)">
+      <ellipse rx="73.08" ry="174" stroke="var(--accent)" fill="var(--accent-soft)"/>
+      <path d="M43.85 -139.2v278.4" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <use href="#crest" x="43.85" y="-139.2"/>
+      <use href="#crest" x="43.85" y="139.2"/>
+    </g>
+  </svg>
+  <label class="scrubber" hidden>
+    <span aria-hidden="true">{c.earlier}</span>
+    <input type="range" min="0" max="100" value="100" aria-label={c.scrub} aria-describedby="expansion-caption" />
+    <span aria-hidden="true">{c.later}</span>
+  </label>
+  <figcaption id="expansion-caption">{c.caption}</figcaption>
+</figure>
+
+<script>
+  const figure = document.querySelector<HTMLElement>('.expansion')!;
+  const slider = figure.querySelector('input')!;
+  const slice = figure.querySelector<SVGGElement>('[data-section]')!;
+  const rim = slice.querySelector('ellipse')!;
+  const measure = slice.querySelector('path')!;
+  const points = slice.querySelectorAll('use');
+
+  function draw() {
+    const t = slider.valueAsNumber / 100;
+    const r = 30 + 144 * t * t;
+    const x = r * 0.42 * 0.6;
+    const y = r * 0.8;
+    slice.setAttribute('transform', `translate(${58 + 440 * t} 0)`);
+    rim.setAttribute('rx', String(r * 0.42));
+    rim.setAttribute('ry', String(r));
+    measure.setAttribute('d', `M${x} -${y}V${y}`);
+    points.forEach((point, i) => {
+      point.setAttribute('x', String(x));
+      point.setAttribute('y', String(i ? y : -y));
+    });
+  }
+  slider.addEventListener('input', draw);
+  slider.closest('label')!.hidden = false;
+  draw();
+
+  // One short sweep. User input, a focus change, or reduced motion takes priority.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduced.matches && !document.documentElement.classList.contains('motion-paused')) {
+    let frame = 0;
+    const stop = () => cancelAnimationFrame(frame);
+    for (const event of ['focus', 'pointerdown', 'input']) slider.addEventListener(event, stop, { once: true });
+    reduced.addEventListener('change', stop, { once: true });
+    const start = performance.now();
+    function advance(now: number) {
+      const t = Math.min(1, (now - start) / 3500);
+      slider.valueAsNumber = Math.round(100 * t * (2 - t));
+      draw();
+      if (t < 1) frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  }
+</script>
+
+<style>
+  .expansion {
+    min-width: 0;
+    background: radial-gradient(ellipse closest-side at 70% 45%, color-mix(in srgb, var(--violet) 10%, transparent), transparent 135%);
+  }
+  svg { width: 100%; }
+  .scrubber {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    color: var(--accent);
+    font: .78rem var(--font-mono);
+  }
+  input { min-width: 0; flex: 1; height: 44px; accent-color: var(--accent); cursor: ew-resize; }
+  figcaption { color: var(--text-2); font-size: .9rem; line-height: 1.5; margin-top: .35rem; }
+  @media print { .scrubber { display: none; } }
+</style>

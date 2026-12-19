@@ -1,0 +1,110 @@
+/* Project I. Shared night/paper colours and type, with a gold thread from
+   the two wavelength markers to the consequences of the audit. */
+.one-loop { max-width: 1140px; color: var(--text-2); }
+.one-loop :is(h1, h2, h3, .lead) { color: var(--text); }
+.ol-trail { margin-top: clamp(1.4rem, 3vw, 2.6rem); font-size: .9rem; }
+.ol-trail a, .one-loop details a, .ol-sources p a { color: var(--accent); }
+.ol-hero, .ol-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 7%; }
+.ol-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1rem 4%;
+  padding-block: clamp(2rem, 4vw, 3.75rem) clamp(3rem, 6vw, 5.5rem);
+}
+@media (min-width: 951px) {
+  .ol-hero figure { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+  .ol-hero > div:first-child { align-self: end; }
+}
+.ol-hero h1 { font-size: clamp(3rem, 5.55vw, 5rem); line-height: 1.02; }
+.ol-hero .lead { margin-top: 1.45rem; }
+.ol-hero p + p, .ol-body > * + *, .ol-sources p, .ol-instruction, .ol-intro { margin-top: 1rem; }
+.ol-hero a { margin-top: 1.35rem; }
+.one-loop > section { padding-block: clamp(3rem, 6.6vw, 5.5rem); border-top: 1px solid var(--line-2); }
+.one-loop h2 { margin-top: .85rem; font-size: clamp(2.15rem, 3.65vw, 3.25rem); }
+.one-loop .kicker { letter-spacing: .1em; }
+.one-loop .kicker::before { display: none; }
+.ol-body h3 { margin-top: 1.9rem; }
+.one-loop details { padding-top: .55rem; border-top: 1px solid var(--line-2); font-size: .95rem; }
+.one-loop summary { padding-block: .5rem; cursor: pointer; color: var(--text); font-weight: 500; }
+.one-loop summary::marker, .one-loop summary:hover { color: var(--accent); }
+.one-loop details p, .one-loop details a { margin-top: .65rem; }
+.one-loop details a { display: inline-block; }
+.one-loop fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.one-loop fieldset label {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  padding: .95rem;
+  min-height: 48px;
+  line-height: 1.35;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+}
+.one-loop fieldset label:hover { color: var(--text); border-color: var(--accent); }
+.one-loop fieldset label:has(:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.one-loop fieldset label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+.one-loop fieldset input { margin: 0; width: 1.15rem; height: 1.15rem; accent-color: var(--accent); flex: none; }
+.ol-comparison { margin-top: 2rem; }
+.ol-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.ol-options span, .ol-finding h3 span, .ol-sources li span { font: .83rem var(--font-mono); color: var(--accent); }
+.ol-finding {
+  background: var(--surface);
+  margin-top: 1rem;
+  border-radius: var(--radius);
+  padding: clamp(1.35rem, 3vw, 2.6rem);
+  border: 1px solid var(--line);
+}
+.ol-finding h3 { display: flex; align-items: baseline; gap: 1rem; }
+.ol-finding dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 5%; margin-block: 1.65rem; }
+.ol-finding dl > div { border-left: 2px solid var(--blue); padding-left: 1.1rem; }
+.ol-finding dl > div:nth-child(2) { border-color: var(--cyan); }
+.ol-finding dl > div:last-child { grid-column: 1 / -1; border-color: var(--accent); }
+.ol-finding dt, .ol-sum > p, .ol-sum legend {
+  font: .8rem/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: .5rem;
+  color: var(--blue);
+}
+.ol-finding div:nth-child(2) dt { color: var(--cyan); }
+.ol-finding div:last-child dt, .ol-sum > p, .ol-sum legend { color: var(--accent); }
+.ol-sum { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line-2); border-radius: var(--radius); }
+.ol-sum fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1.75rem; }
+.ol-sum legend { color: var(--text-2); padding: 0; }
+.ol-sum b { margin-left: auto; font: 1rem var(--font-mono); color: var(--text); }
+.ol-sum output { display: block; min-height: 8rem; }
+.ol-sum output strong {
+  display: block;
+  font: 400 clamp(1.5rem, 3vw, 2.5rem)/1.25 var(--font-display);
+  color: var(--text);
+  font-variant-numeric: lining-nums tabular-nums;
+  margin: .6rem 0 1rem;
+}
+.ol-result em { color: var(--cyan); }
+.ol-sources { font-size: .95rem; }
+.ol-sources ol { margin-block: 1rem 1.75rem; }
+.ol-sources li { display: grid; grid-template-columns: 4.2rem 1fr; align-items: baseline; padding-block: .55rem; }
+@media (max-width: 950px) {
+  .ol-options { grid-template-columns: 1fr 1fr; }
+  .ol-hero, .ol-split { grid-template-columns: 100%; gap: 1.6rem; }
+  .one-loop { max-width: 670px; }
+  .ol-hero figure { width: 100%; max-width: 540px; justify-self: center; }
+  .ol-hero h1 { font-size: clamp(2.75rem, 8.2vw, 4.3rem); }
+}
+@media (max-width: 600px) {
+  .ol-finding dl { grid-template-columns: 100%; gap: 1.2rem; }
+  .one-loop fieldset label { gap: .4rem; padding: .75rem .6rem; font-size: .93rem; }
+  .ol-sum fieldset { grid-template-columns: 100%; }
+  .ol-sum output { min-height: 9rem; }
+  .ol-options { gap: .55rem; }
+  .ol-options label { flex-wrap: wrap; }
+  .ol-finding h3 { display: block; }
+  .ol-finding h3 span { display: block; margin-bottom: .65rem; }
+}
+@media print {
+  .one-loop fieldset, .ol-instruction, .ol-sum output span { display: none; }
+  .ol-finding[hidden], .ol-sum output span:last-child { display: block !important; }
+  .ol-finding, .ol-sum { break-inside: avoid; }
+}

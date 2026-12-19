@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ExpandingRipple from '../components/ExpandingRipple.astro';
+import { projects } from '../data/projects';
+import { companionRoutes, href, type Lang } from '../i18n';
+import { oneLoopCopy } from '../i18n/copy/oneLoop';
+import { pagesCopy } from '../i18n/copy/pages';
+import '../styles/one-loop.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = oneLoopCopy[lang];
+const project = projects.find((p) => p.id === 'quantum-gravity-audit')!;
+const back = href(lang, 'projects', project.id);
+const audit = project.repo + '/blob/ed297e428fc0999815296c5585208e17381a0ffd/';
+const table = audit + 'docs/08-renormalized-self-mass-table-X.md';
+const mode = audit + 'docs/09-schwinger-keldysh-late-time.md';
+const findings = audit + 'docs/10-complete-list-of-findings.md';
+const papers = ['https://arxiv.org/pdf/0709.0536', 'https://arxiv.org/pdf/0710.5282'];
+const references = [
+  ['2007', papers[0]], ['2008', papers[1]], ['2026', audit + 'paper/paper.pdf'], ['GitHub', project.repo],
+];
+---
+<Base lang={lang} title={project[lang].title} description={c.description}>
+  <article class="one-loop wrap" aria-label={project[lang].title}>
+    <p class="ol-trail"><a href={back}>{pagesCopy[lang].projects.metaTitle}</a> / {c.project}</p>
+    <header class="ol-hero">
+      <div>
+        <h1>{c.title[0]}<em>{c.title[1]}</em></h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+      <ExpandingRipple lang={lang} />
+      <div>
+        <p>{c.why}</p>
+        <p>{c.scope}</p>
+        <a class="text-link" href="#ripple">{c.start} <Icon name="arrow-down" /></a>
+      </div>
+    </header>
+
+    <section id="ripple" class="ol-split" aria-labelledby="question-title">
+      <div>
+        <p class="kicker"><span class="numeral">01</span>{c.setup}</p>
+        <h2 id="question-title">{c.setupTitle[0]}<em>{c.setupTitle[1]}</em></h2>
+      </div>
+      <div class="ol-body">
+        <p>{c.field}</p><p>{c.mode}</p><p>{c.loop}</p>
+        <details>
+          <summary>{c.modelLabel}</summary>
+          <p>{c.model}</p>
+          <a href={papers[1] + '#page=2'}>{c.readStep} · 2008 (PDF)</a>
+        </details>
+      </div>
+    </section>
+
+    <section id="audit" aria-labelledby="audit-title">
+      <div class="ol-split">
+        <div>
+          <p class="kicker"><span class="numeral">02</span>{c.audit}</p>
+          <h2 id="audit-title">{c.auditTitle[0]}<em>{c.auditTitle[1]}</em></h2>
+        </div>
+        <div class="ol-body"><p>{c.history}</p><p>{c.method}</p></div>
+      </div>
+      <div class="ol-comparison">
+        <fieldset class="ol-options" hidden>
+          <legend class="visually-hidden">{c.select}</legend>
+          {c.steps.map((step, i) => (
+            <label>
+              <input type="radio" name="finding" value={i} checked={i === 0} aria-controls={`finding-${i}`} />
+              <span>S{i + 1}</span> {step.name}
+            </label>
+          ))}
+        </fieldset>
+        <div aria-live="polite" aria-atomic="true">
+          {c.steps.map((step, i) => (
+            <div class="ol-finding" id={`finding-${i}`}>
+              <h3><span>S{i + 1}</span> {step.heading}</h3>
+              <dl>
+                <div><dt>{c.printed} · {i < 3 ? '2007' : '2008'}</dt><dd>{step.before}</dd></div>
+                <div><dt>{c.revised} · 2026</dt><dd>{step.after}</dd></div>
+                <div><dt>{c.effect}</dt><dd>{step.effect}</dd></div>
+              </dl>
+              <details>
+                <summary>{c.technical} · S{i + 1}</summary>
+                <p>{step.note}</p>
+                <a href={i === 0 ? findings + '#table-a-substantive-findings' : i < 3 ? table + '#key-steps' : mode + '#key-steps'}>{c.readStep} · S{i + 1}</a>
+              </details>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="pair" class="ol-split" aria-labelledby="pair-title">
+      <div>
+        <p class="kicker"><span class="numeral">03</span>{c.experiment}</p>
+        <h2 id="pair-title">{c.experimentTitle[0]}<em>{c.experimentTitle[1]}</em></h2>
+        <p class="ol-intro">{c.experimentText}</p>
+        <p class="ol-instruction" hidden>{c.tryBoth}</p>
+      </div>
+      <div class="ol-body">
+        <div class="ol-sum">
+          <fieldset hidden>
+            <legend>{c.include}</legend>
+            <label><input id="row10" type="checkbox" checked /> {c.row} 10 <b>−4/15</b></label>
+            <label><input id="row11" type="checkbox" /> {c.row} 11 <b>+4/15</b></label>
+          </fieldset>
+          <p>{c.sum}</p>
+          <output for="row10 row11" aria-live="polite" aria-atomic="true">
+            {['0', '−4/15', '+4/15', '−4/15 + 4/15 = 0'].map((expression, i) => (
+              <span hidden={i !== 3}><strong>{expression}</strong>{c.outcomes[i]}</span>
+            ))}
+          </output>
+        </div>
+        <p>{c.explanation}</p>
+        <details>
+          <summary>{c.factorTitle}</summary>
+          <p>{c.factor}</p>
+          <a href={audit + 'paper/paper.pdf'}>{lang === 'tr' ? 'Tablo 35, s. 55 (PDF)' : 'Table 35, p. 55 (PDF)'}</a> · <a href={mode + '#key-steps'}>{c.readStep} · §9</a>
+        </details>
+      </div>
+    </section>
+
+    <section id="result" class="ol-split ol-result" aria-labelledby="result-title">
+      <div>
+        <p class="kicker"><span class="numeral">04</span>{c.result}</p>
+        <h2 id="result-title">{c.resultTitle[0]}<em>{c.resultTitle[1]}</em></h2>
+      </div>
+      <div class="ol-body">
+        <p class="lead">{c.answer}</p><p>{c.meaning}</p>
+        <details>
+          <summary>{c.contrast}</summary>
+          <p>{c.example}</p>
+          <a href={papers[1] + '#page=10'}>{c.readStep} · 2008 (31) (PDF)</a>
+        </details>
+        <h3>{c.limits}</h3><p>{c.caution}</p>
+        <details>
+          <summary>{c.bounds}</summary>
+          <p>{c.series}</p><p>{c.contact}</p>
+          <a href={findings + '#methodological-notes-and-limitations'}>{c.limitations}</a>
+        </details>
+      </div>
+    </section>
+
+    <section class="ol-split ol-sources" aria-label={c.sources}>
+      <div>
+        <h3>{c.related}</h3>
+        <p><a href={href(lang, 'projects', 'conformal-scalar-audit')}>{lang === 'tr' ? 'Proje II' : 'Project II'}</a> · {c.projectII}</p>
+        <p><a href={companionRoutes[lang]}>{lang === 'tr' ? 'Proje VI' : 'Project VI'}</a> · {c.projectVI}</p>
+      </div>
+      <div>
+        <h3>{c.sources}</h3>
+        <ol role="list">
+          {references.map(([year, url], i) => (
+            <li><span>{year}</span><a href={url}>{c.refs[i]} <Icon name="external" size={15} /></a></li>
+          ))}
+        </ol>
+        <a class="button button--ghost" href={back}>{c.back}</a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<script>
+  // All four comparisons and the completed sum are in the initial HTML.
+  const choices = document.querySelector<HTMLFieldSetElement>('.ol-options')!;
+  const findings = document.querySelectorAll<HTMLElement>('.ol-finding');
+  function compare() {
+    const selected = choices.querySelector<HTMLInputElement>(':checked')!;
+    findings.forEach((panel, i) => { panel.hidden = i !== Number(selected.value); });
+  }
+  choices.addEventListener('change', compare);
+  choices.hidden = false;
+  compare();
+
+  const pair = document.querySelector<HTMLFieldSetElement>('.ol-sum fieldset')!;
+  const row10 = pair.querySelector<HTMLInputElement>('#row10')!;
+  const row11 = pair.querySelector<HTMLInputElement>('#row11')!;
+  const outcomes = document.querySelectorAll<HTMLElement>('.ol-sum output span');
+  function addRows() {
+    const selection = Number(row10.checked) + 2 * Number(row11.checked);
+    outcomes.forEach((line, i) => { line.hidden = i !== selection; });
+  }
+  pair.addEventListener('change', addRows);
+  pair.hidden = false;
+  document.querySelector<HTMLElement>('.ol-instruction')!.hidden = false;
+  addRows();
+</script>
