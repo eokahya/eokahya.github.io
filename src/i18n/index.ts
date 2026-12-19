@@ -25,7 +25,11 @@ export const oneLoopRoutes = {
   en: '/projects/one-loop-gravity/',
   tr: '/tr/projeler/tek-ilmekli-kutlecekim/',
 } as const;
-export const translatedRoutes = { ...routes, oneLoop: oneLoopRoutes, backreaction: companionRoutes };
+export const rotationRoutes = {
+  en: '/projects/rotation-experts/',
+  tr: '/tr/projeler/donus-uzmanlari/',
+} as const;
+export const translatedRoutes = { ...routes, oneLoop: oneLoopRoutes, rotation: rotationRoutes, backreaction: companionRoutes };
 
 export type RouteId = keyof typeof routes;
 export type NavId = Exclude<RouteId, 'home'>;

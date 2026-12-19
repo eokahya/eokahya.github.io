@@ -1,0 +1,172 @@
+---
+import { rotationCopy } from '../../i18n/copy/rotation';
+import { arms, angles, byAngle, mean, originals, seeds, views } from '../../data/rotationPilot';
+import type { Lang } from '../../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = rotationCopy[lang];
+const pct = new Intl.NumberFormat(lang, {style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
+const number = new Intl.NumberFormat(lang, {minimumFractionDigits:2,maximumFractionDigits:2});
+const count = new Intl.NumberFormat(lang);
+const runs = [c.average, ...seeds.map(seed => c.seed + ' ' + seed)];
+const correct = (arm: typeof arms[number], run: number) => run ? arm.correct[run-1]! : mean(arm.correct);
+const letters = ['A','B','C','D'];
+---
+<section class="rt-section" aria-labelledby="trial">
+  <div class="rt-grid">
+    <div>
+      <p class="rt-tag">{c.measured} · MNIST</p>
+      <h2 id="trial">{c.trial}</h2>
+      <p>{c.setup}</p>
+    </div>
+    <figure class="rt-map">
+      <h3>{c.heatTitle}</h3>
+      <p class="rt-small" data-interact hidden>{c.heatHint}</p>
+      <table aria-describedby="map-note">
+        <thead><tr><th scope="col">{c.direction}</th>
+          {letters.map(letter => <th scope="col"><span class="visually-hidden">{c.expert} </span>{letter}</th>)}
+        </tr></thead>
+        <tbody>
+          {byAngle.map((row,i) => (
+            <tr>
+              <th scope="row">
+                <button type="button" data-map={i} hidden aria-pressed={i===0}>{angles[i]}°</button>
+                <span data-map-static>{angles[i]}°</span>
+              </th>
+              {row.map(n => (
+                <td style={`--amount:${n / (seeds.length*originals)*100}%`} class:list={{'rt-peak':n===Math.max(...row)}}>
+                  {n===Math.max(...row) && <span class="visually-hidden">{c.best} </span>}
+                  {pct.format(n/(originals * seeds.length))}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="rt-winning" role="status" aria-atomic="true" hidden>
+        {byAngle.map((row,i) => <span hidden={i!==0}>{angles[i]}° → {c.expert} {letters[row.indexOf(Math.max(...row))]} · {pct.format(Math.max(...row)/(originals*seeds.length))}</span>)}
+      </div>
+      <figcaption class="rt-small" id="map-note">{c.heatCaption}</figcaption>
+    </figure>
+  </div>
+  <div class="rt-bet">
+    <h3>{c.question}</h3>
+    <p>{c.heatAnswer}</p>
+    <p>{c.fair}</p>
+    <div class="rt-picks" data-interact hidden>
+      {c.choices.map((choice,i)=><button class:list={['button',{'button--ghost':i===2}]} type="button" data-pick={i} aria-controls="outcome">{choice}</button>)}
+    </div>
+  </div>
+</section>
+
+<div id="outcome">
+  <section class="rt-section" aria-labelledby="answer">
+    <h2 id="answer" tabindex="-1">{c.result}</h2>
+    {c.feedback.map((line,i)=><p data-feedback={i} hidden>{line}</p>)}
+    <figure class="rt-chart">
+      <div class="rt-chart-head">
+        <div><h3>{c.scoreTitle}</h3><p class="rt-small">{c.axis}</p></div>
+        <p class="rt-small" data-mean>{c.meanLabel}</p>
+        <fieldset class="rt-choice" data-interact hidden>
+          <legend class="visually-hidden">{c.trainRun}</legend>
+          {runs.map((run,i) => <label><input name="seed" type="radio" checked={i===0} value={i} /><span>{run}</span></label>)}
+        </fieldset>
+      </div>
+      <div class="rt-chart-grid">
+        <div class="rt-ticks" aria-hidden="true">
+          {Array.from({length:8},(_,i)=><span>{i+90}</span>)}
+        </div>
+        {arms.slice(0,3).map((a,i)=>(
+          <div class="rt-series" style={`--series:var(--${['coral','cyan','violet'][i]})`}>
+            <span>{c.short[i]}</span>
+            <div class="rt-track" aria-hidden="true">
+              <i data-dots={JSON.stringify(runs.map((_,j)=>(correct(a,j)/views*100-90)/7*100))} style={`left:${(mean(a.correct)/views*100-90)/7*100}%`}></i>
+            </div>
+            <b>{runs.map((_,j)=><span data-run={j} hidden={j!==0}>{pct.format(correct(a,j)/views)}</span>)}</b>
+          </div>
+        ))}
+      </div>
+      <div class="rt-gaps" role="status" aria-atomic="true">
+        {runs.map((run,i) => {
+          const [u,s,shared] = arms.map(a => correct(a,i)) as [number,number,number];
+          return (
+            <div data-run={i} hidden={i!==0}>
+              <span class="visually-hidden">{run}</span>
+              <p>{c.gain}<strong>+{number.format((s-u)*100/views)} {c.unit}</strong></p>
+              <p>{c.edge}<strong>{i ? shared-s : number.format((shared-s)*100/views)} {i ? c.more : c.unit}</strong></p>
+            </div>
+          );
+        })}
+      </div>
+      <figcaption class="rt-small" data-interact hidden>{c.runsNote}</figcaption>
+    </figure>
+  </section>
+
+  <section class="rt-section rt-grid rt-takeaway" aria-labelledby="lesson">
+    <div><h2 id="lesson">{c.lesson}</h2><p class="lead">{c.lessonLead}</p></div>
+    <div>{c.conclusions.map(text=><p>{text}</p>)}</div>
+  </section>
+  <details class="rt-deeper">
+    <summary>{c.all}</summary>
+    <div class="rt-table-wrap" role="region" aria-label={c.all} tabindex="0">
+      <table>
+        <thead><tr><th scope="col">{c.arm}</th><th scope="col">{c.size}</th>
+          {seeds.map(seed=><th scope="col">{c.seed} {seed}</th>)}<th scope="col">{c.average}</th>
+        </tr></thead>
+        <tbody>{arms.map((arm,i)=>(
+          <tr>
+            <th scope="row"><b>{arm.id}</b> · {c.modelNames[i]}</th><td>{count.format(arm.params)}</td>
+            {arm.correct.map(n=><td>{pct.format(n/views)}</td>)}<td>{pct.format(mean(arm.correct)/views)}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </details>
+  <details class="rt-deeper"><summary>{c.protocol}</summary><p>{c.protocolText}</p><p>{c.recipe}</p></details>
+  <details class="rt-deeper"><summary>{c.uncertainty}</summary><p>{c.intervals}</p><p>{c.rule}</p></details>
+</div>
+
+<script>
+  const guide = document.querySelector<HTMLElement>('.rotation')!;
+  const map = guide.querySelectorAll<HTMLButtonElement>('[data-map]');
+  const winning = guide.querySelector<HTMLElement>('.rt-winning')!;
+  function highlight(index: number) {
+    map.forEach((button,i)=>{
+      button.setAttribute('aria-pressed', String(index===i));
+      button.closest('tr')!.classList.toggle('is-selected', index===i);
+    });
+    winning.querySelectorAll('span').forEach((el,i)=>{el.hidden = index!==i;});
+  }
+  map.forEach((button,i)=>{
+    button.hidden = false;
+    button.addEventListener('click',()=>highlight(i));
+  });
+  highlight(0);
+  winning.hidden = false;
+  guide.querySelectorAll<HTMLElement>('[data-map-static]').forEach(el=>{el.hidden=true;});
+
+  const outcome = guide.querySelector<HTMLElement>('#outcome')!;
+  const picks = guide.querySelectorAll<HTMLButtonElement>('[data-pick]');
+  picks.forEach((button,index)=>button.addEventListener('click',()=>{
+    outcome.hidden = false;
+    picks.forEach((pick,i)=>pick.setAttribute('aria-pressed', String(i===index)));
+    outcome.querySelectorAll<HTMLElement>('[data-feedback]').forEach((el,i)=>{ el.hidden = i!==index; });
+    const heading = outcome.querySelector('h2')!;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView();
+  }));
+  const chart = outcome.querySelector<HTMLElement>('.rt-chart')!;
+  function updateChart() {
+    const index = chart.querySelector<HTMLInputElement>('input:checked')!.value;
+    chart.querySelectorAll<HTMLElement>('[data-run]').forEach(el=>{el.hidden = el.dataset.run!==index;});
+    chart.querySelectorAll<HTMLElement>('[data-dots]').forEach(dot=>{
+      dot.style.left = JSON.parse(dot.dataset.dots!)[index] + '%';
+    });
+  }
+  chart.querySelector<HTMLElement>('[data-mean]')!.hidden = true;
+  chart.addEventListener('change',updateChart);
+  updateChart();
+  if (!outcome.querySelector(':target') && !outcome.matches(':target')) outcome.hidden = true;
+  guide.querySelectorAll<HTMLElement>('[data-interact]').forEach(el=>{el.hidden=false;});
+</script>

@@ -19,6 +19,7 @@ const record = (engine, name, ok, detail = '') => {
 };
 
 const pages = [
+  '/projects/rotation-experts/', '/tr/projeler/donus-uzmanlari/',
   '/projects/one-loop-gravity/', '/tr/projeler/tek-ilmekli-kutlecekim/',
   '/', '/research/', '/projects/', '/projects/gravitational-backreaction/', '/publications/', '/teaching/', '/teaching/myz-310e/', '/teaching/myz-310e/2026-fall/', '/teaching/myz-310e/2026-fall/syllabus/', '/outreach/', '/about/', '/contact/',
   '/tr/', '/tr/arastirma/', '/tr/projeler/', '/tr/projeler/kutlecekimsel-geri-tepki/', '/tr/yayinlar/', '/tr/ogretim/', '/tr/bilim-iletisimi/', '/tr/hakkinda/', '/tr/iletisim/',
@@ -148,6 +149,28 @@ for (const name of engines) {
     await context.close();
   }
 
+  // Project III: enter from both atlases, rotate, reroute, and compare one run.
+  {
+    const context = await contextFor(browser, { reduced: true });
+    const page = await context.newPage();
+    for (const [atlas, guide] of [['/projects/', '/projects/rotation-experts/'], ['/tr/projeler/', '/tr/projeler/donus-uzmanlari/']]) {
+      await page.goto(base + atlas);
+      await page.click('.atlas-index a[href="#moe-rotation-pilot"]');
+      await page.click('#moe-rotation-pilot .project__actions a.project__repo');
+      await page.waitForURL(base + guide);
+      await page.locator('[data-rotate]').press('Enter');
+      await page.locator('[name=method]').last().check();
+      const matches = await page.locator('[data-method="1"] [data-lane="1"].is-target').isVisible();
+      await page.click('[data-map="2"]');
+      const diagonal = await page.locator('.rt-winning span:visible').innerText();
+      await page.click('[data-pick="1"]');
+      await page.locator('[name=seed]').last().check();
+      const gaps = await page.locator('.rt-gaps [data-run="3"]').innerText();
+      record(name, guide + ' routing, individual experts and seed 43', matches && diagonal.includes('C') && gaps.includes('64'), gaps);
+    }
+    await context.close();
+  }
+
   // Project I: enter through the atlas, switch findings and restore the cancelling pair.
   {
     const context = await contextFor(browser, { reduced: true });
@@ -184,6 +207,9 @@ for (const name of engines) {
     await page.goto(base + '/publications/', { waitUntil: 'load' });
     const pubs = await page.locator('.pub:visible').count();
     record(name, 'no-JS: every publication is listed', pubs === 42, `${pubs}`);
+    await page.goto(base + '/projects/rotation-experts/');
+    record(name, 'no-JS: Project III diagrams and results', (await page.locator('[data-method]:visible').count()) === 2
+      && (await page.locator('.rt-series b:visible').count()) === 3 && await page.locator('#lesson').isVisible());
     await page.goto(base + '/projects/one-loop-gravity/');
     record(name, 'no-JS: Project I comparisons and sum', (await page.locator('.ol-finding:visible').count()) === 4
       && (await page.locator('.ol-sum output strong:visible').innerText()).endsWith('= 0'));

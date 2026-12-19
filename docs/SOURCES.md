@@ -187,6 +187,12 @@ Kaynaklar, 2 Ekim 2026'da tarayıcıda ve kamuya açık YouTube izleme sayfalar�
 - Her cümle ve sayı ilgili deponun README/README_TR ve bulgu/sonuç dosyalarına karşı iki bağımsız ajanla (çıkarım + şüpheci doğrulama) ve ayrıca içerik QA'sıyla denetlendi. Eğitmen incelemesiyle üç düzeltme yapıldı: split-or-enrich için "eşdeğerlik" ima eden ifadeler kaldırıldı (önceden konan ek fayda koşulu sağlanamadı); GPT-2 ana SVD karşılaştırmasında iki vekilin de büyük hata bıraktığı (RMS 1,275 / 1,301; özgün yanıt RMS 1,758, README tablosu) açıkça yazıldı ve PCA + ortalama ikincil kolu ayrı tutuldu; %13,8 / %15,3 yanıt vektörünün bağıl hatasıdır, işlevin kaybolan yüzdesi değildir; fizik özetleri sadeleştirildi, teknik ayrıntı "Ayrıntılar" bölümüne alındı.
 - Parçacık animasyonları şematiktir (veri grafiği değildir); her projede düğme, şemayı varsayılan görünümden karşılaştırma görünümüne geçirir. Sonucu her zaman metin söyler.
 
+## Proje III · Döndürülmüş rakamlar ve uzmanlar
+
+- [Pilotun sabit sürümü](https://github.com/eokahya/moe-transformation-supervision-mnist-pilot/tree/60ef1ddc27e1381ec160b9a2f22511ad9b1d77a7) · README, PROTOCOL.txt ve son protokol eki. Üç tohumda son eğitim turunun birincil ölçümü kullanıldı. Resmî test kümesine dokunulmadı.
+- `src/data/rotationPilot.ts` · `results/scientific_v1/analysis/per_run.csv` dosyasındaki `pilot_soft07_acc` değerleri 8.000 ile çarpılarak doğru sayıları elde edildi. Farklar ve aralıklar `contrasts.csv` ile karşılaştırıldı. Isı haritası, S modelinde `metrics.json` içindeki `expert_by_transform_acc` ölçümünden gelir. Satırlar gerçek dönüşü, sütunlar puanlar birleştirilmeden önceki uzmanı gösterir. Her hücre aynı 2.000 rakamın üç koşudaki ortalamasıdır.
+- Rakamlar, yönlendirme şemaları ve zaman çizelgesindeki simgeler bu rehber için çizildi. Etkileşimli çizimler model çalıştırmaz. Kaynaklar Jacobs ve ark. (1991, DOI 10.1162/neco.1991.3.1.79), Cohen ve Welling (ICML 2016), Shazeer ve ark. (ICLR 2017) ve Kaba ve ark. (ICML 2023). Özgün makale bağlantıları aynı veri dosyasında.
+
 ## Proje I · Tek ilmekli kuantum kütleçekimi rehberi
 
 - [2007 makalesi](https://arxiv.org/pdf/0709.0536) (Tablo 10, Denk. 167–168) ve [2008 makalesi](https://arxiv.org/pdf/0710.5282) (Denk. 31, 44, Tablo 5, Bölüm 4). Açılıştaki dalga tepelerinin aralığı şematik olarak çizildi.

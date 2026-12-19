@@ -4,6 +4,7 @@ import { counterpart, currentRoute, href, langOf, navOrder, routes } from '../sr
 import { ui } from '../src/i18n/ui';
 import { homeCopy } from '../src/i18n/copy/home';
 import { oneLoopCopy } from '../src/i18n/copy/oneLoop';
+import { rotationCopy } from '../src/i18n/copy/rotation';
 import { pagesCopy } from '../src/i18n/copy/pages';
 import { researchAreas } from '../src/data/research';
 import { profile } from '../src/data/profile';
@@ -37,6 +38,7 @@ test('Turkish copy covers every English string', () => {
   compare(ui.en, ui.tr, '');
   compare(homeCopy.en, homeCopy.tr, '');
   compare(oneLoopCopy.en, oneLoopCopy.tr, 'oneLoop');
+  compare(rotationCopy.en, rotationCopy.tr, 'rotation');
   compare(pagesCopy.en, pagesCopy.tr, '');
   for (const area of researchAreas) compare(area.en, area.tr, area.id);
   for (const entry of profile.timeline) assert.ok(entry.titleTr && entry.institutionTr && (!entry.detail || entry.detailTr), entry.title);
