@@ -19,6 +19,7 @@ const record = (engine, name, ok, detail = '') => {
 };
 
 const pages = [
+  '/projects/conformal-scalar/', '/tr/projeler/konformal-skaler/',
   '/projects/split-or-enrich/', '/tr/projeler/bolmek-mi-zenginlestirmek-mi/',
   '/projects/gpt2-year-swap/', '/tr/projeler/gpt2-yil-degisimi/',
   '/projects/rotation-experts/', '/tr/projeler/donus-uzmanlari/',
@@ -151,6 +152,30 @@ for (const name of engines) {
     await context.close();
   }
 
+  // Project II: use both index links and walk from the light cone to the mass choice.
+  {
+    const context = await contextFor(browser, { reduced: true });
+    const page = await context.newPage();
+    for (const [atlas, path] of [['/projects/', '/projects/conformal-scalar/'], ['/tr/projeler/', '/tr/projeler/konformal-skaler/']]) {
+      await page.goto(base + atlas);
+      await page.click('.atlas-index a[href="#conformal-scalar-audit"]');
+      await page.click('#conformal-scalar-audit .project__actions a.project__repo');
+      await page.waitForURL(base + path);
+      await page.locator('#scale').press('End');
+      await page.locator('#distance').press('End');
+      for (let i = 0; i < 4; i++) await page.locator('#forward').press('Enter');
+      await page.locator('#expansion').press('End');
+      await page.locator('[name=mass]').last().check();
+      record(name, path + ' scale, ray, proof, late-time factor and mass choice',
+        (await page.locator('[data-reading]').first().innerText()).startsWith('2')
+        && (await page.locator('#journey-length').innerText()).startsWith('64')
+        && await page.locator('[data-step]').last().isVisible()
+        && (await page.locator('[data-value]').last().innerText()).endsWith('1875')
+        && await page.locator('[data-mass]').last().isVisible());
+    }
+    await context.close();
+  }
+
   // Projects IV and V: follow the published links and check changes of scale and metric.
   {
     const context = await contextFor(browser, { reduced: true });
@@ -247,6 +272,9 @@ for (const name of engines) {
     await page.goto(base + '/publications/', { waitUntil: 'load' });
     const pubs = await page.locator('.pub:visible').count();
     record(name, 'no-JS: every publication is listed', pubs === 42, `${pubs}`);
+    await page.goto(base + '/projects/conformal-scalar/');
+    record(name, 'no-JS: Project II derivation and both mass choices', await page.locator('[data-step]:visible').count() === 5
+      && await page.locator('[data-mass]:visible').count() === 2);
     await page.goto(base + '/projects/split-or-enrich/');
     record(name, 'no-JS: Project IV paired comparisons', await page.locator('.iv-all tbody tr').count() === 24
       && await page.locator('[data-explain]').isVisible());

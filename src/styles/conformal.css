@@ -1,0 +1,73 @@
+.cg.cf { --ink: var(--violet); }
+.cf .cg-hero { padding-bottom: 2rem; }
+.cf-instrument { background:radial-gradient(ellipse at 50% 25%,var(--wash),var(--surface) 78%); }
+.cf-instrument svg { margin-bottom: .6rem; }
+.cf-instrument .cg-between { gap:.35rem; }
+.cf-readings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8%; margin-top:.8rem; }
+.cf-readings .cg-between { font-size:.95rem; }
+.cf-readings b { color:var(--cyan); font:500 .93rem var(--font-mono); }
+.cf-readings .cg-track { color:var(--cyan); }
+.cf-meaning { padding-bottom:clamp(3rem,6vw,5rem); }
+.cf-meaning h2 { font-size:clamp(1.55rem,2.4vw,2.1rem); }
+.cf-diamond { padding-inline:5%; }
+.cf-fraction { margin-top:.5rem; font-size:.95rem; }
+.cf-diamond svg { margin-bottom:1.4rem; }
+.cf-map, .cf-proof, .cf-audit { align-items:start; }
+.cf-map figure { align-self:center; }
+.cf-proof .cg-note { grid-column:1 / -1; max-width:83ch; margin:0; }
+.cf-turn { gap:.35rem; padding-bottom:1.2rem; margin-bottom:1.25rem; border-bottom:1px solid var(--line-2); }
+.cf-turn button { min-width:6rem; }
+.cf-turn button[aria-disabled=true] { color:var(--text-3); cursor:default; }
+.cf-book h3, .cf-answer h3 { font-size:clamp(1.7rem,2.7vw,2.2rem); }
+.cf-book [data-step] + [data-step], .cf-mass [data-mass] + [data-mass] { margin-top:1.25rem; }
+.cf-book .cg-tag { margin-bottom:.35rem; }
+.cf-book details { margin-top:1rem; }
+.cf-book summary { padding-bottom:.25rem; }
+.cf-book details[open] summary { padding-bottom:1rem; }
+.cf-tokens, .cf-flux { display:flex; align-items:center; justify-content:space-evenly; gap:.45rem; }
+.cf-tokens { border-radius:12px; background:var(--wash); margin-block:1.2rem; padding:1rem .75rem; min-height:132px; text-align:center; font-size:.9rem; }
+.cf-tokens b { display:block; margin-top:.35rem; font:500 clamp(1.32rem,2.1vw,1.8rem)/1.2 var(--font-mono); color:var(--cyan); white-space:nowrap; }
+.cf-tokens > span { font:500 1.25rem var(--font-mono); white-space:nowrap; }
+.cf-tokens svg { width:42%; }
+.cf-ruler { height:.7rem; width:100px; margin:.5rem auto 0; border-bottom:2px solid var(--ink); background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 12px); }
+.cf-short { width:26px; }
+.cf-tokens .cancel { color:var(--coral); text-decoration:line-through; text-decoration-thickness:2px; }
+.cf-flux { width:100%; }
+.cf-flux svg { min-width:0; flex:0 1 40%; }
+.cf-eq { display:flex; flex-wrap:wrap; gap:.55rem 1.35rem; color:var(--ink); padding:1rem 0; font:1.16rem/1.55 Georgia,'Times New Roman',serif; }
+.cf-eq span { max-width:100%; overflow-wrap:anywhere; }
+.cf-eq sub { font-size:.75em; }
+.cf .cf-author { color:var(--text); font-size:.9rem; }
+.cf-audit { margin-top:2.2rem; align-items:center; }
+.cf-compare .cg-plot { margin-block:1.8rem; row-gap:1.65rem; }
+.cf-compare .cg-track { height:14px; }
+.cf-compare .cg-plot > div:first-child { color:var(--coral); }
+.cf-compare .cg-plot > div:last-child { color:var(--cyan); }
+.cf-compare #a-value { font:500 1rem var(--font-mono); color:var(--ink); }
+.cf-stops { padding-top:.5rem; display:flex; justify-content:space-between; font:.85rem var(--font-mono); }
+.cf-answer { padding:clamp(1.3rem,3.4vw,2.8rem); margin:clamp(2rem,5vw,4rem) 0; border-radius:var(--radius); background:var(--wash); }
+.cf-answer h3 { color:var(--ink); }
+.cf-answer p, .cf .cf-late p { max-width:78ch; }
+.cf-mass .cf-eq { font-size:1.3rem; }
+.cf-late { margin-block:2rem; }
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.motion-paused) .cf #local-dial { transition:transform .25s var(--ease); }
+  html:not(.motion-paused) .cf .cf-tokens { animation:cf-enter .32s var(--ease); }
+  @keyframes cf-enter { from { transform:translateY(.5rem); opacity:.4; } }
+}
+@media (max-width:450px) {
+  .cf .cg-hero { padding-top:1.2rem; }
+  .cf .cg-panel { padding:.95rem .78rem; }
+  .cf .cg-between, .cf-readings .cg-between { font-size:.9rem; }
+  .cf svg text { font-size:21px; }
+  .cf-diamond { padding:0; }
+  .cf-tokens { font-size:.79rem; padding:.7rem .35rem; gap:.2rem; }
+  .cf-tokens > span { font-size:.94rem; }
+  .cf-tokens b { font-size:1.12rem; }
+  .cf-turn button { min-width:0; padding:.45rem .55rem; }
+  .cf .cf-eq { font-size:1.07rem; }
+}
+@media print {
+  .cf [data-step][hidden], .cf [data-mass][hidden] { display:block!important; }
+  .cf [data-step], .cf [data-mass] { break-inside:avoid; }
+}

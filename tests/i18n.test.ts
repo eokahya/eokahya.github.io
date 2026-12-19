@@ -3,6 +3,7 @@ import test from 'node:test';
 import { counterpart, currentRoute, href, langOf, navOrder, routes } from '../src/i18n';
 import { ui } from '../src/i18n/ui';
 import { homeCopy } from '../src/i18n/copy/home';
+import { conformalCopy } from '../src/i18n/copy/conformal';
 import { oneLoopCopy } from '../src/i18n/copy/oneLoop';
 import { splitCopy } from '../src/i18n/copy/split';
 import { yearCopy } from '../src/i18n/copy/year';
@@ -39,6 +40,7 @@ function compare(en: unknown, tr: unknown, path: string, piece = false) {
 test('Turkish copy covers every English string', () => {
   compare(ui.en, ui.tr, '');
   compare(homeCopy.en, homeCopy.tr, '');
+  compare(conformalCopy.en, conformalCopy.tr, 'conformal');
   compare(oneLoopCopy.en, oneLoopCopy.tr, 'oneLoop');
   compare(splitCopy.en, splitCopy.tr, 'split');
   compare(yearCopy.en, yearCopy.tr, 'year');

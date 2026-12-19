@@ -1,0 +1,398 @@
+---
+import Base from '../layouts/Base.astro';
+import Choice from '../components/choices/Choice.astro';
+import { projects } from '../data/projects';
+import { href, type Lang } from '../i18n';
+import { conformalCopy } from '../i18n/copy/conformal';
+import '../styles/choices.css';
+import '../styles/conformal.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = conformalCopy[lang];
+const project = projects.find(p => p.id === 'conformal-scalar-audit')!;
+const back = href(lang, 'projects', project.id);
+const audit = project.repo + '/blob/6cbf720cdb1faf156b8ae460d044d94a8904b15e/docs/';
+const evidence = [
+  '01-foundations', '09-paper-C-mode-equation', '10-paper-C-late-time',
+  '12-complete-list-of-findings', '14-post-audit-comparison-mode-evolution-Glavan',
+];
+const papers = [
+  ['1963', 'Roger Penrose', 'Asymptotic Properties of Fields and Space-Times', 'https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.10.66'],
+  ['2017', 'Sibel Boran, Emre Onur Kahya, Sohyun Park', 'One loop corrected conformally coupled scalar mode equations during inflation', 'https://arxiv.org/abs/1708.01831v3'],
+  ['2020', 'D. Glavan, S. P. Miao, T. Prokopec, R. P. Woodard', 'Single Graviton Loop Contribution to the Self-Mass of a Massless, Conformally Coupled Scalar on a de Sitter Background', 'https://arxiv.org/abs/2003.02549v2'],
+];
+const ticks = Array.from({length: 9}, (_, i) => i - 4);
+const ray = 140 * Math.atan(2) / Math.PI;
+const progress = (r: number) => (r / 70).toLocaleString(lang, { style: 'percent', maximumFractionDigits: 2 });
+const algebra = [
+  ['g′ = Ω² g', 'φ′ = Ω⁻¹ φ'],
+  ['√(−g′) = Ω⁴ √(−g)', '(g′)⁻¹ = Ω⁻² g⁻¹', 'Ω⁴ × Ω⁻² × Ω⁻² = 1'],
+  ['s = ln Ω', '∇φ′ = Ω⁻¹ (∇φ − φ∇s)', 'A = φ ∇φ · ∇s', 'B = ½ φ² (∇s)²', 'ΔS₁ = ∫ d⁴x √(−g) (A − B)'],
+  ['R′ = Ω⁻² [R − 6 □s − 6 (∇s)²]', 'C = ½ φ² □s', 'ΔS₂ = ∫ d⁴x √(−g) (B + C)'],
+  ['A − B + B + C = A + C', 'A + C = ½ ∇ · (φ² ∇s)', 'ΔS = ½ ∫ d⁴x √(−g) ∇ · (φ² ∇s)'],
+];
+---
+<Base {lang} title={project[lang].title} description={c.meta}>
+  <article class="cg cf wrap">
+    <p class="cg-crumb"><a href={back}>{c.projects}</a> / {c.project}</p>
+    <header class="cg-hero cg-pair">
+      <div>
+        <h1>{c.title[0]} <em>{c.title[1]}</em></h1>
+        <p class="lead">{c.lead}</p>
+        <p class="cg-note" data-controls hidden>{c.tryScale}</p>
+      </div>
+      <figure class="cf-instrument cg-panel">
+        <svg viewBox="0 0 440 298" aria-hidden="true" fill="none">
+          <defs>
+            <linearGradient id="cone" x2="0" y2="1">
+              <stop stop-color="var(--violet)" stop-opacity=".05"/>
+              <stop offset="1" stop-color="var(--violet)" stop-opacity=".58"/>
+            </linearGradient>
+            <pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse" x="0" y="16">
+              <circle cx="1" cy="1" r="1.1" fill="var(--text-3)" opacity=".46"/>
+            </pattern>
+          </defs>
+          <rect width="440" height="291" fill="url(#mesh)"/>
+          <path d="M88 38H352L220 170Z" fill="url(#cone)"/>
+          <path d="M220 42V278 M220 170H417 M220 170H23" stroke="var(--line-2)"/>
+          <path d="M216 48L220 42L224 48 M410 166L417 170L410 174" stroke="var(--text-3)" stroke-width="1.6"/>
+          <path d="M118 272L220 170L322 272" stroke="var(--ink)" stroke-dasharray="4 6" stroke-width="1.6"/>
+          <path d="M88 38L220 170L352 38" stroke="var(--accent)" stroke-width="3"/>
+          <path d="M48 96H395" stroke="var(--text-3)" stroke-dasharray="4 6"/>
+          <g text-anchor="middle" fill="var(--text)">
+            <text x="220" y="25">{c.time}</text><text x="385" y="196">{c.space}</text>
+            <text x="220" y="246">{c.flash}</text>
+            <text x="186" y="80">A</text><text x="369" y="80">B</text>
+          </g>
+          <circle cx="186" cy="96" r="7" fill="var(--cyan)"/>
+          <circle cx="369" cy="96" r="7" fill="var(--surface)" stroke="var(--text)" stroke-width="2"/>
+          <g transform="translate(220 170)">
+            <g id="local-dial" stroke="var(--ink)">
+              <circle r="24" fill="var(--wash)" stroke-width="1.2"/>
+              {Array.from({length:12}, (_, i) => <path d="M0 -20V-24" stroke-width="2" transform={'rotate('+i*30+')'}/>)}
+              <path d="M0 -14V0L9 6" stroke="var(--accent)" stroke-width="2.5"/>
+            </g>
+            <circle r="4" fill="var(--accent)"/>
+          </g>
+        </svg>
+        <div data-controls hidden class="cg-between">
+          <label for="scale">{c.scale}</label><span class="cg-number" id="scale-value">1×</span>
+          <input type="range" id="scale" min="0.5" max="2" step="0.1" value="1" aria-describedby="cone-note"/>
+        </div>
+        <div class="cf-readings">
+          {[c.length, c.duration].map(label => <div>
+            <div class="cg-between">{label}<b data-reading>1×</b></div>
+            <div class="cg-track"><i style="width:50%"></i></div>
+          </div>)}
+        </div>
+        <figcaption id="cone-note">{c.scaleHint}</figcaption>
+      </figure>
+    </header>
+
+    <section class="cf-meaning cg-pair">
+      <div><h2>{c.geometry}</h2><p>{c.cone}</p><p class="cg-small">{c.scaleNote}</p></div>
+      <p class="lead">{c.definition}</p>
+    </section>
+
+    <section class="cg-part cg-pair cf-map">
+      <div>
+        <div class="cg-tag">01 / Penrose</div>
+        <h2>{c.penrose}</h2>
+        <p>{c.map}</p>
+        <p class="cg-note" data-controls hidden>{c.rayTry}</p>
+        <p>{c.mapNote}</p>
+        <details>
+          <summary>{c.mapDetails}</summary>
+          <p>{c.mapMath}</p>
+          <div class="cf-eq"><span>U = arctan((t − x)/L)</span><span>V = arctan((t + x)/L)</span>
+            <span>X = (V − U)/2</span><span>T = (V + U)/2</span>
+          </div>
+          <p>{c.mapEnd}</p>
+        </details>
+      </div>
+      <figure class="cf-diamond">
+        <svg viewBox="0 0 440 320" aria-hidden="true" fill="none">
+          <path d="M220 20L360 160L220 300L80 160Z" fill="var(--wash)" stroke="var(--ink)" stroke-width="2.5"/>
+          {ticks.map(i => {
+            const a = 70 + 14*i;
+            return <g stroke="var(--line-2)">
+              <path d={`M${80+a} ${160-a}l140 140 M${80+a} ${160+a}l140 -140`}/>
+            </g>
+          })}
+          <path d="M80 160H360M220 20V300" stroke="var(--text-3)" stroke-dasharray="4 6"/>
+          <path d="M220 160L290 90" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M290 90L316 64H415" stroke="var(--text-3)"/>
+          <text x="366" y="54" fill="var(--text)" text-anchor="middle">{c.edge}</text>
+          <circle cx="290" cy="90" r="6" stroke="var(--accent)" stroke-width="2"/>
+          <g transform="translate(220 160)">
+            <path id="ray-line" d={`M0 0L${ray} ${-ray}`} stroke="var(--accent)" stroke-width="4"/>
+            <circle r="5" fill="var(--ink)"/>
+            <g id="light" transform={`translate(${ray} ${-ray})`}>
+              <circle r="16" fill="var(--accent)" opacity=".25"/>
+              <circle r="7" fill="var(--accent)"/>
+            </g>
+          </g>
+          <text x="203" y="185" fill="var(--text)" text-anchor="end">{c.flash}</text>
+        </svg>
+        <div class="cg-between" data-controls hidden>
+          <label for="distance">{c.distance}</label><span id="journey-length" class="cg-number">1 {c.unit}</span>
+          <input id="distance" type="range" min="0" max="7" value="3" data-unit={c.unit} data-units={c.units} aria-describedby="edge-note"/>
+        </div>
+        <div class="cg-between cf-fraction">
+          <span>{c.fraction}</span><span id="progress" class="cg-number">{progress(ray)}</span>
+        </div>
+        <figcaption id="edge-note">{c.rayHint}</figcaption>
+      </figure>
+    </section>
+
+    <section class="cg-part cg-pair cf-proof">
+      <div>
+        <div class="cg-tag">02 / Weyl</div>
+        <h2>{c.proofTitle}</h2>
+        <p>{c.field}</p><p>{c.action}</p>
+        <details>
+          <summary>{c.convention}</summary>
+          <p>{c.signs}</p>
+          <div class="cf-eq">
+            <span>S = −½ ∫ d⁴x √(−g) [(∇φ)² + Rφ²/6]</span>
+            <span>□s = ∇ · ∇s</span>
+          </div>
+          <p>{c.local}</p>
+        </details>
+      </div>
+      <div class="cg-panel cf-book">
+        <div data-controls hidden class="cg-between cf-turn">
+          <button id="previous" aria-disabled="true">← {c.prev}</button>
+          <span id="count" class="cg-number">1 / 5</span>
+          <button class="cg-primary" id="forward" data-next={c.next} data-restart={c.again}>{c.next} →</button>
+          <span class="visually-hidden" aria-live="polite" aria-atomic="true" id="announce"></span>
+        </div>
+        {c.steps.map((step, i) => <div data-step>
+          <div class="cg-tag">{c.step} {i+1}</div>
+          <h3>{step.title}</h3>
+          <div class="cf-tokens" aria-hidden="true">
+            {i === 0 && <>
+              <div>{c.geometryLabel}<b>× 2</b><div class="cf-ruler"></div></div>
+              <div>{c.fieldLabel}<b>× ½</b><div class="cf-ruler cf-short"></div></div>
+            </>}
+            {i === 1 && <>
+              <div>{c.volume}<b>16</b></div><span>×</span>
+              <div>{c.inverse}<b>¼</b></div><span>×</span>
+              <div>{c.pair}<b>¼</b></div><span>= 1</span>
+            </>}
+            {(i === 2 || i === 3) && <>
+              <div>{c.slope}<b>A <span class:list={{cancel:i===3}}>− B</span></b></div>
+              {i===3 ? <div>{c.curve}<b><span class="cancel">+ B</span> + C</b></div> :
+                <svg viewBox="0 0 160 84" fill="none">
+                  <path d="M8 45H152" stroke="var(--text-3)" stroke-dasharray="4 5" stroke-width="2"/>
+                  <path d="M8 45C43 45 43 8 82 23S124 64 152 64" stroke="var(--cyan)" stroke-width="3"/>
+                </svg>}
+            </>}
+            {i===4 && <div class="cf-flux">
+              <div>{c.flux}<b>A + C</b></div>
+              <svg viewBox="0 0 200 66" fill="none" stroke="var(--ink)" stroke-width="2">
+                <rect x="9" y="6" width="182" height="54" rx="9"/>
+                <path stroke-dasharray="3 4" d="M70 6V60 M130 6V60"/>
+                <path d="M41 33H98L88 24M98 33L88 42 M106 33H163L153 24M163 33L153 42" stroke="var(--cyan)" stroke-width="3"/>
+              </svg>
+              <div>{c.zero}<b>ΔS = 0</b></div>
+            </div>}
+          </div>
+          <p>{step.text}</p>
+          <details>
+            <summary>{c.math}<span class="visually-hidden"> · {c.step} {i+1}</span></summary>
+            <p>{step.explain}</p>
+            <div class="cf-eq">{algebra[i].map(line => <span>{line}</span>)}</div>
+          </details>
+        </div>)}
+      </div>
+      <p class="cg-note">{c.caution}</p>
+    </section>
+
+    <section class="cg-part">
+      <div class="cg-tag">03 / 1963 – 2020</div>
+      <h2>{c.papers}</h2>
+      <div class="cg-ideas">
+        {papers.map(([year, authors, title, url],i) => <article>
+          <div class="cg-ref">
+            <svg viewBox="0 0 92 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              {i===0 && <>
+                <path d="M46 2L72 28L46 54L20 28Z M33 15L59 41M33 41L59 15"/>
+                <path d="M20 28H72M46 2V54" stroke-dasharray="2 3"/>
+                <circle cx="59" cy="15" r="4" fill="var(--accent)" stroke="none"/>
+              </>}
+              {i===1 && <>
+                <path d="M3 28H89 M4 15L88 5 M4 41L88 51" stroke="var(--text-3)" stroke-dasharray="3 4"/>
+                <path d="M4 28Q13 7 22 28T40 28Q54 0 66 28T88 28" stroke="var(--accent)"/>
+              </>}
+              {i===2 && <>
+                <path d="M2 28H90 M23 28C23 0 69 0 69 28S23 56 23 28" stroke-dasharray="4 2"/>
+                <circle cx="23" cy="28" r="4" fill="var(--accent)"/><circle cx="69" cy="28" r="4" fill="var(--accent)"/>
+              </>}
+            </svg>
+            {year}
+          </div>
+          <h3 lang="en"><a href={url}>{title}</a></h3>
+          <p class="cf-author">{authors}</p>
+          <p>{c.captions[i]}</p>
+          {i===1 && <p><a href="https://journals.aps.org/prd/pdf/10.1103/PhysRevD.98.029903">{c.correction}</a></p>}
+        </article>)}
+      </div>
+    </section>
+
+    <section class="cg-part">
+      <div class="cg-tag">04 / {c.project}</div>
+      <h2>{c.auditTitle}</h2>
+      <div class="cg-pair cf-audit">
+        <div>
+          <p>{c.setup}</p><p>{c.question}</p>
+          <details>
+            <summary>{c.auditDetail}</summary>
+            <p>{c.history}</p><p>{c.operator}</p>
+            <div class="cf-eq">
+              <span>∂<sub>η</sub> = a ∂<sub>t</sub></span>
+              <span>∂<sub>η</sub>² = a² (∂<sub>t</sub>² + H ∂<sub>t</sub>)</span>
+            </div>
+            <p>{c.operatorEnd}</p>
+          </details>
+        </div>
+        <figure class="cg-panel cf-compare">
+          <div class="cg-between">
+            <span>{c.factor}</span><strong id="a-value">a = 4</strong>
+          </div>
+          <div class="cg-plot">
+            {[c.published,c.corrected].map((label,i) => <div>
+              <div class="cg-between"><span>{label} · {i===0?'ln a':'(ln a) / a'}</span><b data-value>1</b></div>
+              <div class="cg-track"><i style="width:33.333333%"></i></div>
+            </div>)}
+          </div>
+          <div data-controls hidden>
+            <label for="expansion">{c.compare}</label>
+            <input type="range" id="expansion" min="2" max="6" value="2"/>
+            <div class="cf-stops" aria-hidden="true">{[4,8,16,32,64].map(v => <span>{v}</span>)}</div>
+          </div>
+          <figcaption>{c.factorHint}</figcaption>
+          <p data-static class="cg-small">{c.factorStatic}</p>
+        </figure>
+      </div>
+      <div class="cf-answer"><h3>{c.verdict}</h3><p class="lead">{c.finding}</p></div>
+      <div class="cg-pair">
+        <div><h3>{c.relative}</h3><p>{c.answer}</p><p>{c.freedom}</p></div>
+        <div class="cg-panel cf-mass">
+          <Choice name="mass" legend={c.mass} options={c.options}/>
+          <div aria-live="polite" aria-atomic="true">
+            {c.choices.map((choice,i) => <div data-mass>
+              <div class="cf-eq">
+                <span>{i===0?'c₃ = 0':'c₃ = −1/(24π²)'}</span>
+                <span>(16π² c₃ + ⅔) = {i===0?'⅔':'0'}</span>
+              </div>
+              <p>{choice}</p>
+            </div>)}
+          </div>
+        </div>
+      </div>
+      <details class="cf-late">
+        <summary>{c.modeMath}</summary>
+        <p>{c.eqCaption}</p>
+        <div class="cf-eq">
+          <span>u ≈ [1 + β ln a] / [a √(2k)]</span>
+          <span>β = (GH²/π) (16π² c₃ + ⅔)</span>
+        </div>
+        <p>{c.limit}</p>
+      </details>
+      <p class="cg-note">{c.scope}</p>
+    </section>
+    <section class="cg-part cg-source">
+      <h2>{c.sources}</h2>
+      <ul role="list">
+        <li><a href="https://arxiv.org/abs/1409.7753v2">{c.first} · 2014</a></li>
+        <li><a href="https://arxiv.org/abs/1704.05880v3">{c.second} · 2017</a></li>
+        {evidence.map((file,i) => <li><a href={audit+file+'.md'}>{c.evidence[i]}</a></li>)}
+        <li><a href={project.repo}>{c.repo}</a></li>
+      </ul>
+      <a class="button button--ghost" href={back}>{c.back}</a>
+    </section>
+  </article>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.cf')!;
+  const get = (id: string) => root.querySelector<HTMLElement>('#' + id)!;
+  const all = (query: string) => [...root.querySelectorAll<HTMLElement>(query)];
+  const decimal = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 4 });
+  function range(id: string, update: (value: number) => string) {
+    const input = root.querySelector<HTMLInputElement>('#' + id)!;
+    const draw = () => input.setAttribute('aria-valuetext', update(input.valueAsNumber));
+    input.addEventListener('input', draw);
+    draw();
+  }
+
+  range('scale', scale => {
+    const value = decimal.format(scale) + '×';
+    get('scale-value').textContent = value;
+    get('local-dial').style.transform = 'scale(' + scale + ')';
+    for (const reading of all('[data-reading]')) reading.textContent = value;
+    for (const bar of all('.cf-readings i')) bar.style.width = (50 * scale) + '%';
+    return value;
+  });
+
+  range('distance', index => {
+    const distance = [0, .25, .5, 1, 2, 4, 16, 64][index];
+    // On x=t we have U=0, T=X=arctan(2t/L)/2. The diamond radius is 140.
+    const r = 140 * Math.atan(2 * distance) / Math.PI;
+    get('light').setAttribute('transform', 'translate(' + r + ' ' + -r + ')');
+    get('ray-line').setAttribute('d', 'M0 0L' + r + ' ' + -r);
+    const { unit, units } = get('distance').dataset;
+    const value = decimal.format(distance) + ' ' + (distance === 1 ? unit : units);
+    const percent = (r / 70).toLocaleString(document.documentElement.lang, {
+      style: 'percent', maximumFractionDigits: 2,
+    });
+    get('progress').textContent = percent;
+    get('journey-length').textContent = value;
+    return value + ', ' + root.querySelector('.cf-fraction span')!.textContent + ' ' + percent;
+  });
+
+  const steps = all('[data-step]');
+  const forward = get('forward');
+  const previous = get('previous');
+  let current = 0;
+  function turn(index: number) {
+    const mathOpen = steps[current].querySelector('details')!.open;
+    current = index;
+    const active = steps[current];
+    steps.forEach(step => { step.hidden = step !== active; });
+    active.querySelector('details')!.open = mathOpen;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    get('count').textContent = (index + 1) + ' / ' + steps.length;
+    forward.textContent = index === steps.length - 1
+      ? forward.dataset.restart + ' ↺' : forward.dataset.next + ' →';
+    get('announce').textContent = [...active.querySelectorAll('.cg-tag,h3,:scope > p')]
+      .map(el => el.textContent).join('. ');
+  }
+  previous.addEventListener('click', () => { if (current) turn(current - 1); });
+  forward.addEventListener('click', () => turn((current + 1) % steps.length));
+  turn(0);
+
+  range('expansion', n => {
+    const a = 2 ** n;
+    const ratio = Math.log(a) / Math.log(4);
+    const values = [ratio, ratio * 4 / a];
+    const label = 'a = ' + a;
+    get('a-value').textContent = label;
+    all('[data-value]').forEach((el,i) => { el.textContent = decimal.format(values[i]); });
+    all('.cf-compare i').forEach((bar,i) => { bar.style.width = (values[i] / 3 * 100) + '%'; });
+    return [label, ...all('.cg-plot .cg-between').map((row,i) =>
+      row.firstElementChild!.textContent + ' ' + decimal.format(values[i]))].join(', ');
+  });
+
+  const mass = all('[data-mass]');
+  function choose() {
+    const selected = root.querySelector<HTMLInputElement>('[name=mass]:checked')!;
+    mass.forEach((panel,i) => { panel.hidden = i !== Number(selected.value); });
+  }
+  for (const radio of all('[name=mass]')) radio.addEventListener('change', choose);
+  choose();
+  for (const item of all('[data-static]')) item.hidden = true;
+  for (const item of all('[data-controls]')) item.hidden = false;
+</script>

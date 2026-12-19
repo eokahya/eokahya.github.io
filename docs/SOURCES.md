@@ -187,6 +187,12 @@ Kaynaklar, 2 Ekim 2026'da tarayıcıda ve kamuya açık YouTube izleme sayfalar�
 - Her cümle ve sayı ilgili deponun README/README_TR ve bulgu/sonuç dosyalarına karşı iki bağımsız ajanla (çıkarım + şüpheci doğrulama) ve ayrıca içerik QA'sıyla denetlendi. Eğitmen incelemesiyle üç düzeltme yapıldı: split-or-enrich için "eşdeğerlik" ima eden ifadeler kaldırıldı (önceden konan ek fayda koşulu sağlanamadı); GPT-2 ana SVD karşılaştırmasında iki vekilin de büyük hata bıraktığı (RMS 1,275 / 1,301; özgün yanıt RMS 1,758, README tablosu) açıkça yazıldı ve PCA + ortalama ikincil kolu ayrı tutuldu; %13,8 / %15,3 yanıt vektörünün bağıl hatasıdır, işlevin kaybolan yüzdesi değildir; fizik özetleri sadeleştirildi, teknik ayrıntı "Ayrıntılar" bölümüne alındı.
 - Parçacık animasyonları şematiktir (veri grafiği değildir); her projede düğme, şemayı varsayılan görünümden karşılaştırma görünümüne geçirir. Sonucu her zaman metin söyler.
 
+## Proje II · Konformal bağlaşımlı skaler alan
+
+- [Denetim](https://github.com/eokahya/claude-audits-conformal-scalar/tree/6cbf720cdb1faf156b8ae460d044d94a8904b15e), özellikle 1, 9, 10, 12 ve 14. bölümler. Sonuç herkese açık türetim notlarına dayanıyor. Geç zaman karşılaştırması sabit k ve küçük göreli düzeltme için. Sonlu karşı terim belirlenmeden göreli logaritmanın katsayısı sabitlenmez.
+- S. Boran, E. O. Kahya ve S. Park’ın [A](https://arxiv.org/abs/1409.7753v2), [B](https://arxiv.org/abs/1704.05880v3), [C](https://arxiv.org/abs/1708.01831v3) makaleleri ve [2018 düzeltme notu](https://doi.org/10.1103/PhysRevD.98.029903), özellikle (6) ve (7). Denetimden sonraki karşılaştırmada kullanılan bağımsız hesap [Glavan vd. (2020)](https://arxiv.org/abs/2003.02549v2), denklem (115).
+- [Penrose (1963)](https://doi.org/10.1103/PhysRevLett.10.66) ışığında çizilen özgün şema, düz uzayzamanın iki ışık koordinatını arktanjant ile sıkıştırır. Alanın eylemindeki sınır terimi ayrıca gösterilir. Çubuklar a = 4’te bire ölçeklenmiş ln a ve (ln a)/a çarpanlarıdır. Gözlem verisi kullanılmadı.
+
 ## Proje IV · Uzmanların sayısı ve kapasitesi
 
 - [Sabit deney](https://github.com/eokahya/split-or-enrich-kronecker-expert-selection/tree/f70d0c7ec88533c2f826a90b825e2929ce89bdcb) · PROTOCOL.md §2, 5, 6, 9–12 ve runs/scientific_01. Öğretici oklar iki boyutlu bir örnektir. Deneyin karar kuralını taklit etmez. Atölyedeki sekiz çanta, her biri 128 parametre içeren sekiz Kronecker çarpımını temsil eder.

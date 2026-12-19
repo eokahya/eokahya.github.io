@@ -25,6 +25,10 @@ export const oneLoopRoutes = {
   en: '/projects/one-loop-gravity/',
   tr: '/tr/projeler/tek-ilmekli-kutlecekim/',
 } as const;
+export const conformalRoutes = {
+  en: '/projects/conformal-scalar/',
+  tr: '/tr/projeler/konformal-skaler/',
+} as const;
 export const rotationRoutes = {
   en: '/projects/rotation-experts/',
   tr: '/tr/projeler/donus-uzmanlari/',
@@ -38,7 +42,7 @@ export const yearRoutes = {
   tr: '/tr/projeler/gpt2-yil-degisimi/',
 } as const;
 export const translatedRoutes = {
-  ...routes, oneLoop: oneLoopRoutes, rotation: rotationRoutes,
+  ...routes, oneLoop: oneLoopRoutes, conformal: conformalRoutes, rotation: rotationRoutes,
   split: splitRoutes, year: yearRoutes, backreaction: companionRoutes,
 };
 
